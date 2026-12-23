@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Памятка по ботам и скиллам — SmartShop</title>
+<style>
+@font-face{font-family:Inter;font-weight:400 700;font-display:swap;src:url("../assets/fonts/inter-0.woff2") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Inter;font-weight:400 700;font-display:swap;src:url("../assets/fonts/inter-1.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+:root{--ink:#1c2340;--muted:#5c6480;--line:#d9deef;--paper:#f6f7fb;--card:#ffffff;--blue:#3157d5;--warn:#a2461f;--warn-bg:#fbeee6;--auto:#2f6b4f;--auto-bg:#e7f2ec}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{padding:40px 0 20px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;letter-spacing:-.02em;margin:0 0 8px}
+.lead{color:var(--muted);margin:0;max-width:62ch}
+.bar{position:sticky;top:0;z-index:5;background:rgba(246,247,251,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 0}
+.search{display:flex;gap:8px;align-items:center}
+.search input{flex:1;min-width:0;height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 14px;font:inherit;color:var(--ink)}
+.search input:focus{outline:none;border-color:var(--blue)}
+button{font:inherit;cursor:pointer}
+#reset{height:48px;padding:0 16px;border:1px solid var(--line);background:var(--card);border-radius:12px;color:var(--ink)}
+#reset[hidden]{display:none}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:10px;font-size:14px}
+nav a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card)}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+#count{color:var(--muted);margin-left:auto}
+section{padding:36px 0 8px;scroll-margin-top:130px}
+h2{font-size:22px;letter-spacing:-.01em;margin:0 0 16px}
+.bots{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.bot{background:var(--card);padding:18px 20px}
+.bot h3,.skill h3{margin:0 0 4px;font-size:17px}
+.bot p,.skill p{margin:0;color:var(--muted);max-width:68ch}
+.tags{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
+.tags span.l{color:var(--muted)}
+.sk{border:0;background:#eef1fb;color:var(--blue);border-radius:6px;padding:3px 8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:#eef1fb;padding:1px 5px;border-radius:4px}
+.skills{border-top:1px solid var(--line)}
+.skill{padding:18px 4px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:240px 1fr;gap:6px 24px;scroll-margin-top:130px;transition:background .4s}
+.skill h3{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;word-break:break-word}
+.skill.hl{background:#fff6d6}
+.flag{display:inline-block;margin-top:6px;font-size:13px;padding:2px 8px;border-radius:6px}
+.flag.only{background:var(--warn-bg);color:var(--warn)}
+.flag.auto{background:var(--auto-bg);color:var(--auto)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{min-height:36px;padding:4px 12px;border:1px solid var(--line);background:var(--card);border-radius:999px;color:var(--ink);font-size:14px}
+.chip:hover{border-color:var(--blue)}
+.chip.ok{border-color:var(--auto);color:var(--auto)}
+.how{margin:0;padding:0;list-style:none;max-width:72ch}
+.how li{padding:12px 0 12px 18px;border-left:2px solid var(--line);margin-left:2px}
+.how li+li{margin-top:4px}
+.empty{color:var(--muted);display:none}
+.hide{display:none!important}
+footer{padding:40px 0;color:var(--muted);font-size:14px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (max-width:640px){.skill{grid-template-columns:1fr}.bots{grid-template-columns:1fr}.chip,nav a,.sk{min-height:44px}.sk{display:inline-flex;align-items:center}header{padding:28px 0 14px}#count{margin-left:0;width:100%}nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}nav a{flex:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap">
+<h1>Памятка по ботам и скиллам</h1>
+<p class="lead">9 ботов, 12 общих скиллов и 4 личных скилла Асистента. Кто за что отвечает и какой фразой вызвать нужный режим. Актуально на 23.12.2026.</p>
+</header>
+<div class="bar"><div class="wrap">
+<div class="search"><input id="q" type="search" placeholder="Найти бота, скилл или фразу…" aria-label="Поиск" autocomplete="off"><button id="reset" hidden>Сбросить</button></div>
+<div class="meta"><nav aria-label="Разделы"><a href="#bots">Боты</a><a href="#skills">12 скиллов</a><a href="#how">Как работает</a><a href="#assistant">Асистент</a></nav><span id="count" aria-live="polite"></span></div>
+</div></div>
+<main class="wrap">
+<section id="bots"><h2>9 ботов и их зоны</h2><div class="bots" id="botList"></div><p class="empty" id="e1">Ботов не найдено.</p></section>
+<section id="skills"><h2>12 общих скиллов</h2><div class="skills" id="skillList"></div><p class="empty" id="e2">Скиллов не найдено.</p></section>
+<section id="how"><h2>Как работают боты и скиллы</h2><ul class="how">
+<li>Библиотека из 12 скиллов общая на всех ботов, а границы ответственности и «свои» скиллы закреплены в профилях.</li>
+<li>Подходящий скилл бот подгружает сам по описанию задачи — специально напоминать обычно не нужно.</li>
+<li>Явно называть скилл нужно для ручных режимов (<code>grill-me</code> — «прожарь идею», <code>analiz</code> — «разбери глубоко», <code>itogi</code> — «сохрани итоги») или когда нужно гарантированно прогнать конкретный инструмент («прогони через humanizer», «сделай security-audit»).</li>
+<li>Стыковые задачи (например, акция + текст + выкладка на сайт) лучше давать одному ведущему боту или через Голову — пусть сам координирует соседей.</li>
+</ul></section>
+<section id="assistant"><h2>Личные скиллы Асистента</h2><p class="lead" style="margin-bottom:12px">Лежат в <code>.claude/skills/</code> репо <code>Assistant</code>.</p><div class="skills" id="asList"></div><p class="empty" id="e3">Ничего не найдено.</p></section>
+</main>
+<footer class="wrap">Служебная страница SmartShop. Не для клиентов.</footer>
+<script>
+const BOTS=[
+["Голова","координация, структура ботов, управление скиллами и профилями, быстрые общие задачи.",[["общие:","analiz","grill-me","itogi"]]],
+["Асистент","личная база знаний (<code>/workspace/Assistant</code>), финансы (ведомость доходов, банковские выписки).",[["","obsidian-markdown"],["общие:","analiz","itogi","grill-me"],["личные скиллы репо:","nachnem","razbor","svodka","proverka"]]],
+["Разработчик инфра","VPN-узлы, серверы HostHatch, домен <code>graykeel.com</code>, DNS Cloudflare, сторож, мониторинг, бэкапы.",[["","security-audit","systematic-debugging","verification-before-completion"]]],
+["Разработчик сервис","код сайта SmartShop, дизайн и вёрстка, хостинг/деплой, прайс-бот, <code>Smartshop_assistant</code>, LiveSklad.",[["","frontend-design","taste-skill","systematic-debugging","verification-before-completion"]]],
+["Сервис SmartShop","регламенты СЦ, прайсы, инструкции мастерам, найм, склад/касса LiveSklad.",[["общие:","analiz","grill-me","itogi"]]],
+["Маркетолог SmartShop","тексты сайта, копирайтинг, SEO, контент-план, Авито-продвижение, реклама (Директ и др.).",[["","humanizer","marketing-copywriting","marketing-seo"]]],
+["Скудист","монтажи СКУД (отдельное направление, не СЦ), карточки объектов <code>20 СКУД/</code>, фотоархив.",[["","obsidian-markdown","itogi"]]],
+["Жизнь","быт, покупки, подарки, поездки, личные дела.",[]],
+["Врач","здоровье, разбор симптомов/анализов/назначений, учебные медвопросы (доказательная медицина).",[]]];
+const SK=[
+["analiz","Глубокий анализ большого вопроса командой специалистов.",["разбери глубоко","анализ","углубись","собери команду"]],
+["grill-me","Прожарка идеи/плана/ТЗ раундами по 1–3 вопроса с рекомендацией и проверкой фактов.",["прожарь идею","допроси меня","проверь план вопросами"],"only"],
+["itogi","Запись итогов в <code>Assistant</code> (<code>ЖУРНАЛ.md</code>, карточка, <code>Задачи.md</code>).",["сохрани итоги","запиши в репозиторий","закрываем сессию"]],
+["verification-before-completion","Запрет говорить «готово/работает» без свежей реальной проверки (и оговорка про проверку на живом устройстве).",[],"auto","Срабатывает сам на техзадачах"],
+["systematic-debugging","4 фазы поиска корневой причины до любых фиксов + стоп после 3 неудачных попыток.",[],"auto","Срабатывает сам на ошибках/поломках"],
+["security-audit","Аудит безопасности по методике Cloudflare (SSH, порты, firewall, nginx, Docker, код, конфиги, утечки токенов/секретов).",["проверь на дыры/уязвимости","сделай аудит безопасности"]],
+["frontend-design","Дизайн-концепция и вёрстка до кода (подход Anthropic: палитра, шрифты, сетка без ИИ-клише).",["придумай дизайн","обнови стиль","сверстай страницу"]],
+["taste-skill","Визуальная критика и проверка готового сайта (первый экран за 3 секунды, ритм секций, мобильный адаптив, чистка дешёвого декора).",["покритикуй сайт","выглядит шаблонно","проверь на мобилке"]],
+["marketing-copywriting","Написание продающих текстов с нуля (лендинги, Авито, Яндекс Директ, контент-план, УТП, акции, посты, ответы на отзывы).",[]],
+["humanizer","Оживление готового текста, чистка ИИ-слога и канцелярита без потери цен/фактов.",["звучит как нейросеть","сделай по-человечески","убери воду"]],
+["marketing-seo","SEO-аудит, семантика, мета-теги, микроразметка, локальное SEO (Яндекс Бизнес, Яндекс Карты, 2ГИС).",[]],
+["obsidian-markdown","Корректный Markdown для базы знаний <code>Assistant</code>/Obsidian (викиссылки, таблицы, коллауты, YAML, настройки <code>.obsidian</code>).",[]]];
+const AS=[["nachnem","Старт сессии."],["razbor","Разбор входящих."],["svodka","Сводка."],["proverka","Проверка базы."]];
+const $=s=>document.querySelector(s);
+$("#botList").innerHTML=BOTS.map(([n,d,g])=>'<article class="bot item"><h3>'+n+'</h3><p>'+d+'</p>'+(g.length?'<div class="tags"><span class="l">Скиллы:</span>'+g.map(([l,...s])=>(l?'<span class="l">'+l+'</span>':'')+s.map(x=>'<button class="sk" data-go="'+x+'">'+x+'</button>').join('')).join('')+'</div>':'')+'</article>').join('');
+$("#skillList").innerHTML=SK.map(([n,d,p,f,ft])=>'<article class="skill item" id="s-'+n+'"><div><h3>'+n+'</h3>'+(f=="only"?'<span class="flag only">Только по явной просьбе</span>':f=="auto"?'<span class="flag auto">'+ft+'</span>':'')+'</div><div><p>'+d+'</p>'+(p.length?'<div class="chips">'+p.map(x=>'<button class="chip" data-copy="'+x+'" title="Скопировать">'+x+'</button>').join('')+'</div>':'')+'</div></article>').join('');
+$("#asList").innerHTML=AS.map(([n,d])=>'<article class="skill item" id="s-'+n+'"><div><h3>'+n+'</h3></div><div><p>'+d+'</p></div></article>').join('');
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.addEventListener("click",async e=>{const g=e.target.closest("[data-go]");if(g){const t=document.getElementById("s-"+g.dataset.go);if(t){if(t.classList.contains("hide")){q.value="";filter();}t.scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});t.classList.add("hl");setTimeout(()=>t.classList.remove("hl"),1600);}}
+const c=e.target.closest("[data-copy]");if(c){const txt=c.dataset.copy;try{await navigator.clipboard.writeText(txt)}catch(_){const a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}c.textContent="Скопировано";c.classList.add("ok");setTimeout(()=>{c.textContent=txt;c.classList.remove("ok")},1200);}});
+const q=$("#q"),items=[...document.querySelectorAll(".item")];
+function filter(){const v=q.value.trim().toLowerCase();let n=0;items.forEach(i=>{const m=!v||i.textContent.toLowerCase().includes(v);i.classList.toggle("hide",!m);if(m)n++});
+[["#botList","#e1"],["#skillList","#e2"],["#asList","#e3"]].forEach(([l,e])=>{$(e).style.display=$(l).querySelector(".item:not(.hide)")?"none":"block"});
+$("#reset").hidden=!v;$("#count").textContent=v?"Совпадений: "+n:"9 ботов · 12 скиллов · 4 скилла Асистента";}
+q.addEventListener("input",filter);$("#reset").onclick=()=>{q.value="";filter();q.focus()};filter();
+</script>
+</body>
+</html>
