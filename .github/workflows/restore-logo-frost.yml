@@ -1,0 +1,26 @@
+name: restore-logo-frost
+on:
+  push:
+    branches: [main]
+    paths:
+      - assets/logo-frost.png.b64
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode PNG
+        run: |
+          base64 -d assets/logo-frost.png.b64 > assets/logo-frost.png
+          git hash-object assets/logo-frost.png
+          test "$(git hash-object assets/logo-frost.png)" = "645b2b7b3dacd4b6ae209fef15c8aecf2a05ab7d"
+      - name: Commit binary PNG
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/logo-frost.png
+          git diff --cached --quiet && exit 0
+          git commit -m "Add binary assets/logo-frost.png for stub page"
+          git push origin HEAD:main
