@@ -1,4 +1,5 @@
 User-agent: *
 Disallow: /staff/
+Disallow: /bots-guide/
 
 Sitemap: https://smartshop.moscow/sitemap.xml
