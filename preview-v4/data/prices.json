@@ -1,0 +1,1061 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-28",
+  "currency": "RUB",
+  "is_demo_prices": true,
+  "note": "Пример структуры прайса с ориентировочными ценами. Перед публикацией в прод итоговые цены подтянутся автоматически из базы сервиса.",
+  "tiers": [
+    {
+      "id": "original",
+      "label": "Оригинал",
+      "short_label": "Оригинал\n365 дн.",
+      "warranty_days": 365,
+      "warranty_label": "365 дн."
+    },
+    {
+      "id": "good_copy",
+      "label": "Копия хор. качества",
+      "short_label": "Копия хор.\n90 дн.",
+      "warranty_days": 90,
+      "warranty_label": "90 дн."
+    },
+    {
+      "id": "budget_copy",
+      "label": "Бюджетная копия",
+      "short_label": "Бюджетная\n14 дн.",
+      "warranty_days": 14,
+      "warranty_label": "14 дн."
+    }
+  ],
+  "categories": [
+    {
+      "id": "smartphone",
+      "label": "Смартфон",
+      "brands": [
+        {
+          "id": "apple",
+          "label": "iPhone",
+          "models": [
+            {
+              "id": "iphone-15-pro",
+              "label": "iPhone 15 Pro",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 26900,
+                    "good_copy": 14900,
+                    "budget_copy": 9900
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 6900,
+                    "good_copy": 4500,
+                    "budget_copy": 3200
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель USB-C",
+                  "prices": {
+                    "original": 5900,
+                    "good_copy": 4200,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "water",
+                  "name": "Чистка после влаги",
+                  "desc": "попадание воды, ультразвуковая ванна",
+                  "fixed_price": 2500,
+                  "fixed_prefix": "от"
+                },
+                {
+                  "id": "audio",
+                  "name": "Замена динамика или микрофона",
+                  "desc": "тихий звук, хрипы, не слышно собеседника",
+                  "prices": {
+                    "original": 4900,
+                    "good_copy": 3500,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": 13900,
+                    "good_copy": 8900,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки и кнопок",
+                  "desc": "стекло корпуса, питание и громкость",
+                  "prices": {
+                    "original": 8500,
+                    "good_copy": 5900,
+                    "budget_copy": 4500
+                  }
+                },
+                {
+                  "id": "software",
+                  "name": "Прошивка и восстановление ПО",
+                  "desc": "зависания, сбой обновления",
+                  "fixed_price": 1500,
+                  "fixed_prefix": "от"
+                },
+                {
+                  "id": "board",
+                  "name": "Компонентный ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 4500,
+                  "fixed_prefix": "от"
+                }
+              ]
+            },
+            {
+              "id": "iphone-14",
+              "label": "iPhone 14",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 16900,
+                    "good_copy": 9900,
+                    "budget_copy": 6500
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 5500,
+                    "good_copy": 3900,
+                    "budget_copy": 2900
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель",
+                  "prices": {
+                    "original": 4900,
+                    "good_copy": 3500,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "water",
+                  "name": "Чистка после влаги",
+                  "desc": "попадание воды, ультразвуковая ванна",
+                  "fixed_price": 2500,
+                  "fixed_prefix": "от"
+                },
+                {
+                  "id": "audio",
+                  "name": "Замена динамика или микрофона",
+                  "desc": "тихий звук, хрипы, не слышно собеседника",
+                  "prices": {
+                    "original": 4200,
+                    "good_copy": 2900,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": 9900,
+                    "good_copy": 6500,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки и кнопок",
+                  "desc": "стекло корпуса, питание и громкость",
+                  "prices": {
+                    "original": 6500,
+                    "good_copy": 4900,
+                    "budget_copy": 3900
+                  }
+                },
+                {
+                  "id": "software",
+                  "name": "Прошивка и восстановление ПО",
+                  "desc": "зависания, сбой обновления",
+                  "fixed_price": 1500,
+                  "fixed_prefix": "от"
+                },
+                {
+                  "id": "board",
+                  "name": "Компонентный ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 4000,
+                  "fixed_prefix": "от"
+                }
+              ]
+            },
+            {
+              "id": "iphone-13",
+              "label": "iPhone 13",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 14900,
+                    "good_copy": 8900,
+                    "budget_copy": 5500
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 4900,
+                    "good_copy": 3500,
+                    "budget_copy": 2500
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель",
+                  "prices": {
+                    "original": 4500,
+                    "good_copy": 3200,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "water",
+                  "name": "Чистка после влаги",
+                  "desc": "попадание воды, ультразвуковая ванна",
+                  "fixed_price": 2500,
+                  "fixed_prefix": "от"
+                },
+                {
+                  "id": "audio",
+                  "name": "Замена динамика или микрофона",
+                  "desc": "тихий звук, хрипы, не слышно собеседника",
+                  "prices": {
+                    "original": 3900,
+                    "good_copy": 2700,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": 8900,
+                    "good_copy": 5900,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки и кнопок",
+                  "desc": "стекло корпуса, питание и громкость",
+                  "prices": {
+                    "original": 5900,
+                    "good_copy": 4500,
+                    "budget_copy": 3500
+                  }
+                },
+                {
+                  "id": "software",
+                  "name": "Прошивка и восстановление ПО",
+                  "desc": "зависания, сбой обновления",
+                  "fixed_price": 1500,
+                  "fixed_prefix": "от"
+                },
+                {
+                  "id": "board",
+                  "name": "Компонентный ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 3900,
+                  "fixed_prefix": "от"
+                }
+              ]
+            },
+            {
+              "id": "iphone-12",
+              "label": "iPhone 12",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 11900,
+                    "good_copy": 6900,
+                    "budget_copy": 4500
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 4200,
+                    "good_copy": 3100,
+                    "budget_copy": 2300
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель",
+                  "prices": {
+                    "original": 3900,
+                    "good_copy": 2900,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "water",
+                  "name": "Чистка после влаги",
+                  "desc": "попадание воды, ультразвуковая ванна",
+                  "fixed_price": 2000,
+                  "fixed_prefix": "от"
+                },
+                {
+                  "id": "audio",
+                  "name": "Замена динамика или микрофона",
+                  "desc": "тихий звук, хрипы, не слышно собеседника",
+                  "prices": {
+                    "original": 3500,
+                    "good_copy": 2500,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": 7500,
+                    "good_copy": 4900,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки и кнопок",
+                  "desc": "стекло корпуса, питание и громкость",
+                  "prices": {
+                    "original": 5200,
+                    "good_copy": 3900,
+                    "budget_copy": 3100
+                  }
+                },
+                {
+                  "id": "software",
+                  "name": "Прошивка и восстановление ПО",
+                  "desc": "зависания, сбой обновления",
+                  "fixed_price": 1500,
+                  "fixed_prefix": "от"
+                },
+                {
+                  "id": "board",
+                  "name": "Компонентный ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 3500,
+                  "fixed_prefix": "от"
+                }
+              ]
+            },
+            {
+              "id": "iphone-11",
+              "label": "iPhone 11",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 7900,
+                    "good_copy": 4900,
+                    "budget_copy": 3500
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 3500,
+                    "good_copy": 2700,
+                    "budget_copy": 1900
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель",
+                  "prices": {
+                    "original": 3500,
+                    "good_copy": 2500,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "water",
+                  "name": "Чистка после влаги",
+                  "desc": "попадание воды, ультразвуковая ванна",
+                  "fixed_price": 2000,
+                  "fixed_prefix": "от"
+                },
+                {
+                  "id": "audio",
+                  "name": "Замена динамика или микрофона",
+                  "desc": "тихий звук, хрипы, не слышно собеседника",
+                  "prices": {
+                    "original": 2900,
+                    "good_copy": 2100,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": 5900,
+                    "good_copy": 3900,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки и кнопок",
+                  "desc": "стекло корпуса, питание и громкость",
+                  "prices": {
+                    "original": 4500,
+                    "good_copy": 3500,
+                    "budget_copy": 2800
+                  }
+                },
+                {
+                  "id": "software",
+                  "name": "Прошивка и восстановление ПО",
+                  "desc": "зависания, сбой обновления",
+                  "fixed_price": 1500,
+                  "fixed_prefix": "от"
+                },
+                {
+                  "id": "board",
+                  "name": "Компонентный ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 3200,
+                  "fixed_prefix": "от"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "samsung",
+          "label": "Samsung",
+          "models": [
+            {
+              "id": "galaxy-s23",
+              "label": "Galaxy S23",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 15900,
+                    "good_copy": 9900,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 4500,
+                    "good_copy": 3200,
+                    "budget_copy": 2400
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель USB-C",
+                  "prices": {
+                    "original": 3900,
+                    "good_copy": 2900,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "water",
+                  "name": "Чистка после влаги",
+                  "desc": "попадание воды, ультразвуковая ванна",
+                  "fixed_price": 2500,
+                  "fixed_prefix": "от"
+                },
+                {
+                  "id": "audio",
+                  "name": "Замена динамика или микрофона",
+                  "desc": "тихий звук, хрипы, не слышно собеседника",
+                  "prices": {
+                    "original": 3500,
+                    "good_copy": 2500,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": 7900,
+                    "good_copy": 5200,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки и кнопок",
+                  "desc": "стекло корпуса, питание и громкость",
+                  "prices": {
+                    "original": 4200,
+                    "good_copy": 2900,
+                    "budget_copy": 2200
+                  }
+                },
+                {
+                  "id": "software",
+                  "name": "Прошивка и восстановление ПО",
+                  "desc": "зависания, сбой обновления",
+                  "fixed_price": 1500,
+                  "fixed_prefix": "от"
+                },
+                {
+                  "id": "board",
+                  "name": "Компонентный ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 3800,
+                  "fixed_prefix": "от"
+                }
+              ]
+            },
+            {
+              "id": "galaxy-a54",
+              "label": "Galaxy A54",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 8900,
+                    "good_copy": 5500,
+                    "budget_copy": 3900
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 3500,
+                    "good_copy": 2600,
+                    "budget_copy": 1900
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель USB-C",
+                  "prices": {
+                    "original": 2900,
+                    "good_copy": 2200,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "water",
+                  "name": "Чистка после влаги",
+                  "desc": "попадание воды, ультразвуковая ванна",
+                  "fixed_price": 2000,
+                  "fixed_prefix": "от"
+                },
+                {
+                  "id": "audio",
+                  "name": "Замена динамика или микрофона",
+                  "desc": "тихий звук, хрипы, не слышно собеседника",
+                  "prices": {
+                    "original": 2800,
+                    "good_copy": 2100,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": 4900,
+                    "good_copy": 3500,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки и кнопок",
+                  "desc": "стекло корпуса, питание и громкость",
+                  "prices": {
+                    "original": 3200,
+                    "good_copy": 2400,
+                    "budget_copy": 1900
+                  }
+                },
+                {
+                  "id": "software",
+                  "name": "Прошивка и восстановление ПО",
+                  "desc": "зависания, сбой обновления",
+                  "fixed_price": 1500,
+                  "fixed_prefix": "от"
+                },
+                {
+                  "id": "board",
+                  "name": "Компонентный ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 3000,
+                  "fixed_prefix": "от"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "xiaomi",
+          "label": "Xiaomi",
+          "models": [
+            {
+              "id": "redmi-note-13",
+              "label": "Redmi Note 13",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 6900,
+                    "good_copy": 4500,
+                    "budget_copy": 3200
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 3200,
+                    "good_copy": 2400,
+                    "budget_copy": 1800
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель USB-C",
+                  "prices": {
+                    "original": 2500,
+                    "good_copy": 1900,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "water",
+                  "name": "Чистка после влаги",
+                  "desc": "попадание воды, ультразвуковая ванна",
+                  "fixed_price": 2000,
+                  "fixed_prefix": "от"
+                },
+                {
+                  "id": "audio",
+                  "name": "Замена динамика или микрофона",
+                  "desc": "тихий звук, хрипы, не слышно собеседника",
+                  "prices": {
+                    "original": 2500,
+                    "good_copy": 1900,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": 4200,
+                    "good_copy": 2900,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки и кнопок",
+                  "desc": "крышка корпуса, питание и громкость",
+                  "prices": {
+                    "original": 2900,
+                    "good_copy": 2100,
+                    "budget_copy": 1700
+                  }
+                },
+                {
+                  "id": "software",
+                  "name": "Прошивка и восстановление ПО",
+                  "desc": "зависания, сбой обновления",
+                  "fixed_price": 1500,
+                  "fixed_prefix": "от"
+                },
+                {
+                  "id": "board",
+                  "name": "Компонентный ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 2800,
+                  "fixed_prefix": "от"
+                }
+              ]
+            },
+            {
+              "id": "poco-x6",
+              "label": "POCO X6",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 7900,
+                    "good_copy": 5200,
+                    "budget_copy": 3800
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 3500,
+                    "good_copy": 2500,
+                    "budget_copy": 1900
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель USB-C",
+                  "prices": {
+                    "original": 2700,
+                    "good_copy": 2100,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "water",
+                  "name": "Чистка после влаги",
+                  "desc": "попадание воды, ультразвуковая ванна",
+                  "fixed_price": 2000,
+                  "fixed_prefix": "от"
+                },
+                {
+                  "id": "audio",
+                  "name": "Замена динамика или микрофона",
+                  "desc": "тихий звук, хрипы, не слышно собеседника",
+                  "prices": {
+                    "original": 2700,
+                    "good_copy": 2000,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": 4500,
+                    "good_copy": 3200,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки и кнопок",
+                  "desc": "крышка корпуса, питание и громкость",
+                  "prices": {
+                    "original": 3100,
+                    "good_copy": 2300,
+                    "budget_copy": 1800
+                  }
+                },
+                {
+                  "id": "software",
+                  "name": "Прошивка и восстановление ПО",
+                  "desc": "зависания, сбой обновления",
+                  "fixed_price": 1500,
+                  "fixed_prefix": "от"
+                },
+                {
+                  "id": "board",
+                  "name": "Компонентный ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 3000,
+                  "fixed_prefix": "от"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "honor",
+          "label": "Honor",
+          "models": [
+            {
+              "id": "honor-x8b",
+              "label": "Honor X8b",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 7500,
+                    "good_copy": 4900,
+                    "budget_copy": 3500
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 3200,
+                    "good_copy": 2400,
+                    "budget_copy": 1800
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель USB-C",
+                  "prices": {
+                    "original": 2600,
+                    "good_copy": 1900,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "water",
+                  "name": "Чистка после влаги",
+                  "desc": "попадание воды, ультразвуковая ванна",
+                  "fixed_price": 2000,
+                  "fixed_prefix": "от"
+                },
+                {
+                  "id": "audio",
+                  "name": "Замена динамика или микрофона",
+                  "desc": "тихий звук, хрипы, не слышно собеседника",
+                  "prices": {
+                    "original": 2600,
+                    "good_copy": 1900,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": 4400,
+                    "good_copy": 3100,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки и кнопок",
+                  "desc": "крышка корпуса, питание и громкость",
+                  "prices": {
+                    "original": 2900,
+                    "good_copy": 2200,
+                    "budget_copy": 1700
+                  }
+                },
+                {
+                  "id": "software",
+                  "name": "Прошивка и восстановление ПО",
+                  "desc": "зависания, сбой обновления",
+                  "fixed_price": 1500,
+                  "fixed_prefix": "от"
+                },
+                {
+                  "id": "board",
+                  "name": "Компонентный ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 2900,
+                  "fixed_prefix": "от"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "laptop",
+      "label": "Ноутбук",
+      "brands": [
+        {
+          "id": "macbook",
+          "label": "Apple MacBook",
+          "models": [
+            {
+              "id": "macbook-air-m1",
+              "label": "MacBook Air 13\" M1",
+              "services": [
+                {
+                  "id": "laptop-service",
+                  "name": "Чистка и замена термопасты",
+                  "desc": "перегрев, шум вентилятора, профилактика",
+                  "fixed_price": 3500,
+                  "fixed_prefix": "от"
+                },
+                {
+                  "id": "display",
+                  "name": "Замена матрицы / экрана в сборе",
+                  "desc": "трещины, полосы, нет изображения",
+                  "prices": {
+                    "original": 28900,
+                    "good_copy": 19900,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, вздулся, не держит заряд",
+                  "prices": {
+                    "original": 11900,
+                    "good_copy": 7900,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Ремонт разъёма питания USB-C",
+                  "desc": "не заряжается, отходит кабель",
+                  "prices": {
+                    "original": 5900,
+                    "good_copy": 4200,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "software",
+                  "name": "Установка и восстановление macOS",
+                  "desc": "сбой системы, перенос данных",
+                  "fixed_price": 2500,
+                  "fixed_prefix": "от"
+                },
+                {
+                  "id": "board",
+                  "name": "Компонентный ремонт материнской платы",
+                  "desc": "не включается, залитие, короткое замыкание",
+                  "fixed_price": 6500,
+                  "fixed_prefix": "от"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "windows-laptop",
+          "label": "Ноутбуки Windows",
+          "models": [
+            {
+              "id": "windows-standard",
+              "label": "ASUS / Lenovo / HP / Acer (типовые работы)",
+              "services": [
+                {
+                  "id": "laptop-service",
+                  "name": "Чистка системы охлаждения и термопаста",
+                  "desc": "греется, шумит, сбрасывает частоты",
+                  "fixed_price": 2500,
+                  "fixed_prefix": "от"
+                },
+                {
+                  "id": "display",
+                  "name": "Замена матрицы экрана",
+                  "desc": "разбит экран, полосы, нет подсветки",
+                  "prices": {
+                    "original": 8900,
+                    "good_copy": 6500,
+                    "budget_copy": 4900
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "не держит заряд, работает только от сети",
+                  "prices": {
+                    "original": 5900,
+                    "good_copy": 3900,
+                    "budget_copy": 2900
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма питания",
+                  "desc": "не заряжается, отходит штекер",
+                  "fixed_price": 2900,
+                  "fixed_prefix": "от"
+                },
+                {
+                  "id": "software",
+                  "name": "Установка Windows, драйверов и чистка ПО",
+                  "desc": "тормозит, синий экран, сбой запуска",
+                  "fixed_price": 2000,
+                  "fixed_prefix": "от"
+                },
+                {
+                  "id": "board",
+                  "name": "Компонентный ремонт платы и цепей питания",
+                  "desc": "не включается, залитие, нет старта",
+                  "fixed_price": 4500,
+                  "fixed_prefix": "от"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

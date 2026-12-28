@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220">
+  <defs>
+    <g id="tile">
+      <rect x="-42" y="-23" width="84" height="46" rx="9" fill="none" stroke="#2C3440" stroke-width="1.5"/>
+      <text x="0" y="-4" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" letter-spacing="2.4" fill="#323B48">SMART</text>
+      <text x="0" y="14" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" letter-spacing="3.8" fill="#323B48">SHOP</text>
+    </g>
+  </defs>
+  <use href="#tile" transform="translate(55, 55) rotate(-45)"/>
+  <use href="#tile" transform="translate(165, 165) rotate(-45)"/>
+  <use href="#tile" transform="translate(165, 55) rotate(-45)"/>
+  <use href="#tile" transform="translate(55, 165) rotate(-45)"/>
+</svg>
