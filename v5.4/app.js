@@ -137,7 +137,7 @@
         const matches = models.filter(m => m.id === params.get("model"));
         if (matches.length === 1) {
           const m = matches[0];
-          await selectModel(models.indexOf(m), false, params.get("service"));
+          await selectModel(models.indexOf(m), params.get("service"));
         } else {
           input.focus();
           list.hidden = false;
@@ -202,12 +202,21 @@
       arrow +
       "</button>";
   }
+  const artHome=art.parentElement;
+  const narrow=matchMedia("(max-width: 800px)");
+  function positionArt() {
+    const slot=stage.querySelector(".device-view");
+    if (slot && narrow.matches) slot.append(art);
+    else if (art.parentElement!==artHome) artHome.prepend(art);
+  }
+  narrow.addEventListener("change",positionArt);
   function show(html, device = "smartphone") {
     hideList();
     $("#landing").hidden = true;
     stage.hidden = false;
     stage.innerHTML = html;
     art.dataset.type = device;
+    positionArt();
     $("#panel").focus({ preventScroll: true });
     window.scrollTo(0, 0);
   }
@@ -223,6 +232,7 @@
     input.value = "";
     stage.hidden = true;
     stage.replaceChildren();
+    positionArt();
     $("#landing").hidden = false;
     window.scrollTo(0, 0);
     if (focus) {
@@ -251,7 +261,7 @@
       )
       .join("");
     show(
-      `${back()}<h2>Что случилось<br>с устройством?</h2><div class="tabs">${tabs}</div><div class="symptoms">${problems.map(([key, pic, text]) => `<button data-issue="${key}" data-part="${key}">${icon(pic)}${text}${arrow}</button>`).join("")}</div><button class="link" data-action="browse">Смотреть цены по модели ${arrow}</button>`,
+      `${back()}<h2>Что случилось<br>с устройством?</h2><div class="tabs">${tabs}</div><div class="device-view"></div><div class="symptoms">${problems.map(([key, pic, text]) => `<button data-issue="${key}" data-part="${key}">${icon(pic)}${text}${arrow}</button>`).join("")}</div><button class="link" data-action="browse">Смотреть цены по модели ${arrow}</button>`,
       type,
     );
   }
@@ -262,39 +272,18 @@
     const kind =
       db?.categories.find((c) => c.id === type)?.label ||
       { smartphone: "Смартфон", tablet: "Планшет", laptop: "Ноутбук" }[type];
-    const text = id === "other" ? "Опишу проблему в чате." : symptom[2] + ".";
-    currentMessage = `Здравствуйте! ${kind}. ${text} Помогите определить модель и стоимость ремонта.`;
-    show(
-      `${back("issues","Выбрать другую поломку")}<h2>${symptom[2]}</h2>
-      <p>${kind}. Введите название модели или отправьте мастеру описание проблемы.</p>
-      <input id="device" type="search" maxlength="80" autocomplete="off" aria-label="Поиск модели" placeholder="${type==="smartphone" ? "Например, айфон 13" : type==="laptop" ? "Например, MacBook Air" : "Например, iPad"}"/>
-      <div id="choices"></div>${contactButton("Написать мастеру")}`,type);
-    const field=$("#device"), choices=$("#choices");
-    function refresh(limit=5) {
-      const rows=hits(field.value,type);
-      const q=norm(field.value);
-      const fuzzy=!rows.length && q.length>=5;
-      if(fuzzy) models.forEach((m,i)=>{
-        if(m.type===type && m.keys.some(k=>oneTypo(q,k))) rows.push({m,i});
-      });
-      const typed=field.value.trim();
-      currentMessage=`Здравствуйте! ${kind}. ${typed ? "Модель — "+typed+". " : ""}${text} Подскажите стоимость и срок ремонта.`;
-      choices.innerHTML=(fuzzy && rows.length ? "<small>Возможно, вы имели в виду</small>" : "")+
-        rows.slice(0,limit).map(({m,i})=>`<button class="row" data-pick="${i}"><span>${escape(m.title)}</span>${m.lookup?"<small>Уточнить</small>":""}${arrow}</button>`).join("")+
-        (rows.length>limit ? '<button class="link" id="more-issues">Показать ещё</button>' : "")+
-        (!rows.length ? "<p>Модель не найдена. Мастер поможет уточнить стоимость.</p>" : "");
-      if($("#more-issues")) $("#more-issues").onclick=()=>{
-        refresh(limit+10);
-        choices.querySelectorAll("[data-pick]")[limit]?.focus();
-      };
-    }
-    field.oninput=()=>refresh();
-    field.onkeydown=e=>{
-      if(e.key!=="Enter") return;
-      const exact=hits(field.value,type).filter(({m})=>m.keys.includes(norm(field.value)));
-      if(exact.length===1) selectModel(exact[0].i,true);
+    const hints = {
+      display:"Сообщите мастеру, есть ли изображение и реагирует ли экран на касания.",
+      battery:"Расскажите, как быстро падает заряд и выключается ли устройство само.",
+      charging:"Расскажите, появляется ли значок зарядки и прерывается ли зарядка при движении кабеля.",
+      water:"Сообщите мастеру, какая жидкость попала внутрь и когда это произошло.",
+      power:"Расскажите, что происходит при нажатии кнопки питания.",
+      other:"Опишите, что произошло. В мессенджере можно приложить фото или видео."
     };
-    refresh();
+    currentMessage = "Здравствуйте! " + kind + ". " + (id==="other" ? "Хочу описать проблему. " : symptom[2]+". ") + "Подскажите, сколько может стоить ремонт и когда можно подойти?";
+    show(back("issues","Выбрать другую поломку") +
+      '<h2>'+escape(symptom[2])+'</h2><div class="device-view"></div><p>'+hints[id]+'</p>'+
+      contactButton("Написать мастеру"),type);
   }
   function variants(s) {
     if (Number.isFinite(s.fixed_price) && s.fixed_price > 0)
@@ -303,7 +292,7 @@
       .map((t) => ({ tier:t.id, price: s.prices?.[t.id], title: tierName(t), days: t.warranty_days }))
       .filter((v) => Number.isFinite(v.price) && v.price > 0);
   }
-  async function selectModel(i, byIssue = false, requested = null) {
+  async function selectModel(i, requested = null) {
     const id=++requestNo;
     const model=models[i];
     if(!model.lookup && !model.services.length) {
@@ -319,39 +308,18 @@
         if(pack.quotes?.length) db.quotes=pack.quotes;
       } catch {
         if(id!==requestNo)return;
-        currentMessage=`Здравствуйте! ${model.title}. ${byIssue?symptom[2]+". ":""}Подскажите стоимость ремонта.`;
+        currentMessage=`Здравствуйте! ${model.title}. Подскажите стоимость ремонта.`;
         show(`${back()}<h2>${escape(model.title)}</h2><p>Цены временно недоступны. Уточните стоимость у мастера.</p>${contactButton()}`,model.type);
         return;
       }
     }
     selected = model;
     type = selected.type;
-    if (!byIssue) symptom = null;
+    symptom = null;
     if (selected.lookup) {
       currentMessage = `Здравствуйте! У меня ${selected.title}. Подскажите стоимость и срок ремонта. Проблема — `;
-      if (symptom) {
-        currentMessage=`Здравствуйте! ${selected.title}. ${symptom[2]}. Подскажите стоимость и срок ремонта.`;
-        show(`${back("device","Изменить модель")}<h2>${escape(selected.title)}</h2><p>${symptom[2]}. Мастер уточнит стоимость и срок ремонта. Модель и поломка уже в сообщении.</p>${contactButton("Написать мастеру")}`,type);
-        return;
-      }
       highlight();
       show(`${back("browse","Изменить модель")}<h2>${escape(selected.title)}</h2><p>Для этой модели пока нет цен на сайте. Опишите поломку в сообщении мастеру. Если знаете номер модели, добавьте его к описанию.</p>${contactButton("Описать поломку")}`,type);
-      return;
-    }
-    if (symptom) {
-      const part = type==="laptop" && symptom[0]==="display" ? "matrix" : symptom[0];
-      const n = selected.services.findIndex((s) => s.id === part);
-      if (n >= 0 && part !== "charging") {
-        details(n);
-        return;
-      }
-      // A symptom alone cannot establish that the board or the connector needs replacing.
-      service = null;
-      currentMessage = `Здравствуйте! ${selected.title}. ${symptom[2]}. Подскажите, когда можно подойти на диагностику и сколько может стоить ремонт?`;
-      show(
-        `${back("device", "Изменить модель")}<h2>${escape(selected.title)}</h2><p>${symptom[2]}. Для этой неисправности стоимость уточнит мастер после осмотра.</p>${contactButton()}<button class="link" data-action="all">Все услуги для модели ${arrow}</button>`,
-        type,
-      );
       return;
     }
     const choice=selected.services.findIndex(s=>s.id===requested);
@@ -399,7 +367,7 @@
         : "Условия гарантии мастер уточнит до начала работ."
       : "Для этой услуги цену уточнит мастер.";
     show(
-      `${symptom ? back("device", "Изменить модель") : back("all", "Все услуги")}<h2>${escape(service.name)}</h2><p>${escape(selected.title)}</p><div class="options">${rows}</div><p class="service-note">${note}</p><button class="bundle-link" data-action="bundle">${icon("plus")} Добавить ещё услугу</button><div class="summary"><b>Сообщение мастеру</b><p id="quote" aria-live="polite"></p>${contactButton("Выбрать мессенджер")}</div>`,
+      `${back("all", "Все услуги")}<h2>${escape(service.name)}</h2><p>${escape(selected.title)}</p><div class="options">${rows}</div><p class="service-note">${note}</p><button class="bundle-link" data-action="bundle">${icon("plus")} Добавить ещё услугу</button><div class="summary"><b>Сообщение мастеру</b><p id="quote" aria-live="polite"></p>${contactButton("Выбрать мессенджер")}</div>`,
       type,
     );
     updateMessage();
@@ -543,7 +511,6 @@
       list.querySelectorAll("[data-model]")[first]?.focus();
       return;
     }
-    if (d.pick != null) return selectModel(Number(d.pick),true);
     if (d.model != null) return selectModel(Number(d.model));
     if (d.typeChoice) return issueMenu(d.typeChoice);
     if (d.issue) return issueDetail(d.issue);
@@ -570,9 +537,6 @@
         break;
       case "issues":
         issueMenu(type);
-        break;
-      case "device":
-        issueDetail(symptom[0]);
         break;
       case "all":
         services();
