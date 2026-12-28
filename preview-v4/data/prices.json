@@ -2,8 +2,8 @@
   "schema_version": 1,
   "updated_at": "2026-12-28",
   "currency": "RUB",
-  "is_demo_prices": true,
-  "note": "Пример структуры прайса с ориентировочными ценами. Перед публикацией в прод итоговые цены подтянутся автоматически из базы сервиса.",
+  "is_demo_prices": false,
+  "note": "Реальные итоговые клиентские цены из базы прайс-бота SmartShop (@SmartShop_price_bot), рассчитаны его формулой. Первичная диагностика — бесплатно. Прочерк — в прайсах нет запчасти этого класса.",
   "tiers": [
     {
       "id": "original",
@@ -37,17 +37,17 @@
           "label": "iPhone",
           "models": [
             {
-              "id": "iphone-15-pro",
-              "label": "iPhone 15 Pro",
+              "id": "iphone-11",
+              "label": "iPhone 11",
               "services": [
                 {
                   "id": "display",
                   "name": "Замена дисплея",
                   "desc": "трещины, пятна, полосы, нет отклика",
                   "prices": {
-                    "original": 26900,
-                    "good_copy": 14900,
-                    "budget_copy": 9900
+                    "original": 6190,
+                    "good_copy": 5090,
+                    "budget_copy": 4290
                   }
                 },
                 {
@@ -55,96 +55,9 @@
                   "name": "Замена аккумулятора",
                   "desc": "быстро садится, выключается на холоде",
                   "prices": {
-                    "original": 6900,
-                    "good_copy": 4500,
-                    "budget_copy": 3200
-                  }
-                },
-                {
-                  "id": "charging",
-                  "name": "Замена разъёма зарядки",
-                  "desc": "не заряжается, отходит кабель USB-C",
-                  "prices": {
-                    "original": 5900,
-                    "good_copy": 4200,
-                    "budget_copy": null
-                  }
-                },
-                {
-                  "id": "water",
-                  "name": "Чистка после влаги",
-                  "desc": "попадание воды, ультразвуковая ванна",
-                  "fixed_price": 2500,
-                  "fixed_prefix": "от"
-                },
-                {
-                  "id": "audio",
-                  "name": "Замена динамика или микрофона",
-                  "desc": "тихий звук, хрипы, не слышно собеседника",
-                  "prices": {
-                    "original": 4900,
-                    "good_copy": 3500,
-                    "budget_copy": null
-                  }
-                },
-                {
-                  "id": "camera",
-                  "name": "Замена камеры",
-                  "desc": "мутное фото, не фокусируется",
-                  "prices": {
-                    "original": 13900,
-                    "good_copy": 8900,
-                    "budget_copy": null
-                  }
-                },
-                {
-                  "id": "backglass",
-                  "name": "Замена задней крышки и кнопок",
-                  "desc": "стекло корпуса, питание и громкость",
-                  "prices": {
-                    "original": 8500,
-                    "good_copy": 5900,
-                    "budget_copy": 4500
-                  }
-                },
-                {
-                  "id": "software",
-                  "name": "Прошивка и восстановление ПО",
-                  "desc": "зависания, сбой обновления",
-                  "fixed_price": 1500,
-                  "fixed_prefix": "от"
-                },
-                {
-                  "id": "board",
-                  "name": "Компонентный ремонт платы",
-                  "desc": "не включается, перезагрузки, нет сети",
-                  "fixed_price": 4500,
-                  "fixed_prefix": "от"
-                }
-              ]
-            },
-            {
-              "id": "iphone-14",
-              "label": "iPhone 14",
-              "services": [
-                {
-                  "id": "display",
-                  "name": "Замена дисплея",
-                  "desc": "трещины, пятна, полосы, нет отклика",
-                  "prices": {
-                    "original": 16900,
-                    "good_copy": 9900,
-                    "budget_copy": 6500
-                  }
-                },
-                {
-                  "id": "battery",
-                  "name": "Замена аккумулятора",
-                  "desc": "быстро садится, выключается на холоде",
-                  "prices": {
-                    "original": 5500,
-                    "good_copy": 3900,
-                    "budget_copy": 2900
+                    "original": 6090,
+                    "good_copy": 3590,
+                    "budget_copy": 2990
                   }
                 },
                 {
@@ -152,76 +65,57 @@
                   "name": "Замена разъёма зарядки",
                   "desc": "не заряжается, отходит кабель",
                   "prices": {
-                    "original": 4900,
-                    "good_copy": 3500,
-                    "budget_copy": null
-                  }
-                },
-                {
-                  "id": "water",
-                  "name": "Чистка после влаги",
-                  "desc": "попадание воды, ультразвуковая ванна",
-                  "fixed_price": 2500,
-                  "fixed_prefix": "от"
-                },
-                {
-                  "id": "audio",
-                  "name": "Замена динамика или микрофона",
-                  "desc": "тихий звук, хрипы, не слышно собеседника",
-                  "prices": {
-                    "original": 4200,
-                    "good_copy": 2900,
+                    "original": 3590,
+                    "good_copy": null,
                     "budget_copy": null
                   }
                 },
                 {
                   "id": "camera",
-                  "name": "Замена камеры",
+                  "name": "Замена основной камеры",
                   "desc": "мутное фото, не фокусируется",
                   "prices": {
-                    "original": 9900,
-                    "good_copy": 6500,
+                    "original": 4090,
+                    "good_copy": null,
                     "budget_copy": null
                   }
                 },
                 {
                   "id": "backglass",
-                  "name": "Замена задней крышки и кнопок",
-                  "desc": "стекло корпуса, питание и громкость",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
                   "prices": {
-                    "original": 6500,
-                    "good_copy": 4900,
-                    "budget_copy": 3900
+                    "original": 3290,
+                    "good_copy": 2790,
+                    "budget_copy": null
                   }
                 },
                 {
-                  "id": "software",
-                  "name": "Прошивка и восстановление ПО",
-                  "desc": "зависания, сбой обновления",
-                  "fixed_price": 1500,
-                  "fixed_prefix": "от"
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 2290
                 },
                 {
                   "id": "board",
-                  "name": "Компонентный ремонт платы",
+                  "name": "Ремонт платы",
                   "desc": "не включается, перезагрузки, нет сети",
-                  "fixed_price": 4000,
-                  "fixed_prefix": "от"
+                  "fixed_price": 5590
                 }
               ]
             },
             {
-              "id": "iphone-13",
-              "label": "iPhone 13",
+              "id": "iphone-11-pro",
+              "label": "iPhone 11 Pro",
               "services": [
                 {
                   "id": "display",
                   "name": "Замена дисплея",
                   "desc": "трещины, пятна, полосы, нет отклика",
                   "prices": {
-                    "original": 14900,
-                    "good_copy": 8900,
-                    "budget_copy": 5500
+                    "original": 10890,
+                    "good_copy": 6090,
+                    "budget_copy": 4290
                   }
                 },
                 {
@@ -229,9 +123,9 @@
                   "name": "Замена аккумулятора",
                   "desc": "быстро садится, выключается на холоде",
                   "prices": {
-                    "original": 4900,
-                    "good_copy": 3500,
-                    "budget_copy": 2500
+                    "original": null,
+                    "good_copy": 4090,
+                    "budget_copy": 3290
                   }
                 },
                 {
@@ -239,61 +133,110 @@
                   "name": "Замена разъёма зарядки",
                   "desc": "не заряжается, отходит кабель",
                   "prices": {
-                    "original": 4500,
-                    "good_copy": 3200,
-                    "budget_copy": null
-                  }
-                },
-                {
-                  "id": "water",
-                  "name": "Чистка после влаги",
-                  "desc": "попадание воды, ультразвуковая ванна",
-                  "fixed_price": 2500,
-                  "fixed_prefix": "от"
-                },
-                {
-                  "id": "audio",
-                  "name": "Замена динамика или микрофона",
-                  "desc": "тихий звук, хрипы, не слышно собеседника",
-                  "prices": {
-                    "original": 3900,
-                    "good_copy": 2700,
+                    "original": 5290,
+                    "good_copy": null,
                     "budget_copy": null
                   }
                 },
                 {
                   "id": "camera",
-                  "name": "Замена камеры",
+                  "name": "Замена основной камеры",
                   "desc": "мутное фото, не фокусируется",
                   "prices": {
-                    "original": 8900,
-                    "good_copy": 5900,
+                    "original": 5990,
+                    "good_copy": null,
                     "budget_copy": null
                   }
                 },
                 {
                   "id": "backglass",
-                  "name": "Замена задней крышки и кнопок",
-                  "desc": "стекло корпуса, питание и громкость",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
                   "prices": {
-                    "original": 5900,
-                    "good_copy": 4500,
-                    "budget_copy": 3500
+                    "original": 3590,
+                    "good_copy": 2990,
+                    "budget_copy": null
                   }
                 },
                 {
-                  "id": "software",
-                  "name": "Прошивка и восстановление ПО",
-                  "desc": "зависания, сбой обновления",
-                  "fixed_price": 1500,
-                  "fixed_prefix": "от"
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 2290
                 },
                 {
                   "id": "board",
-                  "name": "Компонентный ремонт платы",
+                  "name": "Ремонт платы",
                   "desc": "не включается, перезагрузки, нет сети",
-                  "fixed_price": 3900,
-                  "fixed_prefix": "от"
+                  "fixed_price": 5590
+                }
+              ]
+            },
+            {
+              "id": "iphone-11-pro-max",
+              "label": "iPhone 11 Pro Max",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 12490,
+                    "good_copy": 7990,
+                    "budget_copy": 4290
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": null,
+                    "good_copy": 4190,
+                    "budget_copy": 3290
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель",
+                  "prices": {
+                    "original": 6290,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена основной камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": 5990,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
+                  "prices": {
+                    "original": 3590,
+                    "good_copy": 2990,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 2290
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 5590
                 }
               ]
             },
@@ -306,9 +249,9 @@
                   "name": "Замена дисплея",
                   "desc": "трещины, пятна, полосы, нет отклика",
                   "prices": {
-                    "original": 11900,
-                    "good_copy": 6900,
-                    "budget_copy": 4500
+                    "original": 10490,
+                    "good_copy": 7190,
+                    "budget_copy": 4390
                   }
                 },
                 {
@@ -316,9 +259,9 @@
                   "name": "Замена аккумулятора",
                   "desc": "быстро садится, выключается на холоде",
                   "prices": {
-                    "original": 4200,
-                    "good_copy": 3100,
-                    "budget_copy": 2300
+                    "original": 12290,
+                    "good_copy": 4690,
+                    "budget_copy": 3090
                   }
                 },
                 {
@@ -326,76 +269,57 @@
                   "name": "Замена разъёма зарядки",
                   "desc": "не заряжается, отходит кабель",
                   "prices": {
-                    "original": 3900,
-                    "good_copy": 2900,
-                    "budget_copy": null
-                  }
-                },
-                {
-                  "id": "water",
-                  "name": "Чистка после влаги",
-                  "desc": "попадание воды, ультразвуковая ванна",
-                  "fixed_price": 2000,
-                  "fixed_prefix": "от"
-                },
-                {
-                  "id": "audio",
-                  "name": "Замена динамика или микрофона",
-                  "desc": "тихий звук, хрипы, не слышно собеседника",
-                  "prices": {
-                    "original": 3500,
-                    "good_copy": 2500,
+                    "original": 3890,
+                    "good_copy": null,
                     "budget_copy": null
                   }
                 },
                 {
                   "id": "camera",
-                  "name": "Замена камеры",
+                  "name": "Замена основной камеры",
                   "desc": "мутное фото, не фокусируется",
                   "prices": {
-                    "original": 7500,
-                    "good_copy": 4900,
+                    "original": 4690,
+                    "good_copy": null,
                     "budget_copy": null
                   }
                 },
                 {
                   "id": "backglass",
-                  "name": "Замена задней крышки и кнопок",
-                  "desc": "стекло корпуса, питание и громкость",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
                   "prices": {
-                    "original": 5200,
-                    "good_copy": 3900,
-                    "budget_copy": 3100
+                    "original": null,
+                    "good_copy": 2890,
+                    "budget_copy": null
                   }
                 },
                 {
-                  "id": "software",
-                  "name": "Прошивка и восстановление ПО",
-                  "desc": "зависания, сбой обновления",
-                  "fixed_price": 1500,
-                  "fixed_prefix": "от"
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 2290
                 },
                 {
                   "id": "board",
-                  "name": "Компонентный ремонт платы",
+                  "name": "Ремонт платы",
                   "desc": "не включается, перезагрузки, нет сети",
-                  "fixed_price": 3500,
-                  "fixed_prefix": "от"
+                  "fixed_price": 5590
                 }
               ]
             },
             {
-              "id": "iphone-11",
-              "label": "iPhone 11",
+              "id": "iphone-12-pro",
+              "label": "iPhone 12 Pro",
               "services": [
                 {
                   "id": "display",
                   "name": "Замена дисплея",
                   "desc": "трещины, пятна, полосы, нет отклика",
                   "prices": {
-                    "original": 7900,
-                    "good_copy": 4900,
-                    "budget_copy": 3500
+                    "original": 10490,
+                    "good_copy": 7190,
+                    "budget_copy": 4390
                   }
                 },
                 {
@@ -403,9 +327,9 @@
                   "name": "Замена аккумулятора",
                   "desc": "быстро садится, выключается на холоде",
                   "prices": {
-                    "original": 3500,
-                    "good_copy": 2700,
-                    "budget_copy": 1900
+                    "original": 12290,
+                    "good_copy": 4690,
+                    "budget_copy": 3090
                   }
                 },
                 {
@@ -413,61 +337,1062 @@
                   "name": "Замена разъёма зарядки",
                   "desc": "не заряжается, отходит кабель",
                   "prices": {
-                    "original": 3500,
-                    "good_copy": 2500,
-                    "budget_copy": null
-                  }
-                },
-                {
-                  "id": "water",
-                  "name": "Чистка после влаги",
-                  "desc": "попадание воды, ультразвуковая ванна",
-                  "fixed_price": 2000,
-                  "fixed_prefix": "от"
-                },
-                {
-                  "id": "audio",
-                  "name": "Замена динамика или микрофона",
-                  "desc": "тихий звук, хрипы, не слышно собеседника",
-                  "prices": {
-                    "original": 2900,
-                    "good_copy": 2100,
+                    "original": 3890,
+                    "good_copy": null,
                     "budget_copy": null
                   }
                 },
                 {
                   "id": "camera",
-                  "name": "Замена камеры",
+                  "name": "Замена основной камеры",
                   "desc": "мутное фото, не фокусируется",
                   "prices": {
-                    "original": 5900,
-                    "good_copy": 3900,
+                    "original": 10590,
+                    "good_copy": null,
                     "budget_copy": null
                   }
                 },
                 {
                   "id": "backglass",
-                  "name": "Замена задней крышки и кнопок",
-                  "desc": "стекло корпуса, питание и громкость",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
                   "prices": {
-                    "original": 4500,
-                    "good_copy": 3500,
-                    "budget_copy": 2800
+                    "original": null,
+                    "good_copy": 3090,
+                    "budget_copy": null
                   }
                 },
                 {
-                  "id": "software",
-                  "name": "Прошивка и восстановление ПО",
-                  "desc": "зависания, сбой обновления",
-                  "fixed_price": 1500,
-                  "fixed_prefix": "от"
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 2290
                 },
                 {
                   "id": "board",
-                  "name": "Компонентный ремонт платы",
+                  "name": "Ремонт платы",
                   "desc": "не включается, перезагрузки, нет сети",
-                  "fixed_price": 3200,
-                  "fixed_prefix": "от"
+                  "fixed_price": 5590
+                }
+              ]
+            },
+            {
+              "id": "iphone-12-pro-max",
+              "label": "iPhone 12 Pro Max",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 13290,
+                    "good_copy": 8290,
+                    "budget_copy": 5390
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 13290,
+                    "good_copy": 4890,
+                    "budget_copy": 3290
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель",
+                  "prices": {
+                    "original": 4990,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена основной камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": 9690,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
+                  "prices": {
+                    "original": null,
+                    "good_copy": 3290,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 2290
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 5590
+                }
+              ]
+            },
+            {
+              "id": "iphone-13",
+              "label": "iPhone 13",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 12890,
+                    "good_copy": 8790,
+                    "budget_copy": 4990
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 14690,
+                    "good_copy": 4990,
+                    "budget_copy": 3390
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель",
+                  "prices": {
+                    "original": 5190,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена основной камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": 4790,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
+                  "prices": {
+                    "original": null,
+                    "good_copy": 3390,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 2690
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 6490
+                }
+              ]
+            },
+            {
+              "id": "iphone-13-pro",
+              "label": "iPhone 13 Pro",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 18390,
+                    "good_copy": 9390,
+                    "budget_copy": 5490
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 14690,
+                    "good_copy": 5390,
+                    "budget_copy": 3490
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель",
+                  "prices": {
+                    "original": 5490,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена основной камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": 10990,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
+                  "prices": {
+                    "original": null,
+                    "good_copy": 3690,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 2690
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 6490
+                }
+              ]
+            },
+            {
+              "id": "iphone-13-pro-max",
+              "label": "iPhone 13 Pro Max",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 18090,
+                    "good_copy": 9390,
+                    "budget_copy": 5790
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 14890,
+                    "good_copy": 5590,
+                    "budget_copy": 3690
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель",
+                  "prices": {
+                    "original": 5490,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена основной камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": 10990,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
+                  "prices": {
+                    "original": null,
+                    "good_copy": 3790,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 2690
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 6490
+                }
+              ]
+            },
+            {
+              "id": "iphone-14",
+              "label": "iPhone 14",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 13690,
+                    "good_copy": 9590,
+                    "budget_copy": 5690
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 17990,
+                    "good_copy": 5890,
+                    "budget_copy": 4190
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель",
+                  "prices": {
+                    "original": 6290,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена основной камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": 7990,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
+                  "prices": {
+                    "original": 9090,
+                    "good_copy": 4090,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 3490
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 8390
+                }
+              ]
+            },
+            {
+              "id": "iphone-14-plus",
+              "label": "iPhone 14 Plus",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 18890,
+                    "good_copy": 10090,
+                    "budget_copy": 5890
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 18490,
+                    "good_copy": 5990,
+                    "budget_copy": 4290
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель",
+                  "prices": {
+                    "original": 6290,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена основной камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": 9490,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
+                  "prices": {
+                    "original": 10790,
+                    "good_copy": 4090,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 3490
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 8390
+                }
+              ]
+            },
+            {
+              "id": "iphone-14-pro",
+              "label": "iPhone 14 Pro",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 20590,
+                    "good_copy": 10690,
+                    "budget_copy": 6090
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 17990,
+                    "good_copy": 6290,
+                    "budget_copy": 4290
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель",
+                  "prices": {
+                    "original": 6890,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена основной камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": 10690,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
+                  "prices": {
+                    "original": null,
+                    "good_copy": 4490,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 3490
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 8390
+                }
+              ]
+            },
+            {
+              "id": "iphone-14-pro-max",
+              "label": "iPhone 14 Pro Max",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 29490,
+                    "good_copy": 10390,
+                    "budget_copy": 6790
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 17990,
+                    "good_copy": 6490,
+                    "budget_copy": 4390
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель",
+                  "prices": {
+                    "original": 6990,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена основной камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": 9790,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
+                  "prices": {
+                    "original": null,
+                    "good_copy": 4590,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 3490
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 8390
+                }
+              ]
+            },
+            {
+              "id": "iphone-15",
+              "label": "iPhone 15",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 18590,
+                    "good_copy": 11190,
+                    "budget_copy": 6290
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 18690,
+                    "good_copy": 6790,
+                    "budget_copy": 4690
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель",
+                  "prices": {
+                    "original": 6890,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена основной камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": 7790,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
+                  "prices": {
+                    "original": 10490,
+                    "good_copy": 5490,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 3890
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 9590
+                }
+              ]
+            },
+            {
+              "id": "iphone-15-plus",
+              "label": "iPhone 15 Plus",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 20590,
+                    "good_copy": 11290,
+                    "budget_copy": 6690
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 18990,
+                    "good_copy": 6790,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель",
+                  "prices": {
+                    "original": 7390,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена основной камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": 8490,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
+                  "prices": {
+                    "original": 12190,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 3890
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 9590
+                }
+              ]
+            },
+            {
+              "id": "iphone-15-pro",
+              "label": "iPhone 15 Pro",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 26790,
+                    "good_copy": 11990,
+                    "budget_copy": 6590
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 18690,
+                    "good_copy": 7190,
+                    "budget_copy": 4790
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель",
+                  "prices": {
+                    "original": 7390,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена основной камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": 10290,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
+                  "prices": {
+                    "original": 10690,
+                    "good_copy": 6190,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 3890
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 9590
+                }
+              ]
+            },
+            {
+              "id": "iphone-15-pro-max",
+              "label": "iPhone 15 Pro Max",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 30790,
+                    "good_copy": 11190,
+                    "budget_copy": 7490
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 18690,
+                    "good_copy": 7490,
+                    "budget_copy": 5090
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель",
+                  "prices": {
+                    "original": 7890,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена основной камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": 11190,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
+                  "prices": {
+                    "original": 10590,
+                    "good_copy": 6190,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 3890
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 9590
+                }
+              ]
+            },
+            {
+              "id": "iphone-16",
+              "label": "iPhone 16",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 25890,
+                    "good_copy": 13890,
+                    "budget_copy": 9190
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 21490,
+                    "good_copy": 7990,
+                    "budget_copy": 6290
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель",
+                  "prices": {
+                    "original": 10090,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена основной камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": 11990,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
+                  "prices": {
+                    "original": 15190,
+                    "good_copy": 7990,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 5790
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 14190
+                }
+              ]
+            },
+            {
+              "id": "iphone-16-pro",
+              "label": "iPhone 16 Pro",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 35890,
+                    "good_copy": 14690,
+                    "budget_copy": 10590
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 24290,
+                    "good_copy": 7990,
+                    "budget_copy": 6590
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель",
+                  "prices": {
+                    "original": 10690,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена основной камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": 12390,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
+                  "prices": {
+                    "original": 16890,
+                    "good_copy": 8490,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 5790
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 14190
+                }
+              ]
+            },
+            {
+              "id": "iphone-16-pro-max",
+              "label": "iPhone 16 Pro Max",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 39790,
+                    "good_copy": 14590,
+                    "budget_copy": 10590
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 24290,
+                    "good_copy": 8390,
+                    "budget_copy": 6790
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель",
+                  "prices": {
+                    "original": 10790,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена основной камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": 12890,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
+                  "prices": {
+                    "original": 16890,
+                    "good_copy": 8490,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 5790
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 14190
                 }
               ]
             }
@@ -478,16 +1403,16 @@
           "label": "Samsung",
           "models": [
             {
-              "id": "galaxy-s23",
-              "label": "Galaxy S23",
+              "id": "galaxy-s21",
+              "label": "Galaxy S21",
               "services": [
                 {
                   "id": "display",
                   "name": "Замена дисплея",
                   "desc": "трещины, пятна, полосы, нет отклика",
                   "prices": {
-                    "original": 15900,
-                    "good_copy": 9900,
+                    "original": 16190,
+                    "good_copy": 12390,
                     "budget_copy": null
                   }
                 },
@@ -496,71 +1421,664 @@
                   "name": "Замена аккумулятора",
                   "desc": "быстро садится, выключается на холоде",
                   "prices": {
-                    "original": 4500,
-                    "good_copy": 3200,
-                    "budget_copy": 2400
+                    "original": 4190,
+                    "good_copy": null,
+                    "budget_copy": null
                   }
                 },
                 {
                   "id": "charging",
                   "name": "Замена разъёма зарядки",
-                  "desc": "не заряжается, отходит кабель USB-C",
+                  "desc": "не заряжается, отходит кабель",
                   "prices": {
-                    "original": 3900,
-                    "good_copy": 2900,
-                    "budget_copy": null
-                  }
-                },
-                {
-                  "id": "water",
-                  "name": "Чистка после влаги",
-                  "desc": "попадание воды, ультразвуковая ванна",
-                  "fixed_price": 2500,
-                  "fixed_prefix": "от"
-                },
-                {
-                  "id": "audio",
-                  "name": "Замена динамика или микрофона",
-                  "desc": "тихий звук, хрипы, не слышно собеседника",
-                  "prices": {
-                    "original": 3500,
-                    "good_copy": 2500,
+                    "original": 3190,
+                    "good_copy": null,
                     "budget_copy": null
                   }
                 },
                 {
                   "id": "camera",
-                  "name": "Замена камеры",
+                  "name": "Замена основной камеры",
                   "desc": "мутное фото, не фокусируется",
                   "prices": {
-                    "original": 7900,
-                    "good_copy": 5200,
+                    "original": 12990,
+                    "good_copy": null,
                     "budget_copy": null
                   }
                 },
                 {
                   "id": "backglass",
-                  "name": "Замена задней крышки и кнопок",
-                  "desc": "стекло корпуса, питание и громкость",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
                   "prices": {
-                    "original": 4200,
-                    "good_copy": 2900,
-                    "budget_copy": 2200
+                    "original": null,
+                    "good_copy": 2990,
+                    "budget_copy": null
                   }
                 },
                 {
-                  "id": "software",
-                  "name": "Прошивка и восстановление ПО",
-                  "desc": "зависания, сбой обновления",
-                  "fixed_price": 1500,
-                  "fixed_prefix": "от"
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 2690
                 },
                 {
                   "id": "board",
-                  "name": "Компонентный ремонт платы",
+                  "name": "Ремонт платы",
                   "desc": "не включается, перезагрузки, нет сети",
-                  "fixed_price": 3800,
-                  "fixed_prefix": "от"
+                  "fixed_price": 6490
+                }
+              ]
+            },
+            {
+              "id": "galaxy-s21-ultra",
+              "label": "Galaxy S21 Ultra",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 28290,
+                    "good_copy": 15190,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 5290,
+                    "good_copy": 3990,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель",
+                  "prices": {
+                    "original": 4090,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена основной камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": 14190,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
+                  "prices": {
+                    "original": null,
+                    "good_copy": 3790,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 3490
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 8390
+                }
+              ]
+            },
+            {
+              "id": "galaxy-s22",
+              "label": "Galaxy S22",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 23990,
+                    "good_copy": 17290,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 8290,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель",
+                  "prices": {
+                    "original": 4790,
+                    "good_copy": 3590,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена основной камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": 7890,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
+                  "prices": {
+                    "original": null,
+                    "good_copy": 3090,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 2690
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 6490
+                }
+              ]
+            },
+            {
+              "id": "galaxy-s22-ultra",
+              "label": "Galaxy S22 Ultra",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 32690,
+                    "good_copy": 13290,
+                    "budget_copy": 6490
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 5190,
+                    "good_copy": 3790,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель",
+                  "prices": {
+                    "original": 5490,
+                    "good_copy": 4390,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена основной камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": 16790,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
+                  "prices": {
+                    "original": null,
+                    "good_copy": 3990,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 3490
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 8390
+                }
+              ]
+            },
+            {
+              "id": "galaxy-s23",
+              "label": "Galaxy S23",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 21690,
+                    "good_copy": 17690,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 4590,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель",
+                  "prices": {
+                    "original": 4590,
+                    "good_copy": 3990,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена основной камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": null,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
+                  "prices": {
+                    "original": null,
+                    "good_copy": 3390,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 3090
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 7490
+                }
+              ]
+            },
+            {
+              "id": "galaxy-s23-ultra",
+              "label": "Galaxy S23 Ultra",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 38990,
+                    "good_copy": 14090,
+                    "budget_copy": 7090
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 11490,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель",
+                  "prices": {
+                    "original": 5490,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена основной камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": null,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
+                  "prices": {
+                    "original": null,
+                    "good_copy": 4390,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 3890
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 9590
+                }
+              ]
+            },
+            {
+              "id": "galaxy-s24",
+              "label": "Galaxy S24",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 20790,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 4690,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель",
+                  "prices": {
+                    "original": 4590,
+                    "good_copy": 3790,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена основной камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": 16290,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
+                  "prices": {
+                    "original": null,
+                    "good_copy": 3590,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 3090
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 7490
+                }
+              ]
+            },
+            {
+              "id": "galaxy-s24-ultra",
+              "label": "Galaxy S24 Ultra",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 33090,
+                    "good_copy": 15390,
+                    "budget_copy": 7090
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 5890,
+                    "good_copy": 4590,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель",
+                  "prices": {
+                    "original": 5290,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена основной камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": null,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
+                  "prices": {
+                    "original": 12190,
+                    "good_copy": 4490,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 3890
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 9590
+                }
+              ]
+            },
+            {
+              "id": "galaxy-s25",
+              "label": "Galaxy S25",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 20490,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 5590,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель",
+                  "prices": {
+                    "original": 5890,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена основной камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": null,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
+                  "prices": {
+                    "original": null,
+                    "good_copy": 4390,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 3790
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 9290
+                }
+              ]
+            },
+            {
+              "id": "galaxy-s25-ultra",
+              "label": "Galaxy S25 Ultra",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 34690,
+                    "good_copy": 24790,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 12290,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель",
+                  "prices": {
+                    "original": 6890,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена основной камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": 22490,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
+                  "prices": {
+                    "original": 13990,
+                    "good_copy": 5290,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 4890
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 11990
                 }
               ]
             },
@@ -573,9 +2091,9 @@
                   "name": "Замена дисплея",
                   "desc": "трещины, пятна, полосы, нет отклика",
                   "prices": {
-                    "original": 8900,
-                    "good_copy": 5500,
-                    "budget_copy": 3900
+                    "original": 12090,
+                    "good_copy": 6490,
+                    "budget_copy": 3590
                   }
                 },
                 {
@@ -583,71 +2101,120 @@
                   "name": "Замена аккумулятора",
                   "desc": "быстро садится, выключается на холоде",
                   "prices": {
-                    "original": 3500,
-                    "good_copy": 2600,
-                    "budget_copy": 1900
+                    "original": 3490,
+                    "good_copy": null,
+                    "budget_copy": null
                   }
                 },
                 {
                   "id": "charging",
                   "name": "Замена разъёма зарядки",
-                  "desc": "не заряжается, отходит кабель USB-C",
+                  "desc": "не заряжается, отходит кабель",
                   "prices": {
-                    "original": 2900,
-                    "good_copy": 2200,
-                    "budget_copy": null
-                  }
-                },
-                {
-                  "id": "water",
-                  "name": "Чистка после влаги",
-                  "desc": "попадание воды, ультразвуковая ванна",
-                  "fixed_price": 2000,
-                  "fixed_prefix": "от"
-                },
-                {
-                  "id": "audio",
-                  "name": "Замена динамика или микрофона",
-                  "desc": "тихий звук, хрипы, не слышно собеседника",
-                  "prices": {
-                    "original": 2800,
-                    "good_copy": 2100,
+                    "original": 2690,
+                    "good_copy": null,
                     "budget_copy": null
                   }
                 },
                 {
                   "id": "camera",
-                  "name": "Замена камеры",
+                  "name": "Замена основной камеры",
                   "desc": "мутное фото, не фокусируется",
                   "prices": {
-                    "original": 4900,
-                    "good_copy": 3500,
+                    "original": 4290,
+                    "good_copy": null,
                     "budget_copy": null
                   }
                 },
                 {
                   "id": "backglass",
-                  "name": "Замена задней крышки и кнопок",
-                  "desc": "стекло корпуса, питание и громкость",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
                   "prices": {
-                    "original": 3200,
-                    "good_copy": 2400,
-                    "budget_copy": 1900
+                    "original": null,
+                    "good_copy": 2390,
+                    "budget_copy": null
                   }
                 },
                 {
-                  "id": "software",
-                  "name": "Прошивка и восстановление ПО",
-                  "desc": "зависания, сбой обновления",
-                  "fixed_price": 1500,
-                  "fixed_prefix": "от"
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 2190
                 },
                 {
                   "id": "board",
-                  "name": "Компонентный ремонт платы",
+                  "name": "Ремонт платы",
                   "desc": "не включается, перезагрузки, нет сети",
-                  "fixed_price": 3000,
-                  "fixed_prefix": "от"
+                  "fixed_price": 5290
+                }
+              ]
+            },
+            {
+              "id": "galaxy-a55",
+              "label": "Galaxy A55",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 13190,
+                    "good_copy": 6790,
+                    "budget_copy": 3990
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 3690,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель",
+                  "prices": {
+                    "original": 3390,
+                    "good_copy": 2490,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена основной камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": null,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
+                  "prices": {
+                    "original": null,
+                    "good_copy": 2690,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 2190
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 5290
                 }
               ]
             }
@@ -658,6 +2225,142 @@
           "label": "Xiaomi",
           "models": [
             {
+              "id": "redmi-note-12",
+              "label": "Redmi Note 12",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 10390,
+                    "good_copy": 6390,
+                    "budget_copy": 2890
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 3390,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель",
+                  "prices": {
+                    "original": 2690,
+                    "good_copy": 2090,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена основной камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": 3290,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
+                  "prices": {
+                    "original": null,
+                    "good_copy": 2190,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 1890
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 4590
+                }
+              ]
+            },
+            {
+              "id": "redmi-note-12-pro-5g",
+              "label": "Redmi Note 12 Pro 5G",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 7490,
+                    "good_copy": 6890,
+                    "budget_copy": 3290
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 7490,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель",
+                  "prices": {
+                    "original": 3190,
+                    "good_copy": 2590,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена основной камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": 3490,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
+                  "prices": {
+                    "original": null,
+                    "good_copy": 2490,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 2190
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 5290
+                }
+              ]
+            },
+            {
               "id": "redmi-note-13",
               "label": "Redmi Note 13",
               "services": [
@@ -666,9 +2369,9 @@
                   "name": "Замена дисплея",
                   "desc": "трещины, пятна, полосы, нет отклика",
                   "prices": {
-                    "original": 6900,
-                    "good_copy": 4500,
-                    "budget_copy": 3200
+                    "original": 10390,
+                    "good_copy": 5590,
+                    "budget_copy": 3090
                   }
                 },
                 {
@@ -676,71 +2379,324 @@
                   "name": "Замена аккумулятора",
                   "desc": "быстро садится, выключается на холоде",
                   "prices": {
-                    "original": 3200,
-                    "good_copy": 2400,
-                    "budget_copy": 1800
+                    "original": 3390,
+                    "good_copy": null,
+                    "budget_copy": null
                   }
                 },
                 {
                   "id": "charging",
                   "name": "Замена разъёма зарядки",
-                  "desc": "не заряжается, отходит кабель USB-C",
+                  "desc": "не заряжается, отходит кабель",
                   "prices": {
-                    "original": 2500,
-                    "good_copy": 1900,
-                    "budget_copy": null
-                  }
-                },
-                {
-                  "id": "water",
-                  "name": "Чистка после влаги",
-                  "desc": "попадание воды, ультразвуковая ванна",
-                  "fixed_price": 2000,
-                  "fixed_prefix": "от"
-                },
-                {
-                  "id": "audio",
-                  "name": "Замена динамика или микрофона",
-                  "desc": "тихий звук, хрипы, не слышно собеседника",
-                  "prices": {
-                    "original": 2500,
-                    "good_copy": 1900,
+                    "original": 2690,
+                    "good_copy": 2090,
                     "budget_copy": null
                   }
                 },
                 {
                   "id": "camera",
-                  "name": "Замена камеры",
+                  "name": "Замена основной камеры",
                   "desc": "мутное фото, не фокусируется",
                   "prices": {
-                    "original": 4200,
-                    "good_copy": 2900,
+                    "original": 3390,
+                    "good_copy": null,
                     "budget_copy": null
                   }
                 },
                 {
                   "id": "backglass",
-                  "name": "Замена задней крышки и кнопок",
-                  "desc": "крышка корпуса, питание и громкость",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
                   "prices": {
-                    "original": 2900,
-                    "good_copy": 2100,
-                    "budget_copy": 1700
+                    "original": null,
+                    "good_copy": 2190,
+                    "budget_copy": null
                   }
                 },
                 {
-                  "id": "software",
-                  "name": "Прошивка и восстановление ПО",
-                  "desc": "зависания, сбой обновления",
-                  "fixed_price": 1500,
-                  "fixed_prefix": "от"
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 1890
                 },
                 {
                   "id": "board",
-                  "name": "Компонентный ремонт платы",
+                  "name": "Ремонт платы",
                   "desc": "не включается, перезагрузки, нет сети",
-                  "fixed_price": 2800,
-                  "fixed_prefix": "от"
+                  "fixed_price": 4590
+                }
+              ]
+            },
+            {
+              "id": "redmi-note-13-pro-5g",
+              "label": "Redmi Note 13 Pro 5G",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 8690,
+                    "good_copy": null,
+                    "budget_copy": 3690
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 4090,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель",
+                  "prices": {
+                    "original": 3190,
+                    "good_copy": 2490,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена основной камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": null,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена корпуса",
+                  "desc": "треснуло стекло или крышка корпуса",
+                  "prices": {
+                    "original": null,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 2190
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 5290
+                }
+              ]
+            },
+            {
+              "id": "redmi-note-14",
+              "label": "Redmi Note 14",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 11490,
+                    "good_copy": 6190,
+                    "budget_copy": 3490
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 4990,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель",
+                  "prices": {
+                    "original": 3290,
+                    "good_copy": 2690,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена основной камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": null,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
+                  "prices": {
+                    "original": null,
+                    "good_copy": 2690,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 2390
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 5790
+                }
+              ]
+            },
+            {
+              "id": "redmi-note-14-pro-5g",
+              "label": "Redmi Note 14 Pro 5G",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 12990,
+                    "good_copy": null,
+                    "budget_copy": 4290
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 4190,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель",
+                  "prices": {
+                    "original": 3890,
+                    "good_copy": 2790,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена основной камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": 5890,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
+                  "prices": {
+                    "original": null,
+                    "good_copy": 2590,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 2190
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 5290
+                }
+              ]
+            },
+            {
+              "id": "redmi-note-13-pro-plus-5g",
+              "label": "Redmi Note 13 Pro+ 5G",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 7590,
+                    "good_copy": null,
+                    "budget_copy": 3790
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 4990,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель",
+                  "prices": {
+                    "original": 3390,
+                    "good_copy": 2590,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена основной камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": 6790,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
+                  "prices": {
+                    "original": null,
+                    "good_copy": 2790,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 2190
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 5290
                 }
               ]
             },
@@ -753,9 +2709,9 @@
                   "name": "Замена дисплея",
                   "desc": "трещины, пятна, полосы, нет отклика",
                   "prices": {
-                    "original": 7900,
-                    "good_copy": 5200,
-                    "budget_copy": 3800
+                    "original": 8690,
+                    "good_copy": null,
+                    "budget_copy": 3690
                   }
                 },
                 {
@@ -763,71 +2719,120 @@
                   "name": "Замена аккумулятора",
                   "desc": "быстро садится, выключается на холоде",
                   "prices": {
-                    "original": 3500,
-                    "good_copy": 2500,
-                    "budget_copy": 1900
+                    "original": 4090,
+                    "good_copy": null,
+                    "budget_copy": null
                   }
                 },
                 {
                   "id": "charging",
                   "name": "Замена разъёма зарядки",
-                  "desc": "не заряжается, отходит кабель USB-C",
+                  "desc": "не заряжается, отходит кабель",
                   "prices": {
-                    "original": 2700,
-                    "good_copy": 2100,
-                    "budget_copy": null
-                  }
-                },
-                {
-                  "id": "water",
-                  "name": "Чистка после влаги",
-                  "desc": "попадание воды, ультразвуковая ванна",
-                  "fixed_price": 2000,
-                  "fixed_prefix": "от"
-                },
-                {
-                  "id": "audio",
-                  "name": "Замена динамика или микрофона",
-                  "desc": "тихий звук, хрипы, не слышно собеседника",
-                  "prices": {
-                    "original": 2700,
-                    "good_copy": 2000,
+                    "original": 2590,
+                    "good_copy": null,
                     "budget_copy": null
                   }
                 },
                 {
                   "id": "camera",
-                  "name": "Замена камеры",
+                  "name": "Замена основной камеры",
                   "desc": "мутное фото, не фокусируется",
                   "prices": {
-                    "original": 4500,
-                    "good_copy": 3200,
+                    "original": 3690,
+                    "good_copy": null,
                     "budget_copy": null
                   }
                 },
                 {
                   "id": "backglass",
-                  "name": "Замена задней крышки и кнопок",
-                  "desc": "крышка корпуса, питание и громкость",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
                   "prices": {
-                    "original": 3100,
-                    "good_copy": 2300,
-                    "budget_copy": 1800
+                    "original": null,
+                    "good_copy": 2690,
+                    "budget_copy": null
                   }
                 },
                 {
-                  "id": "software",
-                  "name": "Прошивка и восстановление ПО",
-                  "desc": "зависания, сбой обновления",
-                  "fixed_price": 1500,
-                  "fixed_prefix": "от"
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 2190
                 },
                 {
                   "id": "board",
-                  "name": "Компонентный ремонт платы",
+                  "name": "Ремонт платы",
                   "desc": "не включается, перезагрузки, нет сети",
-                  "fixed_price": 3000,
-                  "fixed_prefix": "от"
+                  "fixed_price": 5290
+                }
+              ]
+            },
+            {
+              "id": "poco-x6-pro",
+              "label": "POCO X6 Pro",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, пятна, полосы, нет отклика",
+                  "prices": {
+                    "original": 7090,
+                    "good_copy": null,
+                    "budget_copy": 4390
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, выключается на холоде",
+                  "prices": {
+                    "original": 6290,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "charging",
+                  "name": "Замена разъёма зарядки",
+                  "desc": "не заряжается, отходит кабель",
+                  "prices": {
+                    "original": 3090,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "camera",
+                  "name": "Замена основной камеры",
+                  "desc": "мутное фото, не фокусируется",
+                  "prices": {
+                    "original": 3590,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "backglass",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
+                  "prices": {
+                    "original": null,
+                    "good_copy": 2590,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 2190
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 5290
                 }
               ]
             }
@@ -846,9 +2851,9 @@
                   "name": "Замена дисплея",
                   "desc": "трещины, пятна, полосы, нет отклика",
                   "prices": {
-                    "original": 7500,
-                    "good_copy": 4900,
-                    "budget_copy": 3500
+                    "original": 6090,
+                    "good_copy": null,
+                    "budget_copy": null
                   }
                 },
                 {
@@ -856,71 +2861,52 @@
                   "name": "Замена аккумулятора",
                   "desc": "быстро садится, выключается на холоде",
                   "prices": {
-                    "original": 3200,
-                    "good_copy": 2400,
-                    "budget_copy": 1800
+                    "original": 3590,
+                    "good_copy": null,
+                    "budget_copy": null
                   }
                 },
                 {
                   "id": "charging",
                   "name": "Замена разъёма зарядки",
-                  "desc": "не заряжается, отходит кабель USB-C",
+                  "desc": "не заряжается, отходит кабель",
                   "prices": {
-                    "original": 2600,
-                    "good_copy": 1900,
-                    "budget_copy": null
-                  }
-                },
-                {
-                  "id": "water",
-                  "name": "Чистка после влаги",
-                  "desc": "попадание воды, ультразвуковая ванна",
-                  "fixed_price": 2000,
-                  "fixed_prefix": "от"
-                },
-                {
-                  "id": "audio",
-                  "name": "Замена динамика или микрофона",
-                  "desc": "тихий звук, хрипы, не слышно собеседника",
-                  "prices": {
-                    "original": 2600,
-                    "good_copy": 1900,
+                    "original": 3490,
+                    "good_copy": 2390,
                     "budget_copy": null
                   }
                 },
                 {
                   "id": "camera",
-                  "name": "Замена камеры",
+                  "name": "Замена основной камеры",
                   "desc": "мутное фото, не фокусируется",
                   "prices": {
-                    "original": 4400,
-                    "good_copy": 3100,
+                    "original": 4890,
+                    "good_copy": null,
                     "budget_copy": null
                   }
                 },
                 {
                   "id": "backglass",
-                  "name": "Замена задней крышки и кнопок",
-                  "desc": "крышка корпуса, питание и громкость",
+                  "name": "Замена задней крышки",
+                  "desc": "треснуло стекло или крышка корпуса",
                   "prices": {
-                    "original": 2900,
-                    "good_copy": 2200,
-                    "budget_copy": 1700
+                    "original": null,
+                    "good_copy": 2690,
+                    "budget_copy": null
                   }
                 },
                 {
-                  "id": "software",
-                  "name": "Прошивка и восстановление ПО",
-                  "desc": "зависания, сбой обновления",
-                  "fixed_price": 1500,
-                  "fixed_prefix": "от"
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 2190
                 },
                 {
                   "id": "board",
-                  "name": "Компонентный ремонт платы",
+                  "name": "Ремонт платы",
                   "desc": "не включается, перезагрузки, нет сети",
-                  "fixed_price": 2900,
-                  "fixed_prefix": "от"
+                  "fixed_price": 5290
                 }
               ]
             }
@@ -941,19 +2927,12 @@
               "label": "MacBook Air 13\" M1",
               "services": [
                 {
-                  "id": "laptop-service",
-                  "name": "Чистка и замена термопасты",
-                  "desc": "перегрев, шум вентилятора, профилактика",
-                  "fixed_price": 3500,
-                  "fixed_prefix": "от"
-                },
-                {
                   "id": "display",
-                  "name": "Замена матрицы / экрана в сборе",
+                  "name": "Замена дисплея в сборе",
                   "desc": "трещины, полосы, нет изображения",
                   "prices": {
-                    "original": 28900,
-                    "good_copy": 19900,
+                    "original": null,
+                    "good_copy": 35090,
                     "budget_copy": null
                   }
                 },
@@ -962,94 +2941,390 @@
                   "name": "Замена аккумулятора",
                   "desc": "быстро садится, вздулся, не держит заряд",
                   "prices": {
-                    "original": 11900,
-                    "good_copy": 7900,
+                    "original": null,
+                    "good_copy": 11490,
                     "budget_copy": null
                   }
                 },
                 {
-                  "id": "charging",
-                  "name": "Ремонт разъёма питания USB-C",
-                  "desc": "не заряжается, отходит кабель",
+                  "id": "trackpad",
+                  "name": "Замена трекпада",
+                  "desc": "не нажимается, не реагирует на касания",
                   "prices": {
-                    "original": 5900,
-                    "good_copy": 4200,
+                    "original": 10890,
+                    "good_copy": null,
                     "budget_copy": null
                   }
                 },
                 {
-                  "id": "software",
-                  "name": "Установка и восстановление macOS",
-                  "desc": "сбой системы, перенос данных",
-                  "fixed_price": 2500,
-                  "fixed_prefix": "от"
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 5390
                 },
                 {
                   "id": "board",
-                  "name": "Компонентный ремонт материнской платы",
-                  "desc": "не включается, залитие, короткое замыкание",
-                  "fixed_price": 6500,
-                  "fixed_prefix": "от"
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 13290
                 }
               ]
-            }
-          ]
-        },
-        {
-          "id": "windows-laptop",
-          "label": "Ноутбуки Windows",
-          "models": [
+            },
             {
-              "id": "windows-standard",
-              "label": "ASUS / Lenovo / HP / Acer (типовые работы)",
+              "id": "macbook-air-13-m2",
+              "label": "MacBook Air 13\" M2",
               "services": [
                 {
-                  "id": "laptop-service",
-                  "name": "Чистка системы охлаждения и термопаста",
-                  "desc": "греется, шумит, сбрасывает частоты",
-                  "fixed_price": 2500,
-                  "fixed_prefix": "от"
-                },
-                {
                   "id": "display",
-                  "name": "Замена матрицы экрана",
-                  "desc": "разбит экран, полосы, нет подсветки",
+                  "name": "Замена дисплея в сборе",
+                  "desc": "трещины, полосы, нет изображения",
                   "prices": {
-                    "original": 8900,
-                    "good_copy": 6500,
-                    "budget_copy": 4900
+                    "original": null,
+                    "good_copy": 44790,
+                    "budget_copy": null
                   }
                 },
                 {
                   "id": "battery",
                   "name": "Замена аккумулятора",
-                  "desc": "не держит заряд, работает только от сети",
+                  "desc": "быстро садится, вздулся, не держит заряд",
                   "prices": {
-                    "original": 5900,
-                    "good_copy": 3900,
-                    "budget_copy": 2900
+                    "original": null,
+                    "good_copy": 14890,
+                    "budget_copy": null
                   }
                 },
                 {
-                  "id": "charging",
-                  "name": "Замена разъёма питания",
-                  "desc": "не заряжается, отходит штекер",
-                  "fixed_price": 2900,
-                  "fixed_prefix": "от"
+                  "id": "trackpad",
+                  "name": "Замена трекпада",
+                  "desc": "не нажимается, не реагирует на касания",
+                  "prices": {
+                    "original": 15790,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
                 },
                 {
-                  "id": "software",
-                  "name": "Установка Windows, драйверов и чистка ПО",
-                  "desc": "тормозит, синий экран, сбой запуска",
-                  "fixed_price": 2000,
-                  "fixed_prefix": "от"
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 6290
                 },
                 {
                   "id": "board",
-                  "name": "Компонентный ремонт платы и цепей питания",
-                  "desc": "не включается, залитие, нет старта",
-                  "fixed_price": 4500,
-                  "fixed_prefix": "от"
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 15490
+                }
+              ]
+            },
+            {
+              "id": "macbook-air-15-m2",
+              "label": "MacBook Air 15\" M2",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея в сборе",
+                  "desc": "трещины, полосы, нет изображения",
+                  "prices": {
+                    "original": null,
+                    "good_copy": 50890,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "matrix",
+                  "name": "Замена матрицы",
+                  "desc": "полосы, пятна, нет изображения",
+                  "prices": {
+                    "original": 31590,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, вздулся, не держит заряд",
+                  "prices": {
+                    "original": null,
+                    "good_copy": 15790,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "trackpad",
+                  "name": "Замена трекпада",
+                  "desc": "не нажимается, не реагирует на касания",
+                  "prices": {
+                    "original": 17090,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 7190
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 17690
+                }
+              ]
+            },
+            {
+              "id": "macbook-pro-13-m1",
+              "label": "MacBook Pro 13\" M1",
+              "services": [
+                {
+                  "id": "matrix",
+                  "name": "Замена матрицы",
+                  "desc": "полосы, пятна, нет изображения",
+                  "prices": {
+                    "original": 24890,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, вздулся, не держит заряд",
+                  "prices": {
+                    "original": null,
+                    "good_copy": 10490,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "keyboard",
+                  "name": "Замена клавиатуры",
+                  "desc": "не работают клавиши, залитие",
+                  "prices": {
+                    "original": 7990,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "trackpad",
+                  "name": "Замена трекпада",
+                  "desc": "не нажимается, не реагирует на касания",
+                  "prices": {
+                    "original": 13990,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 5390
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 13290
+                }
+              ]
+            },
+            {
+              "id": "macbook-pro-14-m1-pro",
+              "label": "MacBook Pro 14\" M1 Pro",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея в сборе",
+                  "desc": "трещины, полосы, нет изображения",
+                  "prices": {
+                    "original": null,
+                    "good_copy": 67690,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "matrix",
+                  "name": "Замена матрицы",
+                  "desc": "полосы, пятна, нет изображения",
+                  "prices": {
+                    "original": 52390,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, вздулся, не держит заряд",
+                  "prices": {
+                    "original": null,
+                    "good_copy": 15190,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "trackpad",
+                  "name": "Замена трекпада",
+                  "desc": "не нажимается, не реагирует на касания",
+                  "prices": {
+                    "original": 15290,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 6290
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 15490
+                }
+              ]
+            },
+            {
+              "id": "macbook-pro-16-m1-pro",
+              "label": "MacBook Pro 16\" M1 Pro",
+              "services": [
+                {
+                  "id": "matrix",
+                  "name": "Замена матрицы",
+                  "desc": "полосы, пятна, нет изображения",
+                  "prices": {
+                    "original": 36090,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, вздулся, не держит заряд",
+                  "prices": {
+                    "original": null,
+                    "good_copy": 15190,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "trackpad",
+                  "name": "Замена трекпада",
+                  "desc": "не нажимается, не реагирует на касания",
+                  "prices": {
+                    "original": 15790,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 6290
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 15490
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tablet",
+      "label": "Планшет",
+      "brands": [
+        {
+          "id": "ipad",
+          "label": "Apple iPad",
+          "models": [
+            {
+              "id": "ipad-10",
+              "label": "iPad 10 (Wi-Fi)",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, полосы, нет изображения",
+                  "prices": {
+                    "original": 18790,
+                    "good_copy": null,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, вздулся, не держит заряд",
+                  "prices": {
+                    "original": null,
+                    "good_copy": 5190,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 1890
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 4690
+                }
+              ]
+            },
+            {
+              "id": "ipad-air-4",
+              "label": "iPad Air 4 (Wi-Fi)",
+              "services": [
+                {
+                  "id": "display",
+                  "name": "Замена дисплея",
+                  "desc": "трещины, полосы, нет изображения",
+                  "prices": {
+                    "original": 26090,
+                    "good_copy": 19390,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "battery",
+                  "name": "Замена аккумулятора",
+                  "desc": "быстро садится, вздулся, не держит заряд",
+                  "prices": {
+                    "original": 6390,
+                    "good_copy": 4990,
+                    "budget_copy": null
+                  }
+                },
+                {
+                  "id": "disassembly",
+                  "name": "Разбор/сбор",
+                  "desc": "работа по разборке и сборке устройства",
+                  "fixed_price": 1690
+                },
+                {
+                  "id": "board",
+                  "name": "Ремонт платы",
+                  "desc": "не включается, перезагрузки, нет сети",
+                  "fixed_price": 3990
                 }
               ]
             }
