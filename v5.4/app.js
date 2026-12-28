@@ -109,7 +109,7 @@
   }
   function tierName(t) {
     return (
-      { original: "Оригинал", good_copy: "Копия хорошего качества", budget_copy: "Бюджетная копия" }[t.id] ||
+      { original: "Оригинал", good_copy: "Аналог высокого качества", budget_copy: "Базовый аналог" }[t.id] ||
       t.label
     );
   }
@@ -416,8 +416,8 @@
     if(choice>=0) return details(choice);
     services();
   }
-  function invitation(){
-    return `<div class="summary"><p>Диагностика всегда бесплатна.</p><p>Если хотите уточнить сроки или наличие детали, напишите мастеру.</p>${contactButton("Написать мастеру")}</div>`;
+  function invitation(list=false){
+    return `<div class="summary"><p>Диагностика всегда бесплатна.</p><p>${list?"Не нашли нужную услугу?":"Если хотите уточнить сроки или наличие детали, напишите мастеру."}</p>${contactButton("Связаться с мастером")}</div>`;
   }
   function services() {
     service = null;
@@ -432,18 +432,18 @@
         const values = variants(s).map((v) => v.price);
         const price = values.length
           ? (values.length > 1 ? "от " : "") + money(Math.min(...values))
-          : s.diagnosis ? "После осмотра" : "Уточнить";
+          : s.diagnosis ? "После бесплатной диагностики" : "Уточнить";
         return `<button class="row" data-service="${i}" data-part="${escape(s.id)}"><span>${escape(s.name)}</span><strong>${price}</strong>${arrow}</button>`;
       })
       .join("");
-    modelView(`<button class="bundle-link" data-action="bundle">${icon("plus")} Рассчитать комплексный ремонт</button><div class="services">${rows}</div><p class="meta">Прайс от ${escape(db.updated_at.split("-").reverse().join("."))}</p>${invitation()}`);
+    modelView(`<button class="bundle-link" data-action="bundle">${icon("plus")} Выбрать несколько услуг</button><div class="services">${rows}</div><p class="meta">Прайс от ${escape(db.updated_at.split("-").reverse().join("."))}</p>${invitation(true)}`);
   }
   function details(i) {
     service = selected.services[i];
     highlight(service.id);
     if(service.diagnosis) {
       currentMessage=`Здравствуйте! ${selected.title}. Хочу записаться на диагностику платы. Подскажите условия и сроки.`;
-      modelView(`${back("all","Все услуги")}<h3>Ремонт платы</h3><p>Стоимость зависит от повреждения. Мастер осмотрит устройство и согласует цену до ремонта. </p><p>Диагностика всегда бесплатна. Если хотите обсудить поломку, напишите мастеру.</p>${contactButton("Написать мастеру")}`);
+      modelView(`${back("all","Все услуги")}<h3>Ремонт платы</h3><p>Стоимость зависит от повреждения. Мастер осмотрит устройство и согласует цену до ремонта.</p><p>Диагностика всегда бесплатна. Если хотите обсудить поломку, напишите мастеру.</p>${contactButton("Связаться с мастером")}`);
       return;
     }
     const options = variants(service);
@@ -455,7 +455,7 @@
         : "Условия гарантии мастер уточнит до начала работ."
       : "Для этой услуги цену уточнит мастер.";
     modelView(
-      `${back("all", "Все услуги")}<h3>${escape(service.name)}</h3><div class="options">${rows}</div><p class="service-note">${note}</p><button class="bundle-link" data-action="bundle">${icon("plus")} Добавить ещё услугу</button>${invitation()}`,
+      `${back("all", "Все услуги")}<h3>${escape(service.name)}</h3><div class="options">${rows}</div><p class="service-note">${note}</p><button class="bundle-link" data-action="bundle">${icon("plus")} Добавить ещё одну услугу</button>${invitation()}`,
       type,
     );
     updateMessage();
@@ -479,14 +479,14 @@
       const vs=variants(s),picked=s===service;
       const prices=picker(vs,"quality-"+i,picked?initial:0,!picked);
       return `<div class="job"><label><input type="checkbox" value="${i}" ${picked?"checked":""}>${escape(s.name)}</label>
-        ${prices||`<small>${s.diagnosis?"После диагностики":"Уточнить у мастера"}</small>`}</div>`;
+        ${prices||`<small>${s.diagnosis?"После бесплатной диагностики":"Уточнить у мастера"}</small>`}</div>`;
     }).join("");
     service=null;
     highlight();
     show(`${back("all","Все услуги")}<h2>${escape(selected.title)}</h2>
-      <p>Отметьте нужные работы и выберите детали. Диагностика всегда бесплатна.</p>
+      <p>Выберите услуги и запчасти. Диагностика всегда бесплатна.</p>
       <div class="bundle">${rows}</div>
-      <div class="bill"><div class="estimate" aria-live="polite"></div><div id="send-bundle"><small>Если хотите уточнить сроки, напишите мастеру.</small>${contactButton("Написать мастеру")}</div></div>`,type);
+      <div class="bill"><div class="estimate" aria-live="polite"></div><div id="send-bundle"><small>Если хотите уточнить сроки, напишите мастеру.</small>${contactButton("Связаться с мастером")}</div></div>`,type);
     refreshBundle();
   }
   let quoteRequest,quoteTimer;
