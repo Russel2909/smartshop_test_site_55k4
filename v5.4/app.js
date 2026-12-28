@@ -416,10 +416,13 @@
     if(choice>=0) return details(choice);
     services();
   }
+  function invitation(){
+    return `<div class="summary"><p>Диагностика всегда бесплатна.</p><p>Если хотите уточнить сроки или наличие детали, напишите мастеру.</p>${contactButton("Написать мастеру")}</div>`;
+  }
   function services() {
     service = null;
     highlight();
-    currentMessage = `Здравствуйте! Подскажите стоимость ремонта ${selected.title}.`;
+    currentMessage = `Здравствуйте! У меня ${selected.title}. Хочу уточнить детали ремонта.`;
     if(selected.lookup){
       modelView('<p>На сайте пока нет цен для этой модели. Выберите деталь на схеме или опишите проблему мастеру.</p>'+contactButton("Описать поломку"));
       return;
@@ -433,14 +436,14 @@
         return `<button class="row" data-service="${i}" data-part="${escape(s.id)}"><span>${escape(s.name)}</span><strong>${price}</strong>${arrow}</button>`;
       })
       .join("");
-    modelView(`<button class="bundle-link" data-action="bundle">${icon("plus")} Рассчитать несколько ремонтов</button><div class="services">${rows}</div><p class="meta">Первичная диагностика бесплатно · Прайс от ${escape(db.updated_at.split("-").reverse().join("."))}</p><button class="link" data-action="chat">Нужна другая услуга ${arrow}</button>`);
+    modelView(`<button class="bundle-link" data-action="bundle">${icon("plus")} Рассчитать комплексный ремонт</button><div class="services">${rows}</div><p class="meta">Прайс от ${escape(db.updated_at.split("-").reverse().join("."))}</p>${invitation()}`);
   }
   function details(i) {
     service = selected.services[i];
     highlight(service.id);
     if(service.diagnosis) {
       currentMessage=`Здравствуйте! ${selected.title}. Хочу записаться на диагностику платы. Подскажите условия и сроки.`;
-      modelView(`${back("all","Все услуги")}<h3>Ремонт платы</h3><p>Стоимость зависит от повреждения. Мастер осмотрит устройство и согласует цену до ремонта. Если понадобится платная диагностика, предупредим заранее.</p>${contactButton("Обсудить диагностику")}`);
+      modelView(`${back("all","Все услуги")}<h3>Ремонт платы</h3><p>Стоимость зависит от повреждения. Мастер осмотрит устройство и согласует цену до ремонта. </p><p>Диагностика всегда бесплатна. Если хотите обсудить поломку, напишите мастеру.</p>${contactButton("Написать мастеру")}`);
       return;
     }
     const options = variants(service);
@@ -448,11 +451,11 @@
     const rows=picker(options,"tier",0,false);
     const note = options.length
       ? service.prices
-        ? "В цену входят деталь и работа мастера. Наличие уточним перед визитом."
+        ? "В стоимость входят деталь и работа мастера."
         : "Условия гарантии мастер уточнит до начала работ."
       : "Для этой услуги цену уточнит мастер.";
     modelView(
-      `${back("all", "Все услуги")}<h3>${escape(service.name)}</h3><div class="options">${rows}</div><p class="service-note">${note}</p><button class="bundle-link" data-action="bundle">${icon("plus")} Добавить ещё услугу</button><div class="summary"><b>Сообщение мастеру</b><p id="quote" aria-live="polite"></p>${contactButton("Выбрать мессенджер")}</div>`,
+      `${back("all", "Все услуги")}<h3>${escape(service.name)}</h3><div class="options">${rows}</div><p class="service-note">${note}</p><button class="bundle-link" data-action="bundle">${icon("plus")} Добавить ещё услугу</button>${invitation()}`,
       type,
     );
     updateMessage();
@@ -460,8 +463,8 @@
   function updateMessage() {
     const v = variants(service)[Number($("input[name=tier]:checked")?.value)];
     if (v)
-      currentMessage = `Здравствуйте! ${selected.title}. ${service.name}${v.days ? ", " + v.title.toLowerCase() : ""} — ${money(v.price)}. ${v.days ? "Есть ли деталь в наличии? " : ""}Когда можно подойти?`;
-    $("#quote").textContent = currentMessage;
+      currentMessage = `Здравствуйте! ${selected.title}. ${service.name}${v.days ? ", " + v.title.toLowerCase() : ""} — ${money(v.price)}. ${v.days ? "Есть ли деталь в наличии? " : ""}Сколько времени займёт ремонт?`;
+
   }
   function picker(vs,name,initial,hidden){
     if(!vs.length)return "";
@@ -481,12 +484,15 @@
     service=null;
     highlight();
     show(`${back("all","Все услуги")}<h2>${escape(selected.title)}</h2>
-      <p>Отметьте работы и выберите качество деталей.</p>
+      <p>Отметьте нужные работы и выберите детали. Диагностика всегда бесплатна.</p>
       <div class="bundle">${rows}</div>
-      <div class="bill"><div class="estimate" aria-live="polite"></div><div id="send-bundle">${contactButton("Написать мастеру")}</div></div>`,type);
+      <div class="bill"><div class="estimate" aria-live="polite"></div><div id="send-bundle"><small>Если хотите уточнить сроки, напишите мастеру.</small>${contactButton("Написать мастеру")}</div></div>`,type);
     refreshBundle();
   }
+  let quoteRequest,quoteTimer;
   function refreshBundle() {
+    clearTimeout(quoteTimer);
+    quoteRequest?.abort();
     const choices=[];
     stage.querySelectorAll(".job").forEach(row=>{
       const check=row.querySelector('input[type="checkbox"]'), picker=row.querySelector(".quality");
@@ -507,12 +513,36 @@
       q.items.length===choices.length && choices.every(({s,v})=>v && q.items.some(x=>
         x.id===s.id && x.tier===v.tier && x.single===v.price)));
     const total=choices.length===1 ? choices[0].v?.price : quote?.total;
-    const valid=Number.isSafeInteger(total) && total>0;
     const subtotal=choices.reduce((sum,c)=>sum+(c.v?.price||0),0);
     const missing=choices.filter(c=>!c.v).length;
-    const saved=valid?subtotal-total:0;
     const line=(name,value)=>`<div class="sumline"><span>${name}</span><b>${money(value)}</b></div>`;
     let message;
+    const model=selected.id, title=selected.title;
+    if(db.quote_url && !missing && choices.length>1){
+      const controller=quoteRequest=new AbortController();
+      const request={model,items:choices.map(({s,v})=>({id:s.id,tier:v.tier}))};
+      quoteTimer=setTimeout(async()=>{
+        if(!output.isConnected)return;
+        const timer=setTimeout(()=>controller.abort(),6500);
+        try{
+          const url=new URL(db.quote_url);
+          if(url.protocol!=="https:")return;
+          const res=await fetch(url,{method:"POST",credentials:"omit",redirect:"error",cache:"no-store",
+            headers:{"Content-Type":"application/json"},body:JSON.stringify(request),signal:controller.signal});
+          if(!res.ok)return;
+          const data=await res.json();
+          if(!output.isConnected||controller.signal.aborted||model!==selected?.id||data.model!==model||
+             data.currency!=="RUB"||!Number.isSafeInteger(data.total)||data.total<=0||data.total>subtotal||
+             data.singles?.length!==choices.length||!choices.every(({v},i)=>data.singles[i]===v.price))return;
+          render(data.total,true);
+        }catch{/* Keep the dated catalogue estimate. */}
+        finally{clearTimeout(timer)}
+      },320);
+    }
+    render(total,false);
+    function render(total,live){
+    const valid=Number.isSafeInteger(total) && total>0;
+    const saved=valid?subtotal-total:0;
     if(valid){
       output.innerHTML=(saved>0?`<small>По отдельности ${money(subtotal)} · Экономия ${money(saved)}</small>`:"")+line("Итого",total);
       message="Итого по сайту "+money(total)+". Подтвердите, пожалуйста, цену и срок ремонта.";
@@ -520,10 +550,12 @@
       output.innerHTML=line("Без скидки",subtotal)+"<small>Мастер уточнит скидку за комплексный ремонт.</small>";
       message="По отдельности "+money(subtotal)+". Сколько будет стоить совместный ремонт и сколько времени он займёт?";
     }else{
-      output.innerHTML=(subtotal?line("Известная часть",subtotal):"")+`<small>Без цены — ${missing}. Итог уточнит мастер.</small>`;
+      output.innerHTML=(subtotal?line("Сумма по работам с ценой",subtotal):"")+`<small>${subtotal?"Остальные работы":"Работы"} оценим после бесплатной диагностики.</small>`;
       message="Уточните, пожалуйста, общую стоимость и срок ремонта.";
     }
-    currentMessage=`Здравствуйте! ${selected.title}.\n${items.join("\n")}\n${message}`;
+    if(choices.length>1 && !missing) output.insertAdjacentHTML("beforeend",live?"<small>Цена обновлена</small>":`<small>По прайсу от ${escape(db.updated_at.split("-").reverse().join("."))}</small>`);
+    currentMessage=`Здравствуйте! ${title}.\n${items.join("\n")}\n${message}`;
+    }
   }
   function updateLink() {
     $("#to-tg").href = $("#tg").href + "?text=" + encodeURIComponent(draft.value.trim());
