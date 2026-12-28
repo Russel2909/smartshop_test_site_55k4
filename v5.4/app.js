@@ -152,6 +152,7 @@
   }
   function highlight(part = "") {
     art.dataset.part = part === "power" ? "board" : part;
+    paintParts(art.dataset.part);
   }
   function hideList() {
     list.hidden = true;
@@ -202,6 +203,115 @@
       arrow +
       "</button>";
   }
+  let android=false;
+  const scheme=document.createElement("div");
+  scheme.className="exploded";
+  art.append(scheme);
+  const css=document.createElement("style");
+  css.textContent=`
+    #art .exploded,#art.drawing>svg{display:none}
+    #art.drawing{width:100%;min-width:0;color:white}
+    #art.drawing .exploded{display:block;width:100%;padding:6px 12px 4px;box-sizing:border-box}
+    .exploded .switches{display:flex;gap:4px;padding:3px;background:#282828;border-radius:20px;max-width:290px;margin:auto}
+    .exploded button{flex:1;background:transparent;color:#eee;font:600 14px Inter,sans-serif;text-align:center;padding:9px 5px;border-radius:20px}
+    .exploded [aria-pressed=true]{background:white;color:#111}
+    .exploded svg{display:block;width:100%;height:auto;max-height:46svh;overflow:visible}
+    .exploded .caption{text-align:center;font:13px/1.5 Inter,sans-serif;color:#eee}
+    .exploded .caption span{display:block;color:#bbb;font-size:12px}
+    #art[data-type=laptop].inspect #laptop-art [data-layer=display]{cursor:pointer}
+    .exploded [role=button]{cursor:pointer;touch-action:manipulation;transition:opacity .25s,filter .25s}
+    .exploded [role=button]:focus-visible{outline:2px solid #fff}
+    #art .exploded .lit{stroke:#fff;filter:drop-shadow(0 0 4px #fffd)}
+    .exploded .dim{opacity:.42}
+    .exploded .lit>.surface{fill:#494949}
+    .exploded .lit .wire{fill:#fff}
+    @media(prefers-reduced-motion:no-preference){
+      .exploded .panel{animation:unfold .55s cubic-bezier(.2,.8,.2,1) both}
+      @keyframes unfold{from{transform:translateX(var(--offset));opacity:.25}to{transform:translateX(0);opacity:1}}
+    }
+    @media(max-width:800px){
+      .device-view #art.drawing{padding:7px 0}
+      #stage:has(.symptoms) .exploded svg{max-height:27svh}
+      #stage:has(.exploded) .tabs{margin:8px 0}
+      #stage:has(.exploded) h2 br{display:none}
+      #stage:has(.exploded) h2 br+*{margin-left:5px}
+      #stage:has(.exploded) h2{font-size:clamp(28px,7vw,42px)}
+    }`;
+  document.head.append(css);
+  function paintParts(part){
+    scheme.querySelectorAll("[data-node]").forEach(node=>{
+      node.classList.toggle("lit",node.dataset.node===part);
+      node.classList.toggle("dim",!!part && !["water","other"].includes(part) && node.dataset.node!==part);
+    });
+  }
+  function diagram(){
+    art.classList.toggle("inspect",!!stage.querySelector(".device-view"));
+    art.classList.toggle("drawing",type!=="laptop" && !!stage.querySelector(".device-view"));
+    if(!art.classList.contains("drawing")){scheme.replaceChildren();return;}
+    const rect=(x,y,w,h,r=3,fill="#151515",cls="")=>
+      `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" class="${cls}"/>`;
+    const lens=(x,y,r)=>`<g transform="translate(${x} ${y})"><circle r="${r}" fill="#111"/><circle r="${r-3}" fill="black" stroke="#888"/><circle r="${r*.5}" fill="#262626"/><circle r="${r*.28}" fill="#070707" stroke="#777"/><circle cx="-3" cy="-4" r="2" fill="#ddd"/></g>`;
+    const pads=(x,y,n)=>Array.from({length:n},(_,i)=>rect(x+i*5,y,2,4,0,"#ddd")).join("");
+    const button=(part,label,body)=>`<g role="button" tabindex="0" aria-label="${label}" data-node="${part}"><title>${label}</title>${body}</g>`;
+    const frame=rect(4,2,150,310,android?14:26,"#373737")+rect(0,0,150,310,android?14:26,"#080808");
+    const panel=(x,y,off,inside)=>`<g transform="matrix(.92 .16 -.13 .94 ${x} ${y})"><g class="panel" style="--offset:${off}px">${inside}</g></g>`;
+    const display=button("display","Экран — разбит экран",frame+rect(5,5,140,300,android?11:22,"#161616","surface")+
+      (android?lens(75,15,5):rect(53,12,44,10,5,"black"))+
+      '<path d="M6 97L40 114 60 90 102 82 145 52M40 114L10 141 6 176M40 114L63 147 69 201 104 224M40 114L96 124 117 151 145 163M40 114L29 69 44 48 39 7M40 114L43 128 27 156M63 147L102 156 110 174" fill="none" stroke="#aaa"/>');
+    if(type==="tablet"){
+      const slab=rect(0,0,228,306,18,"#151515")+rect(5,5,218,296,15,"#222");
+      const glass=button("display","Разбит экран",slab+'<path d="M5 80L64 122 90 40 170 5M64 122L118 145 146 226 222 271M64 122L5 169" fill="none"/>');
+      const body=slab+button("board","Не включается",rect(10,12,208,34,4,"#333","surface")+pads(54,22,18)+lens(27,29,12))+
+        button("battery","Быстро садится",rect(10,52,208,207,6,"#111")+rect(10,52,101,207,6,"#333","surface")+rect(117,52,101,207,6,"#333","surface"))+
+        button("charging","Не заряжается",rect(12,265,204,30,4,"#333","surface")+rect(96,287,36,14));
+      scheme.innerHTML=`<svg viewBox="0 0 570 376" stroke="#ddd" stroke-width="2" fill="#111" aria-label="Схема планшета">${panel(310,10,-128,body)}${panel(56,44,128,glass)}</svg><div class="caption">Планшет<span>Нажмите на экран, батарею или разъём</span></div>`;
+      paintParts(art.dataset.part);
+      return;
+    }
+    const board=button("board","Материнская плата — не включается",
+      rect(7,7,136,android?76:99,12,"#252525","surface")+
+      (android?lens(25,23,13)+lens(25,48,11)+lens(25,68,8)+rect(46,15,45,43)+rect(96,15,39,26)+pads(52,64,7)+pads(98,49,7):
+        rect(14,26,29,53)+rect(48,27,42,37)+rect(96,36,39,41)+rect(46,76,37,25,4,"#555")+lens(106,20,11)+lens(76,15,7)+pads(14,87,5)+pads(92,88,9))+
+      rect(54,5,38,4,2,"#555"));
+    const battery=button("battery","Аккумулятор — быстро садится",
+      (android?rect(10,87,130,165,6,"#303030","surface"):
+      '<path class="surface" fill="#303030" d="M10 110H101L111 124H140V257H121V273H38V251H10Z"/>')+
+      '<path d="M79 159L58 191H73L70 210L92 177H77Z" fill="#eee" stroke="none"/>');
+    const port=button("charging",android?"Субплата и USB-C — не заряжается":"USB-C — не заряжается",
+      rect(9,android?258:277,132,android?43:24,6,"#333","surface")+
+      (android?rect(13,274,35,22)+rect(99,274,36,22)+pads(53,277,9):rect(13,280,42,17)+rect(92,280,45,17))+
+      rect(59,289,32,20,4,"#525252")+rect(62,301,26,6,3,"#000")+
+      '<rect x="0" y="262" width="150" height="52" stroke="none" fill="transparent"/>');
+    const flex=android?[31,97].map((x,i)=>button("charging","Межплатный шлейф "+(i+1)+" — не заряжается",
+      rect(x,72,21,199,2,"#090909","wire")+rect(x-3,70,27,7,1,"#999")+rect(x-3,265,27,7,1,"#999")+
+      `<path d="M${x+5} 91v160m11 0V91" stroke="#777" fill="none"/><text x="${x+10}" y="119" stroke="none" fill="#aaa" text-anchor="middle" font-size="12">${i+1}</text>`)).join(""):"";
+    const cover=frame+(android?lens(27,30,18)+lens(27,73,18)+lens(27,116,18)+lens(59,35,6):
+      rect(6,7,138,88,20,"#202020")+lens(34,30,21)+lens(34,73,21)+lens(73,51,21)+lens(121,25,8)+lens(121,74,9)+
+      '<circle cx="75" cy="187" r="53" fill="none" stroke="#777" stroke-width="5"/><path d="M75 251v17" stroke="#888" stroke-width="6"/>');
+    scheme.innerHTML=`<div class="switches" role="group" aria-label="Пример компоновки"><button data-layout="ios" aria-pressed="${!android}">iPhone</button><button data-layout="android" aria-pressed="${android}">Samsung</button></div>
+      <svg viewBox="0 0 570 376" stroke="#ddd" stroke-width="1.45" stroke-linejoin="round" fill="#111" aria-label="Схема смартфона в разборе">
+      <path d="M57 56L395 9M24 325L365 275" stroke="#888" stroke-dasharray="4 6"/>
+      ${panel(406,8,-174,cover)}${panel(232,27,0,frame+board+battery+port+flex)}${panel(53,47,174,display)}
+      </svg><div class="caption">${android?"Samsung · два межплатных шлейфа":"iPhone 18 Pro Max · схема"}<span>Нажмите на экран, батарею или разъём</span></div>`;
+    paintParts(art.dataset.part);
+  }
+  scheme.addEventListener("click",event=>{
+    const layout=event.target.closest("[data-layout]");
+    if(layout){android=layout.dataset.layout==="android";diagram();return}
+    const node=event.target.closest("[data-node]");
+    if(node)issueDetail(node.dataset.node==="board"?"power":node.dataset.node);
+  });
+  scheme.addEventListener("keydown",event=>{
+    if(event.target.matches("[data-node]") && ["Enter"," "].includes(event.key)){
+      event.preventDefault();
+      event.target.dispatchEvent(new MouseEvent("click",{bubbles:true}));
+    }
+  });
+  $("#laptop-art").addEventListener("click",event=>{
+    if(!art.classList.contains("inspect"))return;
+    if(event.target.closest('[data-layer="display"]'))issueDetail("display");
+
+  });
   const artHome=art.parentElement;
   const narrow=matchMedia("(max-width: 800px)");
   function positionArt() {
@@ -217,6 +327,7 @@
     stage.innerHTML = html;
     art.dataset.type = device;
     positionArt();
+    diagram();
     $("#panel").focus({ preventScroll: true });
     window.scrollTo(0, 0);
   }
@@ -233,6 +344,7 @@
     stage.hidden = true;
     stage.replaceChildren();
     positionArt();
+    diagram();
     $("#landing").hidden = false;
     window.scrollTo(0, 0);
     if (focus) {
@@ -261,7 +373,7 @@
       )
       .join("");
     show(
-      `${back()}<h2>Что случилось<br>с устройством?</h2><div class="tabs">${tabs}</div><div class="device-view"></div><div class="symptoms">${problems.map(([key, pic, text]) => `<button data-issue="${key}" data-part="${key}">${icon(pic)}${text}${arrow}</button>`).join("")}</div><button class="link" data-action="browse">Смотреть цены по модели ${arrow}</button>`,
+      `${back()}<h2>Что случилось <br>с устройством?</h2><div class="tabs">${tabs}</div><div class="device-view"></div><div class="symptoms">${problems.map(([key, pic, text]) => `<button data-issue="${key}" data-part="${key}">${icon(pic)}${text}${arrow}</button>`).join("")}</div><button class="link" data-action="browse">Смотреть цены по модели ${arrow}</button>`,
       type,
     );
   }
