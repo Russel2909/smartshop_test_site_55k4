@@ -1160,3 +1160,40 @@ dialog > a {
   .device-view #art[data-part="display"] [data-layer="display"] > :first-child {stroke-width:3}
   .device-view #art[data-part="display"] [data-layer="display"] {filter:drop-shadow(0 0 4px #fff6)}
 }
+
+/* Same viewport origin in every dark window, including mobile Safari. */
+aside,footer,.device-view,.primary,.inside .go,.actions > :not(aside *) {
+  isolation:isolate;clip-path:inset(0 round var(--corners,0px));background:#050505;
+}
+.primary,.inside .go,.actions > :not(aside *){--corners:8px}
+.device-view{--corners:16px}
+:is(aside,footer,.device-view,.primary,.inside .go,.actions > :not(aside *))::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:var(--pattern);background-position:0 0;background-size:136px 136px;
+}
+:is(.primary,.inside .go,.actions > :not(aside *))::before{opacity:.64}
+:is(.primary,.inside .go):hover::before{opacity:.4}
+#stage .quality {border:1px solid #bdbdbd;border-radius:12px;padding:0;margin:6px 0 10px;background:white}
+#stage .quality[open]{border-color:#151515}
+#stage .quality summary,.quality-row,.quality-copy,.chosen,.single-price,.sumline{display:flex;align-items:center;gap:10px;min-width:0}
+#stage .quality summary,.quality-row{padding:12px;cursor:pointer;font:500 15px/1.3 Inter,sans-serif;list-style:none}
+#stage .quality summary:after{content:"";width:7px;height:7px;flex:none;border:solid #161616;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);margin:0 3px 4px}
+#stage .quality[open] summary:after{transform:rotate(225deg);margin:4px 3px 0}
+#stage .quality-row{border-top:1px solid #eee}
+#stage .quality-row:last-child{border-radius:0 0 12px 12px}
+#stage .quality-row:has(:checked){background:#f3f3f3}
+.quality-copy,.chosen,.single-price,.sumline{flex:1;justify-content:space-between}
+#stage .quality small,#stage .single-price small{display:block;font-size:12px;padding:0;margin-top:3px}
+#stage .single-price{font-size:14px;padding:0 0 6px 31px}
+#stage .options .single-price{padding:10px 0}
+#stage :is(.quality,.single-price,.sumline) b{white-space:nowrap}
+#stage :is(.quality-row,.job>label) input{appearance:none;-webkit-appearance:none;display:grid;place-items:center;flex:none;width:20px;height:20px;border:1.5px solid #999;border-radius:5px;margin:0;background:#fff}
+#stage :is(.quality-row,.job>label) input:checked{background:#111;border-color:#111}
+#stage :is(.quality-row,.job>label) input:checked:after{content:"";width:5px;height:10px;border:solid white;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+#stage .bill{background:white;position:sticky;bottom:0;padding:10px 0 max(12px,env(safe-area-inset-bottom));border-top:1px solid #222;z-index:2}
+#stage .estimate{margin:0;border:0;padding:0;font-size:15px}
+#stage .estimate small{font-size:13px;margin:3px 0}
+.sumline{font-weight:700}
+#stage .bill .primary{margin:9px 0 0;width:100%;min-height:48px}
+.bundle input,.quality summary{scroll-margin-bottom:180px}
+@media(max-height:500px){#stage .bill{position:static}}
