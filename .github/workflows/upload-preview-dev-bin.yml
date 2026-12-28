@@ -1,0 +1,24 @@
+name: upload-preview-dev-bin
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/upload-preview-dev-bin.yml
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode binaries
+        run: |
+          set -e
+          for f in preview-dev/assets/contact.png preview-dev/assets/logo.png preview-dev/assets/fonts/dinpro_condensedlight.otf preview-dev/assets/fonts/Inter_400Regular.woff2 preview-dev/assets/fonts/Inter_700Bold.woff2; do
+            base64 -d "$f.b64" > "$f"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preview-dev/assets
+          git commit -m "Decode preview-dev binary assets [skip ci]"
+          git push origin HEAD:main
