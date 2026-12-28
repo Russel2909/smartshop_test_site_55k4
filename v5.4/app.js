@@ -433,7 +433,7 @@
         return `<button class="row" data-service="${i}" data-part="${escape(s.id)}"><span>${escape(s.name)}</span><strong>${price}</strong>${arrow}</button>`;
       })
       .join("");
-    modelView(`<button class="bundle-link" data-action="bundle">${icon("plus")} Выбрать несколько услуг</button><div class="services">${rows}</div><p class="meta">Первичная диагностика бесплатно · Прайс от ${escape(db.updated_at.split("-").reverse().join("."))}</p><button class="link" data-action="chat">Нужна другая услуга ${arrow}</button>`);
+    modelView(`<button class="bundle-link" data-action="bundle">${icon("plus")} Рассчитать несколько ремонтов</button><div class="services">${rows}</div><p class="meta">Первичная диагностика бесплатно · Прайс от ${escape(db.updated_at.split("-").reverse().join("."))}</p><button class="link" data-action="chat">Нужна другая услуга ${arrow}</button>`);
   }
   function details(i) {
     service = selected.services[i];
@@ -445,12 +445,7 @@
     }
     const options = variants(service);
     currentMessage = `Здравствуйте! ${selected.title}. Интересует услуга «${service.name}». Подскажите стоимость и срок ремонта.`;
-    const rows = options
-      .map(
-        (v, n) =>
-          `<label class="option"><input type="radio" name="tier" value="${n}" ${n === 0 ? "checked" : ""}><span><b>${escape(v.title)}</b>${v.days ? `<small>Гарантия ${escape(v.days)} дней</small>` : ""}</span><strong>${money(v.price)}</strong></label>`,
-      )
-      .join("");
+    const rows=picker(options,"tier",0,false);
     const note = options.length
       ? service.prices
         ? "В цену входят деталь и работа мастера. Наличие уточним перед визитом."
@@ -468,33 +463,37 @@
       currentMessage = `Здравствуйте! ${selected.title}. ${service.name}${v.days ? ", " + v.title.toLowerCase() : ""} — ${money(v.price)}. ${v.days ? "Есть ли деталь в наличии? " : ""}Когда можно подойти?`;
     $("#quote").textContent = currentMessage;
   }
+  function picker(vs,name,initial,hidden){
+    if(!vs.length)return "";
+    const title=v=>`<span>${escape(v.title)}${v.days?`<small>Гарантия ${v.days} дней</small>`:""}</span><b>${money(v.price)}</b>`;
+    if(vs.length===1)return `<div class="single-price">${title(vs[0])}</div>`;
+    const rows=vs.map((v,k)=>`<label class="quality-row"><input type="radio" name="${name}" value="${k}" ${k===initial?"checked":""}><span class="quality-copy">${title(v)}</span></label>`).join("");
+    return `<details class="quality" ${hidden?"hidden":""}><summary><span class="chosen">${title(vs[initial])}</span></summary><div role="radiogroup" aria-label="Качество детали">${rows}</div></details>`;
+  }
   function bundle() {
-    const initial = Number($("input[name=tier]:checked")?.value || 0);
-    const rows = selected.services.map((s,i) => {
-      const vs = variants(s);
-      const picked = s === service;
-      const options = vs.map((v,k) =>
-        `<option value="${k}" ${picked && k===initial ? "selected" : ""}>${escape(v.title)} · ${money(v.price)}</option>`).join("");
+    const initial=Number($("input[name=tier]:checked")?.value||0);
+    const rows=selected.services.map((s,i)=>{
+      const vs=variants(s),picked=s===service;
+      const prices=picker(vs,"quality-"+i,picked?initial:0,!picked);
       return `<div class="job"><label><input type="checkbox" value="${i}" ${picked?"checked":""}>${escape(s.name)}</label>
-        ${vs.length>1 ? `<select aria-label="${escape(s.name)} — вариант детали" ${picked?"":"hidden"}>${options}</select>` :
-        `<small>${vs.length ? escape(vs[0].title)+" · "+money(vs[0].price) : s.diagnosis ? "После диагностики" : "Уточнить у мастера"}</small>`}</div>`;
+        ${prices||`<small>${s.diagnosis?"После диагностики":"Уточнить у мастера"}</small>`}</div>`;
     }).join("");
-    service = null;
+    service=null;
     highlight();
     show(`${back("all","Все услуги")}<h2>${escape(selected.title)}</h2>
-      <p>Отметьте нужные услуги. Для каждой детали можно выбрать свой вариант.</p>
+      <p>Отметьте работы и выберите качество деталей.</p>
       <div class="bundle">${rows}</div>
-      <div class="estimate" aria-live="polite"></div><div id="send-bundle">${contactButton("Выбрать мессенджер")}</div>`,type);
+      <div class="bill"><div class="estimate" aria-live="polite"></div><div id="send-bundle">${contactButton("Написать мастеру")}</div></div>`,type);
     refreshBundle();
   }
   function refreshBundle() {
     const choices=[];
     stage.querySelectorAll(".job").forEach(row=>{
-      const check=row.querySelector("input"), select=row.querySelector("select");
-      if(select) select.hidden=!check.checked;
-      if(!check.checked) return;
+      const check=row.querySelector('input[type="checkbox"]'), picker=row.querySelector(".quality");
+      if(picker) picker.hidden=!check.checked;
+      if(!check.checked)return;
       const s=selected.services[Number(check.value)];
-      choices.push({s,v:variants(s)[Number(select?.value||0)]});
+      choices.push({s,v:variants(s)[Number(row.querySelector("input[type=radio]:checked")?.value||0)]});
     });
     const output=$(".estimate");
     $("#send-bundle").hidden=!choices.length;
@@ -509,10 +508,22 @@
         x.id===s.id && x.tier===v.tier && x.single===v.price)));
     const total=choices.length===1 ? choices[0].v?.price : quote?.total;
     const valid=Number.isSafeInteger(total) && total>0;
-    const saved=valid ? choices.reduce((sum,c)=>sum+c.v.price,0)-total : 0;
-    output.innerHTML=valid ? `<b>Итого ${money(total)}</b>${saved>0 ? `<small>Вместе дешевле на ${money(saved)}</small>` : ""}<small>Прайс от ${escape(db.updated_at.split("-").reverse().join("."))}. Наличие деталей уточните перед визитом.</small>`
-      : "<b>Стоимость уточнит мастер</b><small>В сообщении будут все выбранные услуги. Мастер рассчитает их вместе.</small>";
-    currentMessage=`Здравствуйте! ${selected.title}.\n${items.join("\n")}\n${valid ? "Итого по сайту "+money(total)+". Подтвердите, пожалуйста, цену и срок ремонта." : "Подскажите общую стоимость и срок ремонта."}`;
+    const subtotal=choices.reduce((sum,c)=>sum+(c.v?.price||0),0);
+    const missing=choices.filter(c=>!c.v).length;
+    const saved=valid?subtotal-total:0;
+    const line=(name,value)=>`<div class="sumline"><span>${name}</span><b>${money(value)}</b></div>`;
+    let message;
+    if(valid){
+      output.innerHTML=(saved>0?`<small>По отдельности ${money(subtotal)} · Экономия ${money(saved)}</small>`:"")+line("Итого",total);
+      message="Итого по сайту "+money(total)+". Подтвердите, пожалуйста, цену и срок ремонта.";
+    }else if(!missing){
+      output.innerHTML=line("Без скидки",subtotal)+"<small>Мастер уточнит скидку за комплексный ремонт.</small>";
+      message="По отдельности "+money(subtotal)+". Сколько будет стоить совместный ремонт и сколько времени он займёт?";
+    }else{
+      output.innerHTML=(subtotal?line("Известная часть",subtotal):"")+`<small>Без цены — ${missing}. Итог уточнит мастер.</small>`;
+      message="Уточните, пожалуйста, общую стоимость и срок ремонта.";
+    }
+    currentMessage=`Здравствуйте! ${selected.title}.\n${items.join("\n")}\n${message}`;
   }
   function updateLink() {
     $("#to-tg").href = $("#tg").href + "?text=" + encodeURIComponent(draft.value.trim());
@@ -632,7 +643,20 @@
         break;
     }
   });
+  document.addEventListener("click",e=>{
+    stage.querySelectorAll(".quality[open]").forEach(m=>{if(!m.contains(e.target))m.open=false});
+  });
+  stage.addEventListener("keydown",e=>{
+    const m=e.target.closest(".quality");
+    if(m && e.key==="Escape"){m.open=false;m.querySelector("summary").focus()}
+  });
   stage.onchange = (e) => {
+    const menu=e.target.closest(".quality");
+    if(menu){
+      menu.querySelector(".chosen").innerHTML=e.target.nextElementSibling.innerHTML;
+      menu.open=false;
+      menu.querySelector("summary").focus({preventScroll:true});
+    }
     if (e.target.closest(".bundle")) refreshBundle();
 
     if (e.target.name === "tier") updateMessage();
