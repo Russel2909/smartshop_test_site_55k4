@@ -49,19 +49,10 @@
   function contactButton(label = "Уточнить у мастера") {
     return `<button class="primary" data-action="chat">${label}${arrow}</button>`;
   }
-  const problems = [
-    ["display", "screen", "Разбит экран"],
-    ["battery", "battery", "Быстро садится"],
-    ["charging", "cable", "Не заряжается"],
-    ["water", "water", "Попала вода"],
-    ["power", "power", "Не включается"],
-    ["other", "chat", "Другая проблема"],
-  ];
   let db,
     models = [],
     selected = null,
     service = null,
-    symptom = null,
     type = "smartphone",
     currentMessage = "",
     active = -1;
@@ -151,7 +142,7 @@
     if (document.activeElement === input && list.hidden) suggestions();
   }
   function highlight(part = "") {
-    art.dataset.part = part === "power" ? "board" : part;
+    art.dataset.part = part === "matrix" ? "display" : part;
     paintParts(art.dataset.part);
   }
   function hideList() {
@@ -212,9 +203,19 @@
     #art .exploded,#art.drawing>svg{display:none}
     #art.drawing{width:100%;min-width:0;color:white}
     #art.drawing .exploded{display:block;width:100%;padding:6px 12px 4px;box-sizing:border-box}
-    .exploded .switches{display:flex;gap:4px;padding:3px;background:#282828;border-radius:20px;max-width:290px;margin:auto}
-    .exploded button{flex:1;background:transparent;color:#eee;font:600 14px Inter,sans-serif;text-align:center;padding:9px 5px;border-radius:20px}
-    .exploded [aria-pressed=true]{background:white;color:#111}
+    .alternate a{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+    #stage:has(.model-body) h2{font-size:clamp(36px,4vw,58px)}
+    .exploded .fracture{opacity:0;transition:opacity .22s}
+    #art[data-cracked=true] .fracture{opacity:1}
+    .model-controls{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+    .model-controls .back{margin:0}
+    #stage .model-body h3{margin:16px 0 10px;font-size:21px}
+    #stage .model-body .back{margin:15px 0 4px}
+    #stage .model-body .services{margin:0}
+    #stage .model-body .row{min-height:50px;padding:12px 0}
+    #stage .model-body .bundle-link{padding:16px 0}
+    .model-body{overflow-anchor:none}
+    .device-view{overflow-anchor:none}
     .exploded svg{display:block;width:100%;height:auto;max-height:46svh;overflow:visible}
     .exploded .caption{text-align:center;font:13px/1.5 Inter,sans-serif;color:#eee}
     .exploded .caption span{display:block;color:#bbb;font-size:12px}
@@ -255,12 +256,14 @@
     const button=(part,label,body)=>`<g role="button" tabindex="0" aria-label="${label}" data-node="${part}"><title>${label}</title>${body}</g>`;
     const frame=rect(4,2,150,310,android?14:26,"#373737")+rect(0,0,150,310,android?14:26,"#080808");
     const panel=(x,y,off,inside)=>`<g transform="matrix(.92 .16 -.13 .94 ${x} ${y})"><g class="panel" style="--offset:${off}px">${inside}</g></g>`;
+    const older=/iphone (11|12|13|14)(?!.*14 pro)/i.test(selected.title) && !/14 pro/i.test(selected.title);
+    const dual=/iphone (11|12|13|14|15|16)(?!.*pro)/i.test(selected.title);
     const display=button("display","Экран — разбит экран",frame+rect(5,5,140,300,android?11:22,"#161616","surface")+
-      (android?lens(75,15,5):rect(53,12,44,10,5,"black"))+
-      '<path d="M6 97L40 114 60 90 102 82 145 52M40 114L10 141 6 176M40 114L63 147 69 201 104 224M40 114L96 124 117 151 145 163M40 114L29 69 44 48 39 7M40 114L43 128 27 156M63 147L102 156 110 174" fill="none" stroke="#aaa"/>');
+      (android?lens(75,15,5):older?rect(45,5,60,11,5,"black"):rect(53,12,44,10,5,"black"))+
+      '<path class="fracture" d="M6 97L40 114 60 90 102 82 145 52M40 114L10 141 6 176M40 114L63 147 69 201 104 224M40 114L96 124 117 151 145 163M40 114L29 69 44 48 39 7M40 114L43 128 27 156M63 147L102 156 110 174" fill="none" stroke="#aaa"/>');
     if(type==="tablet"){
       const slab=rect(0,0,228,306,18,"#151515")+rect(5,5,218,296,15,"#222");
-      const glass=button("display","Разбит экран",slab+'<path d="M5 80L64 122 90 40 170 5M64 122L118 145 146 226 222 271M64 122L5 169" fill="none"/>');
+      const glass=button("display","Разбит экран",slab+'<path class="fracture" d="M5 80L64 122 90 40 170 5M64 122L118 145 146 226 222 271M64 122L5 169" fill="none"/>');
       const body=slab+button("board","Не включается",rect(10,12,208,34,4,"#333","surface")+pads(54,22,18)+lens(27,29,12))+
         button("battery","Быстро садится",rect(10,52,208,207,6,"#111")+rect(10,52,101,207,6,"#333","surface")+rect(117,52,101,207,6,"#333","surface"))+
         button("charging","Не заряжается",rect(12,265,204,30,4,"#333","surface")+rect(96,287,36,14));
@@ -285,21 +288,20 @@
     const flex=android?[31,97].map((x,i)=>button("charging","Межплатный шлейф "+(i+1)+" — не заряжается",
       rect(x,72,21,199,2,"#090909","wire")+rect(x-3,70,27,7,1,"#999")+rect(x-3,265,27,7,1,"#999")+
       `<path d="M${x+5} 91v160m11 0V91" stroke="#777" fill="none"/><text x="${x+10}" y="119" stroke="none" fill="#aaa" text-anchor="middle" font-size="12">${i+1}</text>`)).join(""):"";
+    const backCameras=dual ? rect(8,9,71,74,16,"#202020")+lens(29,30,17)+lens(/iphone (11|12|16)/i.test(selected.title)?29:58,62,17)+lens(61,26,6) :
+      rect(6,7,138,88,20,"#202020")+lens(34,30,21)+lens(34,73,21)+lens(73,51,21)+lens(121,25,8)+lens(121,74,9);
     const cover=frame+(android?lens(27,30,18)+lens(27,73,18)+lens(27,116,18)+lens(59,35,6):
-      rect(6,7,138,88,20,"#202020")+lens(34,30,21)+lens(34,73,21)+lens(73,51,21)+lens(121,25,8)+lens(121,74,9)+
+      backCameras+
       '<circle cx="75" cy="187" r="53" fill="none" stroke="#777" stroke-width="5"/><path d="M75 251v17" stroke="#888" stroke-width="6"/>');
-    scheme.innerHTML=`<div class="switches" role="group" aria-label="Пример компоновки"><button data-layout="ios" aria-pressed="${!android}">iPhone</button><button data-layout="android" aria-pressed="${android}">Samsung</button></div>
-      <svg viewBox="0 0 570 376" stroke="#ddd" stroke-width="1.45" stroke-linejoin="round" fill="#111" aria-label="Схема смартфона в разборе">
+    scheme.innerHTML=`      <svg viewBox="0 0 570 376" stroke="#ddd" stroke-width="1.45" stroke-linejoin="round" fill="#111" aria-label="Схема смартфона в разборе">
       <path d="M57 56L395 9M24 325L365 275" stroke="#888" stroke-dasharray="4 6"/>
       ${panel(406,8,-174,cover)}${panel(232,27,0,frame+board+battery+port+flex)}${panel(53,47,174,display)}
-      </svg><div class="caption">${android?"Samsung · два межплатных шлейфа":"iPhone 18 Pro Max · схема"}<span>Нажмите на экран, батарею или разъём</span></div>`;
+      </svg><div class="caption"><span>Нажмите на экран, батарею или разъём</span></div>`;
     paintParts(art.dataset.part);
   }
   scheme.addEventListener("click",event=>{
-    const layout=event.target.closest("[data-layout]");
-    if(layout){android=layout.dataset.layout==="android";diagram();return}
     const node=event.target.closest("[data-node]");
-    if(node)issueDetail(node.dataset.node==="board"?"power":node.dataset.node);
+    if(node)pickPart(node.dataset.node);
   });
   scheme.addEventListener("keydown",event=>{
     if(event.target.matches("[data-node]") && ["Enter"," "].includes(event.key)){
@@ -309,7 +311,7 @@
   });
   $("#laptop-art").addEventListener("click",event=>{
     if(!art.classList.contains("inspect"))return;
-    if(event.target.closest('[data-layer="display"]'))issueDetail("display");
+    if(event.target.closest('[data-layer="display"]'))pickPart("matrix");
 
   });
   const artHome=art.parentElement;
@@ -325,6 +327,7 @@
     $("#landing").hidden = true;
     stage.hidden = false;
     stage.innerHTML = html;
+    if(!stage.querySelector(".device-view")) art.dataset.cracked="false";
     art.dataset.type = device;
     positionArt();
     diagram();
@@ -336,9 +339,10 @@
     requestNo++;
     hideList();
     currentMessage = "";
-    selected = service = symptom = null;
+    selected = service = null;
     type = "smartphone";
     art.dataset.type = type;
+    art.dataset.cracked="false";
     highlight();
     input.value = "";
     stage.hidden = true;
@@ -353,49 +357,28 @@
       if (innerWidth < 601) $("#prices").scrollIntoView({ block: "start" });
     }
   }
-  function issueMenu(category = "smartphone") {
-    type = category;
-    symptom = null;
-    service = null;
-    selected = null;
-    currentMessage = "";
-    highlight();
-    const tabs = (
-      db?.categories || [
-        { id: "smartphone", label: "Смартфон" },
-        { id: "laptop", label: "Ноутбук" },
-        { id: "tablet", label: "Планшет" },
-      ]
-    )
-      .map(
-        (c) =>
-          `<button aria-pressed="${type === c.id}" data-type-choice="${escape(c.id)}">${escape(c.label)}</button>`,
-      )
-      .join("");
-    show(
-      `${back()}<h2>Что случилось <br>с устройством?</h2><div class="tabs">${tabs}</div><div class="device-view"></div><div class="symptoms">${problems.map(([key, pic, text]) => `<button data-issue="${key}" data-part="${key}">${icon(pic)}${text}${arrow}</button>`).join("")}</div><button class="link" data-action="browse">Смотреть цены по модели ${arrow}</button>`,
-      type,
-    );
+  function modelView(html) {
+    art.dataset.cracked=String(["display","matrix"].includes(service?.id));
+    const existing = stage.querySelector(".model-body");
+    if(existing) {
+      existing.innerHTML=html;
+      if(existing.getBoundingClientRect().top<0) existing.scrollIntoView({block:"start"});
+      return;
+    }
+    show(`<div class="model-controls">${back("browse","Изменить модель")}</div>
+      <h2>${escape(selected.title)}</h2><div class="device-view"></div>
+      <div class="model-body" aria-live="polite">${html}</div>`,type);
   }
-  function issueDetail(id) {
-    service = selected = null;
-    symptom = problems.find((p) => p[0] === id);
-    highlight(id);
-    const kind =
-      db?.categories.find((c) => c.id === type)?.label ||
-      { smartphone: "Смартфон", tablet: "Планшет", laptop: "Ноутбук" }[type];
-    const hints = {
-      display:"Сообщите мастеру, есть ли изображение и реагирует ли экран на касания.",
-      battery:"Расскажите, как быстро падает заряд и выключается ли устройство само.",
-      charging:"Расскажите, появляется ли значок зарядки и прерывается ли зарядка при движении кабеля.",
-      water:"Сообщите мастеру, какая жидкость попала внутрь и когда это произошло.",
-      power:"Расскажите, что происходит при нажатии кнопки питания.",
-      other:"Опишите, что произошло. В мессенджере можно приложить фото или видео."
-    };
-    currentMessage = "Здравствуйте! " + kind + ". " + (id==="other" ? "Хочу описать проблему. " : symptom[2]+". ") + "Подскажите, сколько может стоить ремонт и когда можно подойти?";
-    show(back("issues","Выбрать другую поломку") +
-      '<h2>'+escape(symptom[2])+'</h2><div class="device-view"></div><p>'+hints[id]+'</p>'+
-      contactButton("Написать мастеру"),type);
+  function pickPart(part) {
+    if(!selected)return;
+    const i=selected.services.findIndex(s=>s.id===part);
+    if(i>=0){if(service!==selected.services[i]) details(i);return;}
+    const name=({display:"Замена дисплея",matrix:"Замена экрана",battery:"Замена аккумулятора",charging:"Ремонт разъёма зарядки",board:"Диагностика платы"})[part];
+    if(!name)return;
+    service={id:part,name};
+    highlight(part);
+    currentMessage=`Здравствуйте! ${selected.title}. ${name}. Подскажите стоимость и срок ремонта.`;
+    modelView(back("all","Все услуги")+"<h3>"+name+"</h3><p>Стоимость и срок уточнит мастер.</p>"+contactButton());
   }
   function variants(s) {
     if (Number.isFinite(s.fixed_price) && s.fixed_price > 0)
@@ -427,22 +410,20 @@
     }
     selected = model;
     type = selected.type;
-    symptom = null;
-    if (selected.lookup) {
-      currentMessage = `Здравствуйте! У меня ${selected.title}. Подскажите стоимость и срок ремонта. Проблема — `;
-      highlight();
-      show(`${back("browse","Изменить модель")}<h2>${escape(selected.title)}</h2><p>Для этой модели пока нет цен на сайте. Опишите поломку в сообщении мастеру. Если знаете номер модели, добавьте его к описанию.</p>${contactButton("Описать поломку")}`,type);
-      return;
-    }
+    android=type==="smartphone" && !/iphone/i.test(selected.title);
+    service=null;
     const choice=selected.services.findIndex(s=>s.id===requested);
     if(choice>=0) return details(choice);
     services();
   }
   function services() {
-    symptom = null;
     service = null;
     highlight();
     currentMessage = `Здравствуйте! Подскажите стоимость ремонта ${selected.title}.`;
+    if(selected.lookup){
+      modelView('<p>На сайте пока нет цен для этой модели. Выберите деталь на схеме или опишите проблему мастеру.</p>'+contactButton("Описать поломку"));
+      return;
+    }
     const rows = selected.services
       .map((s, i) => {
         const values = variants(s).map((v) => v.price);
@@ -452,17 +433,14 @@
         return `<button class="row" data-service="${i}" data-part="${escape(s.id)}"><span>${escape(s.name)}</span><strong>${price}</strong>${arrow}</button>`;
       })
       .join("");
-    show(
-      `${back("browse", "Изменить модель")}<h2>${escape(selected.title)}</h2><p>Выберите услугу, чтобы сравнить стоимость и гарантию.</p><button class="bundle-link" data-action="bundle">${icon("plus")} Выбрать несколько услуг</button><div class="services">${rows}</div><p class="meta">Первичная диагностика бесплатно · Прайс от ${escape(db.updated_at.split("-").reverse().join("."))}</p><button class="link" data-action="chat">Нужна другая услуга ${arrow}</button>`,
-      type,
-    );
+    modelView(`<button class="bundle-link" data-action="bundle">${icon("plus")} Выбрать несколько услуг</button><div class="services">${rows}</div><p class="meta">Первичная диагностика бесплатно · Прайс от ${escape(db.updated_at.split("-").reverse().join("."))}</p><button class="link" data-action="chat">Нужна другая услуга ${arrow}</button>`);
   }
   function details(i) {
     service = selected.services[i];
     highlight(service.id);
     if(service.diagnosis) {
       currentMessage=`Здравствуйте! ${selected.title}. Хочу записаться на диагностику платы. Подскажите условия и сроки.`;
-      show(`${back("all","Все услуги")}<h2>Ремонт платы</h2><p>${escape(selected.title)}</p><p>Стоимость зависит от повреждения. Мастер осмотрит устройство и согласует цену до ремонта. Если понадобится платная диагностика, предупредим заранее.</p>${contactButton("Обсудить диагностику")}`,type);
+      modelView(`${back("all","Все услуги")}<h3>Ремонт платы</h3><p>Стоимость зависит от повреждения. Мастер осмотрит устройство и согласует цену до ремонта. Если понадобится платная диагностика, предупредим заранее.</p>${contactButton("Обсудить диагностику")}`);
       return;
     }
     const options = variants(service);
@@ -478,8 +456,8 @@
         ? "В цену входят деталь и работа мастера. Наличие уточним перед визитом."
         : "Условия гарантии мастер уточнит до начала работ."
       : "Для этой услуги цену уточнит мастер.";
-    show(
-      `${back("all", "Все услуги")}<h2>${escape(service.name)}</h2><p>${escape(selected.title)}</p><div class="options">${rows}</div><p class="service-note">${note}</p><button class="bundle-link" data-action="bundle">${icon("plus")} Добавить ещё услугу</button><div class="summary"><b>Сообщение мастеру</b><p id="quote" aria-live="polite"></p>${contactButton("Выбрать мессенджер")}</div>`,
+    modelView(
+      `${back("all", "Все услуги")}<h3>${escape(service.name)}</h3><div class="options">${rows}</div><p class="service-note">${note}</p><button class="bundle-link" data-action="bundle">${icon("plus")} Добавить ещё услугу</button><div class="summary"><b>Сообщение мастеру</b><p id="quote" aria-live="polite"></p>${contactButton("Выбрать мессенджер")}</div>`,
       type,
     );
     updateMessage();
@@ -501,7 +479,7 @@
         ${vs.length>1 ? `<select aria-label="${escape(s.name)} — вариант детали" ${picked?"":"hidden"}>${options}</select>` :
         `<small>${vs.length ? escape(vs[0].title)+" · "+money(vs[0].price) : s.diagnosis ? "После диагностики" : "Уточнить у мастера"}</small>`}</div>`;
     }).join("");
-    service = symptom = null;
+    service = null;
     highlight();
     show(`${back("all","Все услуги")}<h2>${escape(selected.title)}</h2>
       <p>Отметьте нужные услуги. Для каждой детали можно выбрать свой вариант.</p>
@@ -624,9 +602,11 @@
       return;
     }
     if (d.model != null) return selectModel(Number(d.model));
-    if (d.typeChoice) return issueMenu(d.typeChoice);
-    if (d.issue) return issueDetail(d.issue);
-    if (d.service != null) return details(Number(d.service));
+    if (d.service != null) {
+      details(Number(d.service));
+      if(narrow.matches && art.getBoundingClientRect().top < 0) art.scrollIntoView({block:"start"});
+      return;
+    }
     switch (d.action) {
       case "bundle":
         bundle();
@@ -644,12 +624,6 @@
             : "",
         );
         break;
-      case "problems":
-        issueMenu();
-        break;
-      case "issues":
-        issueMenu(type);
-        break;
       case "all":
         services();
         break;
@@ -663,14 +637,5 @@
 
     if (e.target.name === "tier") updateMessage();
   };
-  for (const name of ["pointerover", "focusin"])
-    stage.addEventListener(name, (e) => {
-      const b = e.target.closest("[data-part]");
-      if (b) highlight(b.dataset.part);
-    });
-  for (const name of ["pointerout", "focusout"])
-    stage.addEventListener(name, (e) => {
-      if (e.target.closest("[data-part]")) highlight(service?.id || symptom?.[0]);
-    });
   initialize();
 })();
