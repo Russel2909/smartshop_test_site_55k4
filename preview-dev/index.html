@@ -1,0 +1,1209 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>SmartShop — ремонт смартфонов и ноутбуков в Сабурово</title>
+    <meta
+      name="description"
+      content="Узнайте стоимость ремонта смартфона, ноутбука или планшета в Москве. Каширское шоссе, 55к4, ежедневно с 10:00 до 20:00."
+    />
+    <link rel="icon" href="assets/logo.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="data/prices.local.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol viewBox="0 0 24 24" id="i-arrow"><path d="M3 12h18m-7-7 7 7-7 7" /></symbol>
+      <symbol viewBox="0 0 24 24" id="i-up"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol viewBox="0 0 24 24" id="i-chev"><path d="m9 6 6 6-6 6" /></symbol>
+      <symbol viewBox="0 0 24 24" id="i-phone">
+        <path
+          d="M7.5 3H4Q2.7 3 3 5.2C4 13 11 20 18.8 21Q21 21.3 21 20v-3.5l-5-2-2 2c-2.8-1.6-4.9-3.7-6.5-6.5l2-2Z"
+        />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="i-pin">
+        <path
+          d="M12 22S4.5 14.5 4.5 9.2a7.5 7.5 0 1 1 15 0C19.5 14.5 12 22 12 22ZM15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0"
+        />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="i-search">
+        <path d="M17.5 10.3a7.2 7.2 0 1 1-14.4 0 7.2 7.2 0 0 1 14.4 0ZM15.5 15.5 21 21" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="i-check"><path d="M4 13 9 18 21 5" /></symbol>
+      <symbol viewBox="0 0 24 24" id="i-plus"><path d="M5 12H19M12 5V19" /></symbol>
+      <symbol viewBox="0 0 24 24" id="i-shield">
+        <path d="M12 2 3.8 5v6.2C4 16.8 7 19 12 22c5-3 8-5.2 8.2-10.8V5ZM8.5 11.6l2.4 2.4 4.6-5" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="i-clock">
+        <path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 6v6l4 2" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="i-tools">
+        <path d="M13.5 10.5C10 2 22-1 20 4l-3 3 2 2 3-3c1 6-4 8-8 7l-8 8a2.1 2.1 0 0 1-3-3l8-8Z" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="i-screen">
+        <path d="M8 2h8q2 0 2 2v16q0 2-2 2H8q-2 0-2-2V4q0-2 2-2ZM15 2l-4 6 3 2-4 5m1-7-5-1m5 12h2" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="i-battery">
+        <path d="M3 7h15q1 0 1 1v8q0 1-1 1H3q-1 0-1-1V8q0-1 1-1Zm19 3v4M5 10v4" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="i-cable">
+        <path d="M5 8h14v2a7 7 0 0 1-14 0ZM9 8V3m6 5V3m-3 14v5" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="i-water">
+        <path d="M12 2C10 5 5 11 5 14a7 7 0 0 0 14 0c0-3-5-9-7-12ZM9 14q0 3 3 3" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="i-power"><path d="M12 2v10M7 5a8.6 8.6 0 1 0 10 0" /></symbol>
+      <symbol viewBox="0 0 24 24" id="i-chat">
+        <path d="M4 3H20Q22 3 22 5V16Q22 18 20 18H9L3 22V18Q2 18 2 16V5Q2 3 4 3ZM7 9h10m-10 4h6" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="i-nav"><path d="M3 8h18M3 16h18" /></symbol>
+      <symbol viewBox="0 0 24 24" id="i-back"><path d="M21 12H3m7-7-7 7 7 7" /></symbol>
+    </svg>
+    <main>
+      <section id="top" class="hero">
+        <div class="white">
+          <header>
+            <a href="#top" id="home"
+              ><img src="assets/logo.png" width="125" height="71" alt="SmartShop — на главную"
+            /></a>
+            <nav id="menu" aria-label="Навигация">
+              <a href="#prices">Цены</a><a href="#process">Как чиним</a><a href="#warranty">Гарантия</a
+              ><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
+            </nav>
+            <a class="tel" href="tel:+79167266817"
+              ><svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg> 8 (916) 726-68-17</a
+            >
+            <button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню">
+              <svg class="icon" aria-hidden="true"><use href="#i-nav" /></svg>
+            </button>
+          </header>
+          <div id="panel" tabindex="-1">
+            <div id="landing">
+              <div class="eyebrow">
+                <svg class="icon" aria-hidden="true"><use href="#i-pin" /></svg> Сервисный центр в Сабурово
+              </div>
+              <h1>Ремонт смартфонов<br />и ноутбуков</h1>
+              <p class="intro">
+                Выберите модель, чтобы узнать стоимость ремонта <br />с запчастью и работой мастера.
+              </p>
+              <div id="prices">
+                <form id="search" role="search">
+                  <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg
+                  ><input
+                    type="search"
+                    id="query"
+                    placeholder="Модель, например Galaxy S23"
+                    aria-label="Модель устройства"
+                    aria-controls="results"
+                    autocomplete="off"
+                    maxlength="80"
+                  />
+                  <button class="primary" type="submit">
+                    Узнать цену <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+                  </button>
+                </form>
+                <div id="results" hidden></div>
+              </div>
+              <div class="alternate">
+                Не знаете модель?
+                <button data-action="problems">
+                  Выбрать по поломке <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+                </button>
+              </div>
+              <noscript
+                >Для поиска модели включите JavaScript или
+                <a href="https://smartshop.moscow/go/">напишите мастеру</a>.</noscript
+              >
+            </div>
+            <div id="stage" hidden></div>
+          </div>
+          <div class="benefits">
+            <span
+              ><svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>Первичная диагностика
+              бесплатно</span
+            ><span
+              ><svg class="icon" aria-hidden="true"><use href="#i-clock" /></svg>Ремонт от 30 минут</span
+            ><span
+              ><svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg>Гарантия до года</span
+            >
+          </div>
+        </div>
+        <aside>
+          <div id="art" data-type="smartphone">
+            <svg
+              id="phone-art"
+              aria-hidden="true"
+              viewBox="0 0 500 690"
+              xmlns="http://www.w3.org/2000/svg"
+              stroke="white"
+              fill="#060606"
+              stroke-width="1.45"
+              stroke-linejoin="round"
+            >
+              <g data-layer="backglass" transform="matrix(.87 .44 -.38 .69 266 249)">
+                <rect
+                  x="2.0"
+                  y="10"
+                  width="221"
+                  height="454"
+                  rx="33"
+                  fill="#0a0a0a"
+                  stroke="#fff"
+                  stroke-width="1.6"
+                />
+                <rect
+                  x="1.8"
+                  y="9"
+                  width="221"
+                  height="454"
+                  rx="33"
+                  fill="#0a0a0a"
+                  stroke="#080808"
+                  stroke-width="1.6"
+                />
+                <rect
+                  x="1.6"
+                  y="8"
+                  width="221"
+                  height="454"
+                  rx="33"
+                  fill="#0a0a0a"
+                  stroke="#080808"
+                  stroke-width="1.6"
+                />
+                <rect
+                  x="1.4000000000000001"
+                  y="7"
+                  width="221"
+                  height="454"
+                  rx="33"
+                  fill="#0a0a0a"
+                  stroke="#080808"
+                  stroke-width="1.6"
+                />
+                <rect
+                  x="1.2000000000000002"
+                  y="6"
+                  width="221"
+                  height="454"
+                  rx="33"
+                  fill="#0a0a0a"
+                  stroke="#080808"
+                  stroke-width="1.6"
+                />
+                <rect
+                  x="1.0"
+                  y="5"
+                  width="221"
+                  height="454"
+                  rx="33"
+                  fill="#0a0a0a"
+                  stroke="#080808"
+                  stroke-width="1.6"
+                />
+                <rect
+                  x="0.8"
+                  y="4"
+                  width="221"
+                  height="454"
+                  rx="33"
+                  fill="#0a0a0a"
+                  stroke="#080808"
+                  stroke-width="1.6"
+                />
+                <rect
+                  x="0.6000000000000001"
+                  y="3"
+                  width="221"
+                  height="454"
+                  rx="33"
+                  fill="#0a0a0a"
+                  stroke="#080808"
+                  stroke-width="1.6"
+                />
+                <rect
+                  x="0.4"
+                  y="2"
+                  width="221"
+                  height="454"
+                  rx="33"
+                  fill="#0a0a0a"
+                  stroke="#080808"
+                  stroke-width="1.6"
+                />
+                <rect
+                  x="0.2"
+                  y="1"
+                  width="221"
+                  height="454"
+                  rx="33"
+                  fill="#0a0a0a"
+                  stroke="#080808"
+                  stroke-width="1.6"
+                />
+                <rect
+                  x="0.0"
+                  y="0"
+                  width="221"
+                  height="454"
+                  rx="33"
+                  fill="#0a0a0a"
+                  stroke="#fff"
+                  stroke-width="1.6"
+                />
+                <rect
+                  x="5"
+                  y="5"
+                  width="211"
+                  height="444"
+                  rx="29"
+                  fill="#080808"
+                  stroke="#ccc"
+                  stroke-width="1"
+                />
+                <rect
+                  x="13"
+                  y="15"
+                  width="195"
+                  height="424"
+                  rx="23"
+                  fill="#111"
+                  stroke="#888"
+                  stroke-width="1.4"
+                />
+                <rect
+                  x="22"
+                  y="28"
+                  width="102"
+                  height="107"
+                  rx="17"
+                  fill="#080808"
+                  stroke="white"
+                  stroke-width="1.4"
+                />
+                <circle cx="51" cy="60" r="20" stroke-width="1" />
+                <circle cx="51" cy="60" r="15" stroke-width="1" />
+                <circle cx="51" cy="60" r="10" stroke-width="1" />
+                <circle cx="97" cy="81" r="20" stroke-width="1" />
+                <circle cx="97" cy="81" r="15" stroke-width="1" />
+                <circle cx="97" cy="81" r="10" stroke-width="1" />
+                <circle cx="53" cy="110" r="20" stroke-width="1" />
+                <circle cx="53" cy="110" r="15" stroke-width="1" />
+                <circle cx="53" cy="110" r="10" stroke-width="1" />
+                <circle cx="34" cy="451" r="1" stroke-width="1" />
+                <circle cx="50" cy="451" r="1" stroke-width="1" />
+                <circle cx="66" cy="451" r="1" stroke-width="1" />
+                <circle cx="82" cy="451" r="1" stroke-width="1" />
+                <circle cx="98" cy="451" r="1" stroke-width="1" />
+                <circle cx="114" cy="451" r="1" stroke-width="1" />
+                <circle cx="130" cy="451" r="1" stroke-width="1" />
+                <circle cx="146" cy="451" r="1" stroke-width="1" />
+                <circle cx="162" cy="451" r="1" stroke-width="1" />
+                <circle cx="178" cy="451" r="1" stroke-width="1" />
+              </g>
+              <g data-layer="board" transform="matrix(.87 .44 -.38 .69 249 175)">
+                <rect
+                  x="1.4000000000000001"
+                  y="7"
+                  width="221"
+                  height="454"
+                  rx="33"
+                  fill="#0a0a0a"
+                  stroke="#fff"
+                  stroke-width="1.6"
+                />
+                <rect
+                  x="1.2000000000000002"
+                  y="6"
+                  width="221"
+                  height="454"
+                  rx="33"
+                  fill="#0a0a0a"
+                  stroke="#080808"
+                  stroke-width="1.6"
+                />
+                <rect
+                  x="1.0"
+                  y="5"
+                  width="221"
+                  height="454"
+                  rx="33"
+                  fill="#0a0a0a"
+                  stroke="#080808"
+                  stroke-width="1.6"
+                />
+                <rect
+                  x="0.8"
+                  y="4"
+                  width="221"
+                  height="454"
+                  rx="33"
+                  fill="#0a0a0a"
+                  stroke="#080808"
+                  stroke-width="1.6"
+                />
+                <rect
+                  x="0.6000000000000001"
+                  y="3"
+                  width="221"
+                  height="454"
+                  rx="33"
+                  fill="#0a0a0a"
+                  stroke="#080808"
+                  stroke-width="1.6"
+                />
+                <rect
+                  x="0.4"
+                  y="2"
+                  width="221"
+                  height="454"
+                  rx="33"
+                  fill="#0a0a0a"
+                  stroke="#080808"
+                  stroke-width="1.6"
+                />
+                <rect
+                  x="0.2"
+                  y="1"
+                  width="221"
+                  height="454"
+                  rx="33"
+                  fill="#0a0a0a"
+                  stroke="#080808"
+                  stroke-width="1.6"
+                />
+                <rect
+                  x="0.0"
+                  y="0"
+                  width="221"
+                  height="454"
+                  rx="33"
+                  fill="#0a0a0a"
+                  stroke="#fff"
+                  stroke-width="1.6"
+                />
+                <rect
+                  x="5"
+                  y="5"
+                  width="211"
+                  height="444"
+                  rx="29"
+                  fill="#080808"
+                  stroke="#ccc"
+                  stroke-width="1"
+                />
+                <rect
+                  x="12"
+                  y="11"
+                  width="197"
+                  height="433"
+                  rx="24"
+                  fill="#0b0b0b"
+                  stroke="white"
+                  stroke-width="1.4"
+                />
+                <rect
+                  class="cell"
+                  x="17"
+                  y="130"
+                  width="142"
+                  height="255"
+                  rx="9"
+                  fill="#171717"
+                  stroke="white"
+                  stroke-width="1.4"
+                />
+                <rect
+                  x="21"
+                  y="134"
+                  width="134"
+                  height="246"
+                  rx="7"
+                  fill="none"
+                  stroke="#555"
+                  stroke-width="0.7"
+                />
+                <path d="M93 228L74 259H90L85 280L105 250H90Z" stroke="#eee" fill="none" stroke-width="1.3" />
+                <rect
+                  x="166"
+                  y="125"
+                  width="34"
+                  height="27"
+                  rx="3"
+                  fill="#080808"
+                  stroke="white"
+                  stroke-width="1.4"
+                />
+                <path d="M171 130v16" stroke="#999" fill="none" stroke-width="0.65" />
+                <path d="M178 130v16" stroke="#999" fill="none" stroke-width="0.65" />
+                <path d="M185 130v16" stroke="#999" fill="none" stroke-width="0.65" />
+                <path d="M192 130v16" stroke="#999" fill="none" stroke-width="0.65" />
+                <rect
+                  x="166"
+                  y="157"
+                  width="34"
+                  height="27"
+                  rx="3"
+                  fill="#080808"
+                  stroke="white"
+                  stroke-width="1.4"
+                />
+                <path d="M171 162v16" stroke="#999" fill="none" stroke-width="0.65" />
+                <path d="M178 162v16" stroke="#999" fill="none" stroke-width="0.65" />
+                <path d="M185 162v16" stroke="#999" fill="none" stroke-width="0.65" />
+                <path d="M192 162v16" stroke="#999" fill="none" stroke-width="0.65" />
+                <rect
+                  x="166"
+                  y="189"
+                  width="34"
+                  height="27"
+                  rx="3"
+                  fill="#080808"
+                  stroke="white"
+                  stroke-width="1.4"
+                />
+                <path d="M171 194v16" stroke="#999" fill="none" stroke-width="0.65" />
+                <path d="M178 194v16" stroke="#999" fill="none" stroke-width="0.65" />
+                <path d="M185 194v16" stroke="#999" fill="none" stroke-width="0.65" />
+                <path d="M192 194v16" stroke="#999" fill="none" stroke-width="0.65" />
+                <rect
+                  x="166"
+                  y="221"
+                  width="34"
+                  height="27"
+                  rx="3"
+                  fill="#080808"
+                  stroke="white"
+                  stroke-width="1.4"
+                />
+                <path d="M171 226v16" stroke="#999" fill="none" stroke-width="0.65" />
+                <path d="M178 226v16" stroke="#999" fill="none" stroke-width="0.65" />
+                <path d="M185 226v16" stroke="#999" fill="none" stroke-width="0.65" />
+                <path d="M192 226v16" stroke="#999" fill="none" stroke-width="0.65" />
+                <rect
+                  x="166"
+                  y="253"
+                  width="34"
+                  height="27"
+                  rx="3"
+                  fill="#080808"
+                  stroke="white"
+                  stroke-width="1.4"
+                />
+                <path d="M171 258v16" stroke="#999" fill="none" stroke-width="0.65" />
+                <path d="M178 258v16" stroke="#999" fill="none" stroke-width="0.65" />
+                <path d="M185 258v16" stroke="#999" fill="none" stroke-width="0.65" />
+                <path d="M192 258v16" stroke="#999" fill="none" stroke-width="0.65" />
+                <rect
+                  x="166"
+                  y="285"
+                  width="34"
+                  height="27"
+                  rx="3"
+                  fill="#080808"
+                  stroke="white"
+                  stroke-width="1.4"
+                />
+                <path d="M171 290v16" stroke="#999" fill="none" stroke-width="0.65" />
+                <path d="M178 290v16" stroke="#999" fill="none" stroke-width="0.65" />
+                <path d="M185 290v16" stroke="#999" fill="none" stroke-width="0.65" />
+                <path d="M192 290v16" stroke="#999" fill="none" stroke-width="0.65" />
+                <rect
+                  x="166"
+                  y="317"
+                  width="34"
+                  height="27"
+                  rx="3"
+                  fill="#080808"
+                  stroke="white"
+                  stroke-width="1.4"
+                />
+                <path d="M171 322v16" stroke="#999" fill="none" stroke-width="0.65" />
+                <path d="M178 322v16" stroke="#999" fill="none" stroke-width="0.65" />
+                <path d="M185 322v16" stroke="#999" fill="none" stroke-width="0.65" />
+                <path d="M192 322v16" stroke="#999" fill="none" stroke-width="0.65" />
+                <rect
+                  x="166"
+                  y="349"
+                  width="34"
+                  height="27"
+                  rx="3"
+                  fill="#080808"
+                  stroke="white"
+                  stroke-width="1.4"
+                />
+                <path d="M171 354v16" stroke="#999" fill="none" stroke-width="0.65" />
+                <path d="M178 354v16" stroke="#999" fill="none" stroke-width="0.65" />
+                <path d="M185 354v16" stroke="#999" fill="none" stroke-width="0.65" />
+                <path d="M192 354v16" stroke="#999" fill="none" stroke-width="0.65" />
+                <rect
+                  class="port"
+                  x="16"
+                  y="393"
+                  width="104"
+                  height="39"
+                  rx="6"
+                  fill="#080808"
+                  stroke="white"
+                  stroke-width="1.4"
+                />
+                <rect
+                  x="126"
+                  y="395"
+                  width="73"
+                  height="30"
+                  rx="4"
+                  fill="#080808"
+                  stroke="white"
+                  stroke-width="1.4"
+                />
+                <path d="M22 400v23" stroke="#eee" fill="none" stroke-width="0.6" />
+                <path d="M28 400v23" stroke="#eee" fill="none" stroke-width="0.6" />
+                <path d="M34 400v23" stroke="#eee" fill="none" stroke-width="0.6" />
+                <path d="M40 400v23" stroke="#eee" fill="none" stroke-width="0.6" />
+                <path d="M46 400v23" stroke="#eee" fill="none" stroke-width="0.6" />
+                <path d="M52 400v23" stroke="#eee" fill="none" stroke-width="0.6" />
+                <path d="M58 400v23" stroke="#eee" fill="none" stroke-width="0.6" />
+                <path d="M64 400v23" stroke="#eee" fill="none" stroke-width="0.6" />
+                <path d="M70 400v23" stroke="#eee" fill="none" stroke-width="0.6" />
+                <path d="M76 400v23" stroke="#eee" fill="none" stroke-width="0.6" />
+                <path d="M82 400v23" stroke="#eee" fill="none" stroke-width="0.6" />
+                <path d="M88 400v23" stroke="#eee" fill="none" stroke-width="0.6" />
+                <path d="M94 400v23" stroke="#eee" fill="none" stroke-width="0.6" />
+                <path d="M100 400v23" stroke="#eee" fill="none" stroke-width="0.6" />
+                <path d="M106 400v23" stroke="#eee" fill="none" stroke-width="0.6" />
+                <path d="M112 400v23" stroke="#eee" fill="none" stroke-width="0.6" />
+                <circle cx="28" cy="389" r="1.4" stroke-width="1" />
+                <circle cx="52" cy="389" r="1.4" stroke-width="1" />
+                <circle cx="76" cy="389" r="1.4" stroke-width="1" />
+                <circle cx="100" cy="389" r="1.4" stroke-width="1" />
+                <circle cx="124" cy="389" r="1.4" stroke-width="1" />
+                <circle cx="148" cy="389" r="1.4" stroke-width="1" />
+                <circle cx="172" cy="389" r="1.4" stroke-width="1" />
+                <circle cx="196" cy="389" r="1.4" stroke-width="1" />
+                <rect
+                  x="30"
+                  y="70"
+                  width="18"
+                  height="22"
+                  rx="2"
+                  fill="#080808"
+                  stroke="white"
+                  stroke-width="1.4"
+                />
+                <rect
+                  x="54"
+                  y="70"
+                  width="18"
+                  height="22"
+                  rx="2"
+                  fill="#080808"
+                  stroke="white"
+                  stroke-width="1.4"
+                />
+                <rect
+                  x="78"
+                  y="70"
+                  width="18"
+                  height="22"
+                  rx="2"
+                  fill="#080808"
+                  stroke="white"
+                  stroke-width="1.4"
+                />
+                <rect
+                  x="102"
+                  y="70"
+                  width="18"
+                  height="22"
+                  rx="2"
+                  fill="#080808"
+                  stroke="white"
+                  stroke-width="1.4"
+                />
+                <rect
+                  x="126"
+                  y="70"
+                  width="18"
+                  height="22"
+                  rx="2"
+                  fill="#080808"
+                  stroke="white"
+                  stroke-width="1.4"
+                />
+                <rect
+                  x="150"
+                  y="70"
+                  width="18"
+                  height="22"
+                  rx="2"
+                  fill="#080808"
+                  stroke="white"
+                  stroke-width="1.4"
+                />
+                <rect
+                  x="174"
+                  y="70"
+                  width="18"
+                  height="22"
+                  rx="2"
+                  fill="#080808"
+                  stroke="white"
+                  stroke-width="1.4"
+                />
+                <rect
+                  x="30"
+                  y="98"
+                  width="18"
+                  height="22"
+                  rx="2"
+                  fill="#080808"
+                  stroke="white"
+                  stroke-width="1.4"
+                />
+                <rect
+                  x="54"
+                  y="98"
+                  width="18"
+                  height="22"
+                  rx="2"
+                  fill="#080808"
+                  stroke="white"
+                  stroke-width="1.4"
+                />
+                <rect
+                  x="78"
+                  y="98"
+                  width="18"
+                  height="22"
+                  rx="2"
+                  fill="#080808"
+                  stroke="white"
+                  stroke-width="1.4"
+                />
+                <rect
+                  x="102"
+                  y="98"
+                  width="18"
+                  height="22"
+                  rx="2"
+                  fill="#080808"
+                  stroke="white"
+                  stroke-width="1.4"
+                />
+                <rect
+                  x="126"
+                  y="98"
+                  width="18"
+                  height="22"
+                  rx="2"
+                  fill="#080808"
+                  stroke="white"
+                  stroke-width="1.4"
+                />
+                <rect
+                  x="150"
+                  y="98"
+                  width="18"
+                  height="22"
+                  rx="2"
+                  fill="#080808"
+                  stroke="white"
+                  stroke-width="1.4"
+                />
+                <rect
+                  x="174"
+                  y="98"
+                  width="18"
+                  height="22"
+                  rx="2"
+                  fill="#080808"
+                  stroke="white"
+                  stroke-width="1.4"
+                />
+              </g>
+              <g data-layer="inner" transform="matrix(.87 .44 -.38 .69 232 101)">
+                <rect
+                  x="0.6000000000000001"
+                  y="3"
+                  width="221"
+                  height="454"
+                  rx="33"
+                  fill="#0a0a0a"
+                  stroke="#fff"
+                  stroke-width="1.6"
+                />
+                <rect
+                  x="0.4"
+                  y="2"
+                  width="221"
+                  height="454"
+                  rx="33"
+                  fill="#0a0a0a"
+                  stroke="#080808"
+                  stroke-width="1.6"
+                />
+                <rect
+                  x="0.2"
+                  y="1"
+                  width="221"
+                  height="454"
+                  rx="33"
+                  fill="#0a0a0a"
+                  stroke="#080808"
+                  stroke-width="1.6"
+                />
+                <rect
+                  x="0.0"
+                  y="0"
+                  width="221"
+                  height="454"
+                  rx="33"
+                  fill="#0a0a0a"
+                  stroke="#fff"
+                  stroke-width="1.6"
+                />
+                <rect
+                  x="5"
+                  y="5"
+                  width="211"
+                  height="444"
+                  rx="29"
+                  fill="#080808"
+                  stroke="#ccc"
+                  stroke-width="1"
+                />
+                <rect
+                  x="11"
+                  y="10"
+                  width="199"
+                  height="434"
+                  rx="25"
+                  fill="#101010"
+                  stroke="white"
+                  stroke-width="1.4"
+                />
+                <path
+                  d="M35 405H185M50 418H170M198 60V380M22 60V380"
+                  stroke="#eee"
+                  fill="none"
+                  stroke-width="1"
+                />
+                <path d="M90 365v45h37v22" stroke="#888" fill="none" stroke-width="0.7" />
+                <path d="M94 365v45h37v22" stroke="#888" fill="none" stroke-width="0.7" />
+                <path d="M98 365v45h37v22" stroke="#888" fill="none" stroke-width="0.7" />
+                <path d="M102 365v45h37v22" stroke="#888" fill="none" stroke-width="0.7" />
+                <path d="M106 365v45h37v22" stroke="#888" fill="none" stroke-width="0.7" />
+                <path d="M110 365v45h37v22" stroke="#888" fill="none" stroke-width="0.7" />
+                <rect
+                  x="125"
+                  y="381"
+                  width="36"
+                  height="16"
+                  rx="2"
+                  fill="#080808"
+                  stroke="white"
+                  stroke-width="1.4"
+                />
+              </g>
+              <g data-layer="display" transform="matrix(.87 .44 -.38 .69 215 27)">
+                <rect
+                  x="0.8"
+                  y="4"
+                  width="221"
+                  height="454"
+                  rx="33"
+                  fill="#0a0a0a"
+                  stroke="#fff"
+                  stroke-width="1.6"
+                />
+                <rect
+                  x="0.6000000000000001"
+                  y="3"
+                  width="221"
+                  height="454"
+                  rx="33"
+                  fill="#0a0a0a"
+                  stroke="#080808"
+                  stroke-width="1.6"
+                />
+                <rect
+                  x="0.4"
+                  y="2"
+                  width="221"
+                  height="454"
+                  rx="33"
+                  fill="#0a0a0a"
+                  stroke="#080808"
+                  stroke-width="1.6"
+                />
+                <rect
+                  x="0.2"
+                  y="1"
+                  width="221"
+                  height="454"
+                  rx="33"
+                  fill="#0a0a0a"
+                  stroke="#080808"
+                  stroke-width="1.6"
+                />
+                <rect
+                  x="0.0"
+                  y="0"
+                  width="221"
+                  height="454"
+                  rx="33"
+                  fill="#0a0a0a"
+                  stroke="#fff"
+                  stroke-width="1.6"
+                />
+                <rect
+                  x="5"
+                  y="5"
+                  width="211"
+                  height="444"
+                  rx="29"
+                  fill="#080808"
+                  stroke="#ccc"
+                  stroke-width="1"
+                />
+                <rect
+                  x="10"
+                  y="10"
+                  width="201"
+                  height="434"
+                  rx="24"
+                  fill="#101010"
+                  stroke="#e6e6e6"
+                  stroke-width="1.4"
+                />
+                <rect
+                  x="77"
+                  y="20"
+                  width="67"
+                  height="16"
+                  rx="8"
+                  fill="#020202"
+                  stroke="#ddd"
+                  stroke-width="1"
+                />
+                <circle cx="132" cy="28" r="4" stroke-width="1" />
+                <path d="M74 431h73" stroke="#eee" fill="none" stroke-width="2.4" />
+                <path
+                  d="M10 90L47 142 44 154 66 164 83 180 140 201 161 230 211 253"
+                  stroke="#bbb"
+                  fill="none"
+                  stroke-width="1.05"
+                />
+                <path
+                  d="M47 142 85 117 112 121 150 102 161 106 211 75"
+                  stroke="#bbb"
+                  fill="none"
+                  stroke-width="1.05"
+                />
+                <path
+                  d="M44 154 60 196 51 228 62 276 29 330 11 347"
+                  stroke="#bbb"
+                  fill="none"
+                  stroke-width="1.05"
+                />
+                <path d="M85 117 86 76 115 37" stroke="#bbb" fill="none" stroke-width="1.05" />
+                <path d="M10 199 44 154 11 148" stroke="#bbb" fill="none" stroke-width="1.05" />
+                <path d="M48 143 96 138 123 166 171 168" stroke="#bbb" fill="none" stroke-width="1.05" />
+                <path d="M51 228 23 212 17 194" stroke="#bbb" fill="none" stroke-width="1.05" />
+                <path d="M83 180 89 233 123 271 143 349" stroke="#bbb" fill="none" stroke-width="1.05" />
+                <path d="M10 119 35 129 47 142 60 110 30 55" stroke="#bbb" fill="none" stroke-width="1.05" />
+                <path d="M60 196 83 180 96 138 85 117" stroke="#bbb" fill="none" stroke-width="1.05" />
+                <path d="M123 166 140 201 176 207 211 180" stroke="#bbb" fill="none" stroke-width="1.05" />
+                <path
+                  d="M47 142 35 165 51 171 66 164 62 132 48 125 35 129 31 152 51 171"
+                  stroke="#bbb"
+                  fill="none"
+                  stroke-width="1.05"
+                />
+                <path d="M44 154 27 155 21 166" stroke="#bbb" fill="none" stroke-width="1.05" />
+                <path d="M47 142 60 146 66 164" stroke="#bbb" fill="none" stroke-width="1.05" />
+                <path d="M51 228 89 233" stroke="#bbb" fill="none" stroke-width="1.05" />
+                <path d="M44 154 38 187 26 215" stroke="#bbb" fill="none" stroke-width="1.05" />
+              </g></svg
+            ><svg
+              id="laptop-art"
+              viewBox="-72 0 530 515"
+              stroke="#fff"
+              stroke-width="1.6"
+              fill="#060606"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <g data-layer="display">
+                <path d="M37 39L390 94L406 333L52 278Z" />
+                <path d="M49 53L380 105L393 317L63 267Z" fill="#151515" />
+                <path
+                  d="M37 39L32 44L47 285L401 340L406 333M122 196L262 133M153 214L297 147"
+                  stroke="#888"
+                  fill="none"
+                />
+              </g>
+              <g data-layer="board" transform="matrix(1 .155 -.55 .62 53 292)">
+                <rect width="352" height="201" rx="8" />
+                <rect y="-9" width="352" height="201" rx="8" />
+                <rect x="25" y="3" width="302" height="105" rx="5" fill="#151515" />
+                <rect x="30" y="8" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="51" y="8" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="72" y="8" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="93" y="8" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="114" y="8" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="135" y="8" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="156" y="8" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="177" y="8" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="198" y="8" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="219" y="8" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="240" y="8" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="261" y="8" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="282" y="8" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="303" y="8" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="30" y="28" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="51" y="28" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="72" y="28" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="93" y="28" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="114" y="28" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="135" y="28" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="156" y="28" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="177" y="28" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="198" y="28" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="219" y="28" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="240" y="28" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="261" y="28" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="282" y="28" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="303" y="28" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="30" y="48" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="51" y="48" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="72" y="48" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="93" y="48" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="114" y="48" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="135" y="48" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="156" y="48" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="177" y="48" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="198" y="48" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="219" y="48" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="240" y="48" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="261" y="48" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="282" y="48" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="303" y="48" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="30" y="68" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="51" y="68" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="72" y="68" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="93" y="68" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="114" y="68" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="135" y="68" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="156" y="68" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="177" y="68" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="198" y="68" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="219" y="68" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="240" y="68" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="261" y="68" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="282" y="68" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="303" y="68" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="30" y="88" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="51" y="88" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="72" y="88" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="93" y="88" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="114" y="88" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="135" y="88" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="156" y="88" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="177" y="88" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="198" y="88" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="219" y="88" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="240" y="88" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="261" y="88" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="282" y="88" width="17" height="15" rx="2" stroke="#999" />
+                <rect x="303" y="88" width="17" height="15" rx="2" stroke="#999" />
+                <rect class="cell" x="111" y="118" width="130" height="65" rx="5" />
+              </g>
+            </svg>
+          </div>
+          <div class="store">
+            <a href="https://yandex.ru/maps/org/smartshop/130443817956/" target="_blank" rel="noopener"
+              >Каширское ш., 55к4</a
+            >
+            <div>В гастрономе, рядом с Ozon</div>
+            <div>Ежедневно с 10:00 до 20:00</div>
+          </div>
+          <div class="actions">
+            <a class="call" href="tel:+79167266817"
+              ><svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg>Позвонить</a
+            ><button data-action="chat">
+              <span>Написать<span class="wide"> мастеру</span></span>
+              <svg class="icon" aria-hidden="true"><use href="#i-up" /></svg>
+            </button>
+          </div>
+        </aside>
+      </section>
+      <section class="block" id="process">
+        <div class="section-title">
+          <h2>Как проходит ремонт</h2>
+          <p>До начала работ согласуем с вами стоимость, запчасть и срок.</p>
+        </div>
+        <div class="steps">
+          <article>
+            <span>01</span>
+            <h3>Осмотр</h3>
+            <p>Проверим устройство и уточним симптомы. Первичная диагностика бесплатна.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Выбор детали</h3>
+            <p>Сравним варианты по цене и гарантии. Приступим к ремонту с вашего согласия.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Ремонт на месте</h3>
+            <p>Модульный ремонт обычно занимает 30–60 минут, если деталь есть в наличии.</p>
+          </article>
+          <article>
+            <span>04</span>
+            <h3>Проверка</h3>
+            <p>Проверим устройство вместе с вами. Выдадим акт, чек и гарантийный талон.</p>
+          </article>
+        </div>
+      </section>
+      <section class="block" id="warranty">
+        <div class="section-title">
+          <h2>Гарантия</h2>
+          <p>
+            Для замены детали срок зависит от её категории. Условия фиксируем в акте и гарантийном талоне.
+          </p>
+        </div>
+        <div id="terms" class="steps"></div>
+      </section>
+      <section class="block pairing" id="reviews">
+        <div>
+          <h2>Отзывы о мастерской</h2>
+          <p>Посмотрите фотографии сервиса и отзывы клиентов на Яндекс Картах.</p>
+          <a
+            class="primary"
+            target="_blank"
+            rel="noopener"
+            href="https://yandex.ru/maps/org/smartshop/130443817956/reviews/"
+            >Читать отзывы <svg class="icon" aria-hidden="true"><use href="#i-up" /></svg
+          ></a>
+        </div>
+        <div>
+          <h2>Частые вопросы</h2>
+          <details>
+            <summary>
+              Когда диагностика платная? <svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg>
+            </summary>
+            <p>
+              Первичный осмотр бесплатный. Если понадобится разборка, заранее обсудим стоимость диагностики на
+              случай отказа от ремонта.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Нужна ли предварительная запись?
+              <svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg>
+            </summary>
+            <p>
+              Можно прийти в любой день с 10:00 до 20:00. Чтобы уточнить наличие детали до визита, напишите
+              модель мастеру.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Как узнать цену, если модели нет?
+              <svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg>
+            </summary>
+            <p>
+              Напишите, что произошло, и укажите модель, если знаете её. Фотографию устройства можно приложить
+              в чате.
+            </p>
+            <button class="link" data-action="chat">
+              Написать мастеру <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+            </button>
+          </details>
+          <details>
+            <summary>
+              Что делать при гарантийном обращении?
+              <svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg>
+            </summary>
+            <p>
+              Свяжитесь с нами или принесите устройство на проверку. Если сохранились акт и гарантийный талон,
+              возьмите их с собой.
+            </p>
+          </details>
+        </div>
+      </section>
+      <footer id="contacts">
+        <div>
+          <h2>SmartShop в Сабурово</h2>
+          <p>
+            Москва, Каширское шоссе, 55к4<br />В гастрономе, рядом с пунктом выдачи Ozon<br />Ежедневно с
+            10:00 до 20:00
+          </p>
+          <a
+            class="link"
+            href="https://yandex.ru/maps/org/smartshop/130443817956/"
+            target="_blank"
+            rel="noopener"
+            >Показать на карте <svg class="icon" aria-hidden="true"><use href="#i-up" /></svg
+          ></a>
+        </div>
+        <div class="contact-list">
+          <a href="tel:+79167266817">8 (916) 726-68-17</a
+          ><a
+            id="max"
+            href="https://max.ru/u/f9LHodD0cOJA34IoF3fUTqd3d_ZRfIrRU7Uqs396xu3yTob-nRQRZ2b42p4"
+            target="_blank"
+            rel="noopener"
+            >MAX <svg class="icon" aria-hidden="true"><use href="#i-up" /></svg></a
+          ><a id="tg" href="https://t.me/SmartShop_mos" target="_blank" rel="noopener"
+            >Telegram <svg class="icon" aria-hidden="true"><use href="#i-up" /></svg
+          ></a>
+          <small>Файлы на печать</small><a href="mailto:SmartShop.print@mail.ru">SmartShop.print@mail.ru</a>
+        </div>
+        <a class="qr" href="https://smartshop.moscow/go/"
+          ><img
+            src="assets/contact.png"
+            width="132"
+            height="132"
+            alt="QR-код для перехода к контактам SmartShop"
+          /><span>Контакты в телефоне</span></a
+        >
+        <div class="legal">
+          SmartShop · ИП Телятник Наталья Николаевна · ИНН 381709105300 <a href="#top">Наверх ↑</a>
+        </div>
+      </footer>
+    </main>
+    <dialog id="chat" aria-labelledby="dialog-title">
+      <form method="dialog">
+        <button class="close" aria-label="Закрыть">
+          <svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg>
+        </button>
+      </form>
+      <h2 id="dialog-title">Написать мастеру</h2>
+      <label for="draft">Ваше сообщение</label>
+      <textarea id="draft" rows="5" maxlength="800"></textarea>
+      <div class="copy-line">
+        <button class="link" id="copy">Скопировать текст</button><small id="status" role="status"></small>
+      </div>
+      <p>
+        Для MAX скопируйте текст и вставьте его в чат. В Telegram откроется черновик. Отправьте сообщение в
+        приложении.
+      </p>
+      <div class="actions">
+        <a id="to-max" target="_blank" rel="noopener"
+          >MAX <svg class="icon" aria-hidden="true"><use href="#i-up" /></svg></a
+        ><a id="to-tg" target="_blank" rel="noopener noreferrer"
+          >Telegram <svg class="icon" aria-hidden="true"><use href="#i-up" /></svg
+        ></a>
+      </div>
+      <a class="link" href="tel:+79167266817"
+        ><svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg> 8 (916) 726-68-17</a
+      >
+    </dialog>
+  </body>
+</html>
