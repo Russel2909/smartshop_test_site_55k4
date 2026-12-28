@@ -1108,12 +1108,6 @@ dialog > a {
 .estimate b {font-size:21px}
 .estimate small {display:block;margin-top:6px}
 #results small {color:var(--gray);margin-left:auto;font-size:13px}
-#device {width:100%;padding:14px 16px;border:1px solid var(--ink);border-radius:10px;font-size:16px;background:white;color:var(--ink)}
-#choices {max-height:300px;overflow:auto;margin-top:8px}
-#choices .row {font-size:16px;min-height:50px;padding:10px 4px;gap:8px}
-#choices small {margin-left:auto}
-#choices .row:hover {background:#f5f5f5}
-#choices .row:focus-visible {outline-offset:-2px}
 
 .inside main{max-width:1120px;margin:auto;padding:0 5vw}
 .inside .bar,.inside .bar div,.inside .line,.inside .tail{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
@@ -1141,3 +1135,28 @@ dialog > a {
 .inside article>.go:first-of-type {margin-top:0}
 
 .services .row strong{white-space:normal;text-align:right}.services .row{gap:8px}
+
+.device-view {display:none}
+@media (max-width:800px) {
+  #panel:has(.device-view) {padding:20px 0}
+  #stage:has(.device-view) .back {margin-bottom:14px}
+  #stage:has(.device-view) h2 {font-size:clamp(35px,10vw,50px);margin-bottom:14px}
+  #stage:has(.device-view) .tabs {margin:10px 0 14px;justify-content:space-between;gap:6px}
+  .device-view {display:grid;place-items:center;background:var(--pattern);border-radius:16px;overflow:hidden}
+  .device-view #art {display:grid;width:100%;margin:0;padding:12px 0}
+  .device-view #art > svg {height:clamp(190px,32svh,345px);max-width:95%}
+  #stage:has(.symptoms) #art > svg {height:clamp(148px,23svh,225px)}
+  #stage:has(.device-view) .symptoms {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;margin:10px 0}
+  #stage .symptoms button {font-size:clamp(13px,3.55vw,16px);min-height:54px;padding:8px 0;gap:6px;justify-content:flex-start;line-height:1.25}
+  #stage .symptoms .icon:first-child {width:23px;height:23px;padding:3px;flex-shrink:0}
+  #stage .symptoms .icon:last-child {display:none}
+  #stage:has(.device-view) p {margin:18px 0 0}
+  #stage:has(.device-view) .primary {width:100%;justify-content:space-between}
+  #stage:has(.device-view) .link {margin:8px 0}
+}
+@media(max-width:800px){
+  .device-view #art svg {filter:brightness(1.45)}
+  .device-view #art [data-layer] {stroke-width:2.2}
+  .device-view #art[data-part="display"] [data-layer="display"] > :first-child {stroke-width:3}
+  .device-view #art[data-part="display"] [data-layer="display"] {filter:drop-shadow(0 0 4px #fff6)}
+}
