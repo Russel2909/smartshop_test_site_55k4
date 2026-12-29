@@ -6,6 +6,66 @@
     var TAG_SRC = "https://mc.yandex.ru/metrika/tag.js?id=" + COUNTER_ID;
     var lastPriceKey = "";
     var lastPriceAt = 0;
+    var CONSENT_KEY = "smartshop-cookie-consent-v1";
+    var choice = null;
+    try { choice = localStorage.getItem(CONSENT_KEY); } catch (e) {}
+    var banner;
+    function accepted() { return choice === "yes"; }
+    function externalWidgets() {
+        document.querySelectorAll("[data-external-widget]").forEach(function (container) {
+            var iframe=container.querySelector("iframe[data-src]");
+            var button=container.querySelector("[data-load-widget]");
+            if (!iframe || !button) return;
+            function load() {
+                if (!iframe.getAttribute("src")) iframe.setAttribute("src",iframe.dataset.src);
+                iframe.hidden=false; button.hidden=true;
+                var note=container.querySelector(".ss-widget-note"); if(note) note.hidden=true;
+            }
+            button.addEventListener("click",load,{once:true});
+            if (accepted()) load();
+        });
+    }
+    function clearMetrika() {
+        try {
+            for (var i=localStorage.length-1;i>=0;i--) {
+                var k=localStorage.key(i); if (/^_?ym[_-]/i.test(k)) localStorage.removeItem(k);
+            }
+            document.cookie.split(";").forEach(function(raw) {
+                var name=raw.split("=")[0].trim();
+                if (/^_?ym[_-]/i.test(name)) {
+                    document.cookie=name+"=; Max-Age=0; Path=/";
+                    document.cookie=name+"=; Max-Age=0; Path=/; Domain=.smartshop.moscow";
+                }
+            });
+        } catch(e) {}
+    }
+    function showSettings() {
+        if (!banner) {
+            banner=document.createElement("section"); banner.className="ss-cookie-banner";
+            banner.setAttribute("aria-label","Настройки cookie");
+            banner.innerHTML='<strong>Использование cookie</strong><p>Разрешить аналитику и виджеты Яндекс Карт? Основные функции будут работать и без них. <a href="/cookies/">Подробнее</a>.</p><div class="ss-cookie-actions"><button type="button" data-choice="yes">Принять</button><button type="button" data-choice="no">Только необходимые</button></div>';
+            document.body.appendChild(banner);
+            banner.addEventListener("click",function(e){
+                var button=e.target.closest("[data-choice]"); if(!button)return;
+                var previous=choice; choice=button.dataset.choice;
+                var stored=false;
+                try { localStorage.setItem(CONSENT_KEY,choice); stored=true; } catch(err) {}
+                banner.hidden=true;
+                if (choice==="no") {
+                    clearMetrika();
+                    if(previous==="yes" || window.__smartshopMetrikaInit) {
+                        if(typeof window.ym==="function") window.ym(COUNTER_ID,"destruct");
+                        document.querySelectorAll("[data-external-widget] iframe").forEach(function(frame){frame.removeAttribute("src");frame.hidden=true;var container=frame.closest("[data-external-widget]");container.querySelector("[data-load-widget]").hidden=false;var note=container.querySelector(".ss-widget-note");if(note)note.hidden=false;});
+                        if(stored) location.reload();
+                    }
+                } else {
+                    loadCounter();
+                    document.querySelectorAll("[data-load-widget]").forEach(function(el){if(!el.hidden)el.click();});
+                }
+            });
+        }
+        banner.hidden=false;
+    }
 
     function safe(fn) {
         try {
@@ -14,7 +74,7 @@
     }
 
     function loadCounter() {
-        if (window.__smartshopMetrikaInit) return;
+        if (!accepted() || window.__smartshopMetrikaInit) return;
         window.__smartshopMetrikaInit = true;
         (function (m, e, t, r, i, k, a) {
             m[i] = m[i] || function () {
@@ -36,20 +96,20 @@
         if (typeof window.ym === "function") {
             window.ym(COUNTER_ID, "init", {
                 ssr: true,
-                webvisor: true,
-                clickmap: true,
-                ecommerce: "dataLayer",
-                referrer: document.referrer,
-                url: location.href,
+                webvisor: false,
+                clickmap: false,
+                
+                referrer: document.referrer ? document.referrer.split(/[?#]/)[0] : "",
+                url: location.origin + location.pathname,
                 accurateTrackBounce: true,
-                trackLinks: true
+                trackLinks: false
             });
         }
     }
 
     function reachGoal(name, params) {
         safe(function () {
-            if (typeof window.ym !== "function") return;
+            if (!accepted() || typeof window.ym !== "function") return;
             if (params) window.ym(COUNTER_ID, "reachGoal", name, params);
             else window.ym(COUNTER_ID, "reachGoal", name);
         });
@@ -151,11 +211,15 @@
             if (key === lastPriceKey && now - lastPriceAt < 1500) return;
             lastPriceKey = key;
             lastPriceAt = now;
-            reachGoal("price_calc", params);
+            reachGoal("price_calc");
         });
     }
 
-    safe(loadCounter);
+    if (accepted()) safe(loadCounter);
+    safe(externalWidgets);
+    if (choice !== "yes" && choice !== "no") showSettings();
+    document.addEventListener("click",function(event){if(event.target.closest("[data-cookie-settings]"))showSettings();});
+    window.addEventListener("ss:price",function(){var now=Date.now();if(now-lastPriceAt<1500)return;lastPriceAt=now;reachGoal("price_calc");});
     document.addEventListener("click", onClick, true);
     document.addEventListener("submit", onSubmit, true);
 })();
