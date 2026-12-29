@@ -6,7 +6,9 @@
   const activePart=p=>p==="matrix"?"display":p;
   const css=`
   .ss-device .stack-layer,.ss-device .component{transform-box:view-box;transform:translate3d(var(--lift-x,0px),var(--lift-y,0px),0);opacity:var(--layer-opacity,1);transition:transform 1.05s cubic-bezier(.22,.7,.18,1),opacity .9s cubic-bezier(.22,.7,.18,1)}
-  .ss-device .component{transition:transform 1.05s cubic-bezier(.22,.7,.18,1),opacity .9s cubic-bezier(.22,.7,.18,1)}
+  .ss-device .component{opacity:1;transition:transform 1.05s cubic-bezier(.22,.7,.18,1),opacity .9s cubic-bezier(.22,.7,.18,1)}
+  .ss-device .component:focus,.ss-device .component:focus-visible{outline:none}
+  .ss-device .component:focus-visible .part-outline,.ss-device .component:focus-visible>path:first-of-type{stroke:#fff;stroke-width:1.75}
   .ss-device .component.is-selected .part-outline{stroke:#fff;stroke-width:1.75}
   .ss-device .glass-shine,.ss-device .glass-clean-shine,.ss-device .glass-fracture{opacity:0;transition:opacity .85s cubic-bezier(.22,.7,.18,1)}
   .ss-device[data-glass=clean] .glass-clean-shine{opacity:.30}
@@ -46,7 +48,7 @@
     const screws=points=>points.map(([x,y])=>circle(x,y,2.1)+line([[x-1.3,y],[x+1.3,y]])+line([[x,y-1.3],[x,y+1.3]])).join("");
     const pads=(x,y,n,step=4)=>Array.from({length:n},(_,i)=>rect(x+i*step,y,2,4,0,"#62696d","#889196",.45)).join("");
     const chip=(x,y,w,h)=>rect(x,y,w,h,2,"#22282b","#a9b0b4",.9)+rect(x+3,y+3,w-6,h-6,1,"none","#737e84",.65)+pads(x+3,y-3,Math.max(1,Math.floor((w-5)/4)))+pads(x+3,y+h,Math.max(1,Math.floor((w-5)/4)));
-    const part=(name,label,body)=>`<g class="component" data-component="${name}" ${inspect?'role="button" tabindex="0" aria-label="'+label+'" data-node="'+name+'"':""}><title>${label}</title>${body}</g>`;
+    const part=(name,label,body)=>`<g class="component" data-component="${name}" aria-label="${label}" ${inspect?'role="button" tabindex="0" data-node="'+name+'"':""}>${body}</g>`;
     const outer=rect(0,0,W,H,r,"#23272b","#e1e4e6",1.3);
     const frame=rect(2,2,146,306,r-1,"#30363a","#858e92",.8);
     const glassPanel=pro18?rect(10,110,130,189,12,"#171b1e","#bac1c4",1.1,"part-outline"):
@@ -149,15 +151,22 @@
         else {n.removeAttribute("role");n.removeAttribute("tabindex");}
       });
     }
+    // Reorder first, before setting lift targets. Moving a node after setting
+    // transform can cancel the browser's transition on that newly moved node.
+    const raised=internal.includes(part)&&part!=="internals"?svg.querySelector('[data-component="'+part+'"]'):null;
+    if(raised&&raised!==raised.parentElement.lastElementChild){
+      const focused=document.activeElement===raised;
+      raised.parentElement.append(raised);
+      // Commit the starting transform in the new paint order, then animate it.
+      raised.getBoundingClientRect();
+      if(focused&&interactive)raised.focus({preventScroll:true});
+    }
     for(const node of svg.querySelectorAll("[data-component]")){
       const key=node.dataset.component, on=key===part&&key!=="display";
-      const offsets={board:[0,-18],battery:[0,-20],camera:[0,-19],charging:[0,-18],backglass:[0,0]};
+      const offsets={board:[0,-22],battery:[0,-24],camera:[0,-23],charging:[0,-22],backglass:[0,0]};
       const [x,y]=on?offsets[key]||[0,0]:[0,0];
       node.style.setProperty("--lift-x",x+"px");node.style.setProperty("--lift-y",y+"px");node.classList.toggle("is-selected",on);
     }
-    // SVG draws later siblings above earlier ones. Keep the chosen component above its peers.
-    const raised=internal.includes(part)&&part!=="internals"?svg.querySelector('[data-component="'+part+'"]'):null;
-    if(raised&&raised!==raised.parentElement.lastElementChild)raised.parentElement.append(raised);
   }
   window.SSModelScheme={render,paint,tier,up,css,styles};
 })();
