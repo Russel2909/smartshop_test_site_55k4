@@ -1259,3 +1259,11 @@ aside,footer,.device-view,.primary,.inside .go,.actions > :not(aside *) {
   }
   #ss-snow,.ss-frost-dot { display:none !important; }
 }
+
+/* Быстрые подчёркивания ссылок и клавиатурный фокус. */
+header nav a,.inside .bar div a,.link,.back,.alternate button,.contact-list a{
+ text-decoration:none!important;background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;
+ background-size:0 1px;background-position:0 100%;transition:background-size .18s ease-out;
+}
+header nav a:hover,header nav a:focus-visible,.inside .bar div a:hover,.inside .bar div a:focus-visible,.link:hover,.link:focus-visible,.back:hover,.back:focus-visible,.alternate button:hover,.alternate button:focus-visible,.contact-list a:hover,.contact-list a:focus-visible{background-size:100% 1px;}
+@media(prefers-reduced-motion:reduce){header nav a,.inside .bar div a,.link,.back,.alternate button,.contact-list a{transition:none}}
