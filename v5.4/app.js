@@ -269,6 +269,15 @@
     #art.drawing .exploded{display:block;width:100%;padding:6px 12px 4px;box-sizing:border-box}
     .alternate a{display:inline-flex;align-items:center;gap:8px;font-weight:700}
     #stage:has(.model-body) h2{font-size:clamp(36px,4vw,58px)}
+    #art.drawing:has(.stacked){width:112%;max-width:none;margin-inline:-6%}
+    #art.drawing .stacked{padding:0}
+    #art.drawing .stacked svg{max-height:min(67svh,740px);width:100%;height:auto;overflow:visible}
+    .stacked .stack-layer{transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s ease;transform-box:view-box}
+    .stacked .stack-layer.is-raised{transform:translate(-9px,-30px)}
+    .stacked .stack-layer.is-muted{opacity:.30}
+    .stacked .stack-layer.is-raised .lit{filter:drop-shadow(0 0 4px #fff9)}
+    .stacked .stack-layer:hover:not(.is-raised){filter:brightness(1.15)}
+    .stacked .edge{stroke:#888;stroke-width:1.05}
     .exploded .fracture{opacity:0;transition:opacity .22s}
     #art[data-cracked=true] .fracture{opacity:1}
     .model-controls{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
@@ -295,7 +304,10 @@
       @keyframes unfold{from{transform:translateX(var(--offset));opacity:.25}to{transform:translateX(0);opacity:1}}
     }
     @media(max-width:800px){
-      .device-view #art.drawing{padding:7px 0}
+      .device-view #art.drawing{padding:7px 0;width:100%;margin-inline:0}
+      .device-view #art.drawing .stacked svg{max-height:min(51svh,390px)}
+      .hero:has(#landing:not([hidden])) aside #art.drawing:has(.stacked){display:grid;grid-column:1/-1;width:100%;margin:0 auto 5px}
+      .hero:has(#landing:not([hidden])) aside #art.drawing .stacked svg{max-height:300px}
       #stage:has(.symptoms) .exploded svg{max-height:27svh}
       #stage:has(.exploded) .tabs{margin:8px 0}
       #stage:has(.exploded) h2 br{display:none}
@@ -304,28 +316,40 @@
     }`;
   document.head.append(css);
   function paintParts(part){
+    const activeLayers={display:"display",matrix:"display",battery:"battery",charging:"board",board:"board",camera:"backglass",backglass:"backglass"};
+    const activeLayer=activeLayers[part];
+    scheme.querySelectorAll("[data-stack-layer]").forEach(layer=>{
+      layer.classList.toggle("is-raised",!!activeLayer&&layer.dataset.stackLayer===activeLayer);
+      layer.classList.toggle("is-muted",!!activeLayer&&layer.dataset.stackLayer!==activeLayer);
+    });
     scheme.querySelectorAll("[data-node]").forEach(node=>{
       node.classList.toggle("lit",node.dataset.node===part);
       node.classList.toggle("dim",!!part && !["water","other"].includes(part) && node.dataset.node!==part);
     });
   }
   function diagram(){
-    art.classList.toggle("inspect",!!stage.querySelector(".device-view"));
-    art.classList.toggle("drawing",["smartphone","tablet"].includes(type) && !!stage.querySelector(".device-view"));
+    const inspect=!!stage.querySelector(".device-view");
+    const kind=art.dataset.type;
+    const landing=!selected&&!inspect;
+    const modelName=selected?.title||"iPhone 18 Pro";
+    const android=kind==="smartphone"&&!/iphone/i.test(modelName);
+    art.classList.toggle("inspect",inspect);
+    art.classList.toggle("drawing",kind==="smartphone"||(kind==="tablet"&&inspect));
+    scheme.classList.toggle("stacked",kind==="smartphone");
     if(!art.classList.contains("drawing")){scheme.replaceChildren();return;}
     const rect=(x,y,w,h,r=3,fill="#151515",cls="")=>
       `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" class="${cls}"/>`;
     const lens=(x,y,r)=>`<g transform="translate(${x} ${y})"><circle r="${r}" fill="#111"/><circle r="${r-3}" fill="black" stroke="#888"/><circle r="${r*.5}" fill="#262626"/><circle r="${r*.28}" fill="#070707" stroke="#777"/><circle cx="-3" cy="-4" r="2" fill="#ddd"/></g>`;
     const pads=(x,y,n)=>Array.from({length:n},(_,i)=>rect(x+i*5,y,2,4,0,"#ddd")).join("");
-    const button=(part,label,body)=>`<g role="button" tabindex="0" aria-label="${label}" data-node="${part}"><title>${label}</title>${body}</g>`;
+    const button=(part,label,body)=>`<g ${inspect?'role="button" tabindex="0" aria-label="'+label+'" data-node="'+part+'"':""}><title>${label}</title>${body}</g>`;
     const frame=rect(4,2,150,310,android?14:26,"#373737")+rect(0,0,150,310,android?14:26,"#080808");
     const panel=(x,y,off,inside)=>`<g transform="matrix(.92 .16 -.13 .94 ${x} ${y})"><g class="panel" style="--offset:${off}px">${inside}</g></g>`;
-    const older=/iphone (11|12|13|14)(?!.*14 pro)/i.test(selected.title) && !/14 pro/i.test(selected.title);
-    const dual=/iphone (11|12|13|14|15|16)(?!.*pro)/i.test(selected.title);
+    const older=/iphone (11|12|13|14)(?!.*14 pro)/i.test(modelName) && !/14 pro/i.test(modelName);
+    const dual=/iphone (11|12|13|14|15|16)(?!.*pro)/i.test(modelName);
     const display=button("display","Экран — разбит экран",frame+rect(5,5,140,300,android?11:22,"#161616","surface")+
       (android?lens(75,15,5):older?rect(45,5,60,11,5,"black"):rect(53,12,44,10,5,"black"))+
       '<path class="fracture" d="M6 97L40 114 60 90 102 82 145 52M40 114L10 141 6 176M40 114L63 147 69 201 104 224M40 114L96 124 117 151 145 163M40 114L29 69 44 48 39 7M40 114L43 128 27 156M63 147L102 156 110 174" fill="none" stroke="#aaa"/>');
-    if(type==="tablet"){
+    if(kind==="tablet"){
       const slab=rect(0,0,228,306,18,"#151515")+rect(5,5,218,296,15,"#222");
       const glass=button("display","Разбит экран",slab+'<path class="fracture" d="M5 80L64 122 90 40 170 5M64 122L118 145 146 226 222 271M64 122L5 169" fill="none"/>');
       const body=slab+button("board","Не включается",rect(10,12,208,34,4,"#333","surface")+pads(54,22,18)+lens(27,29,12))+
@@ -352,20 +376,34 @@
     const flex=android?[31,97].map((x,i)=>button("charging","Межплатный шлейф "+(i+1)+" — не заряжается",
       rect(x,72,21,199,2,"#090909","wire")+rect(x-3,70,27,7,1,"#999")+rect(x-3,265,27,7,1,"#999")+
       `<path d="M${x+5} 91v160m11 0V91" stroke="#777" fill="none"/><text x="${x+10}" y="119" stroke="none" fill="#aaa" text-anchor="middle" font-size="12">${i+1}</text>`)).join(""):"";
-    const backCameras=dual ? rect(8,9,71,74,16,"#202020")+lens(29,30,17)+lens(/iphone (11|12|16)/i.test(selected.title)?29:58,62,17)+lens(61,26,6) :
+    const backCameras=dual ? rect(8,9,71,74,16,"#202020")+lens(29,30,17)+lens(/iphone (11|12|16)/i.test(modelName)?29:58,62,17)+lens(61,26,6) :
       rect(6,7,138,88,20,"#202020")+lens(34,30,21)+lens(34,73,21)+lens(73,51,21)+lens(121,25,8)+lens(121,74,9);
-    const cover=frame+(android?lens(27,30,18)+lens(27,73,18)+lens(27,116,18)+lens(59,35,6):
-      backCameras+
-      '<circle cx="75" cy="187" r="53" fill="none" stroke="#777" stroke-width="5"/><path d="M75 251v17" stroke="#888" stroke-width="6"/>');
-    scheme.innerHTML=`      <svg viewBox="0 0 570 376" stroke="#ddd" stroke-width="1.45" stroke-linejoin="round" fill="#111" aria-label="Схема смартфона в разборе">
-      <path d="M57 56L395 9M24 325L365 275" stroke="#888" stroke-dasharray="4 6"/>
-      ${panel(406,8,-174,cover)}${panel(232,27,0,frame+board+battery+port+flex)}${panel(53,47,174,display)}
-      </svg><div class="caption"><span>Нажмите на экран, батарею или разъём</span></div>`;
+    const coverEdge=rect(2,3,150,310,android?14:26,"#444","edge")+rect(0,0,150,310,android?14:26,"#121212","surface");
+    const camera=button("camera","Основная камера",android?lens(27,30,18)+lens(27,73,18)+lens(27,116,18)+lens(59,35,6):backCameras);
+    const cover=button("backglass","Задняя крышка",coverEdge)+camera;
+    // 3D exploded stack. Each layer has the same perspective and a small true depth offset.
+    // Main page shows the 18 Pro-style rear/camera face; selected models use their own front.
+    const stack=(part,x,y,body)=>`<g class="stack-layer" data-stack-layer="${part}"><g transform="matrix(.95 .44 -.38 .79 ${x} ${y})">${body}</g></g>`;
+    const edge=(fill="#111")=>rect(3,3,150,310,android?14:26,"#333","edge")+rect(0,0,150,310,android?14:26,fill);
+    const batteryPlate=edge("#101010")+battery+
+      '<path d="M17 13H133V95H17ZM15 280H135V297H15Z" stroke="#777" fill="#171717"/><path d="M16 101V268M134 101V268" stroke="#666" fill="none"/>';
+    const boardPlate=edge("#0e0e0e")+board+port+flex+
+      '<path d="M18 109H132V251H18Z" stroke="#666" fill="#171717"/><path d="M23 118v125m104 0V118M23 121h104m0 118H23" fill="none" stroke="#777"/>';
+    // A taller viewBox and compact angled offset keep the pieces large, not spread horizontally.
+    const top=landing?cover:display;
+    const bottom=landing?display:cover;
+    const markup=stack(landing?"display":"backglass",176,170,bottom)+
+      stack("board",162,126,boardPlate)+stack("battery",148,82,batteryPlate)+
+      stack(landing?"backglass":"display",134,38,top);
+    const caption=inspect?'<div class="caption"><span>Нажмите на слой или выберите услугу</span></div>':"";
+    scheme.innerHTML=`<svg viewBox="0 0 340 522" stroke="#ddd" stroke-width="1.45" stroke-linejoin="round" fill="#111" aria-label="${landing?"Стилизованная многослойная схема iPhone 18 Pro":"Смартфон: экран, аккумулятор, плата и задняя крышка"}">${markup}</svg>${caption}`;
     paintParts(art.dataset.part);
   }
   scheme.addEventListener("click",event=>{
     const node=event.target.closest("[data-node]");
-    if(node)pickPart(node.dataset.node);
+    if(node){pickPart(node.dataset.node);return;}
+    const layer=event.target.closest("[data-stack-layer]");
+    if(layer&&art.classList.contains("inspect"))pickPart(layer.dataset.stackLayer);
   });
   scheme.addEventListener("keydown",event=>{
     if(event.target.matches("[data-node]") && ["Enter"," "].includes(event.key)){
@@ -404,6 +442,7 @@
     hideList();
     currentMessage = "";
     selected = service = null;
+    android=false;
     type = "smartphone";
     art.dataset.type = type;
     art.dataset.cracked="false";
@@ -437,7 +476,7 @@
     if(!selected)return;
     const i=selected.services.findIndex(s=>s.id===part);
     if(i>=0){if(service!==selected.services[i]) details(i);return;}
-    const name=({display:"Замена дисплея",matrix:"Замена экрана",battery:"Замена аккумулятора",charging:"Ремонт разъёма зарядки",board:"Диагностика платы"})[part];
+    const name=({display:"Замена дисплея",matrix:"Замена экрана",battery:"Замена аккумулятора",charging:"Ремонт разъёма зарядки",board:"Диагностика платы",camera:"Замена основной камеры",backglass:"Замена задней крышки"})[part];
     if(!name)return;
     service={id:part,name};
     highlight(part);
@@ -770,5 +809,6 @@
 
     if (e.target.name === "tier") updateMessage();
   };
+  diagram();
   initialize();
 })();
