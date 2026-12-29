@@ -21,10 +21,10 @@
   `;
   function render(modelName,inspect=true,style="prism"){
     if(!styles.includes(style))style="prism";
-    const id="ss-glass-"+(++seq), android=!/iphone/i.test(modelName),r=android?14:23;
+    const id="ss-glass-"+(++seq), tablet=/tablet/i.test(modelName), android=!/iphone/i.test(modelName),r=tablet?9:android?14:23;
     const pro18=/iphone\s*18\s*pro/i.test(modelName);
     // Approximate four screen corners from the user's photo, using a true planar homography.
-    const corners=[[187,83],[320,145],[15,259],[175,367]];
+    const corners=tablet?[[155,72],[329,151],[-14,245],[205,365]]:[[187,83],[320,145],[15,259],[175,367]];
     const W=150,H=310;
     const [[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=corners;
     const dx1=x1-x3,dx2=x2-x3,dx3=x0-x1-x2+x3,dy1=y1-y3,dy2=y2-y3,dy3=y0-y1-y2+y3;
@@ -62,9 +62,9 @@
     const dots=(x,y,cols,rows,step=5)=>Array.from({length:rows},(_,j)=>Array.from({length:cols},(_,i)=>circle(x+i*step,y+j*step,.65,"#859096","#859096",.35)).join("")).join("");
     const smd=(x,y,n,step=5)=>Array.from({length:n},(_,i)=>rect(x+i*step,y,2.4,3.8,.4,"#373f43","#8b969a",.55)).join("");
     // Balanced triangular camera arrangement: equal diameters, an equilateral centre spacing, constant clearances.
-    const cameras=android?[[28,29,14],[28,67,14],[61,48,7]]:dual?[[28,29,14],[28,67,14]]:[[28,29,14],[28,67,14],[61,48,14]];
+    const cameras=tablet?[[28,29,11]]:android?[[28,29,14],[28,67,14],[61,48,7]]:dual?[[28,29,14],[28,67,14]]:[[28,29,14],[28,67,14],[61,48,14]];
     const camera=part("camera","Основная камера",
-      rect(9,10,71,76,11,"#22282b","#a9b5b9",1,"part-outline")+
+      rect(9,10,tablet?38:71,tablet?45:76,11,"#22282b","#a9b5b9",1,"part-outline")+
       cameras.map(([x,y,r])=>lens(x,y,r,1)).join(""));
     const boardShape=(coords)=>shape(coords,"#242b2d","#c0c9cd",1.05,"part-outline");
     // Single L-shaped PCB, one large IC and six connector symbols.
@@ -90,20 +90,22 @@
         [[132,154],[132,156],[138,156],[138,233],[129,233],[129,245]]
       ]};
     const board=part("board","Материнская плата",
-      android
+      tablet
+      ?boardShape([[57,10],[140,10],[140,86],[57,86]])+chip(65,20,37,34)+chip(110,20,24,33)+connector(72,66,55,8)+screws([[62,14],[135,81]])
+      :android
       ?boardShape([[84,10],[140,10],[140,96],[109,96],[109,102],[84,102]])+
         chip(93,20,38,33)+connector(96,65,33,8)+connector(103,87,18,8)+screws([[89,14],[135,91]])
       :boardShape([[84,10],[140,10],[140,258],[99,258],[99,96],[84,96]])+
         plan.wires.map((p,i)=>line(p,i%2?"#667c84":"#9bafb5",.65)).join("")+
         chip(...plan.chip)+plan.ports.map(p=>connector(...p)).join("")+screws([[89,14],[135,254]]));
     const battery=part("battery","Аккумулятор",
-      rect(12,101,82,154,1,"#2b3135","#c5cdd1",1.15,"part-outline")+
-      rect(17,106,72,144,1,"none","#7a858a",.65)+line([[21,113],[85,113]],"#8a959b",.7)+line([[21,243],[85,243]],"#8a959b",.7)+
+      rect(12,101,tablet?126:82,154,1,"#2b3135","#c5cdd1",1.15,"part-outline")+
+      rect(17,106,tablet?116:72,144,1,"none","#7a858a",.65)+(tablet?line([[75,106],[75,250]],"#111619",3):"")+line([[21,113],[85,113]],"#8a959b",.7)+line([[21,243],[85,243]],"#8a959b",.7)+
       shape([[55,151],[41,177],[53,177],[48,198],[68,168],[56,168]].map(([x,y])=>[106-x,y]),"none","#d0d5d8",.9));
     const port=part("charging","Разъём зарядки",
       rect(10,270,130,30,6,"#252c30","#bbc5ca",1.0,"part-outline")+chip(16,277,29,15)+chip(105,277,28,15)+rect(57,282,36,19,4,"#151a1d","#cbd2d5",1.1)+rect(61,294,28,5,2,"#111518","#b6c0c4",.8)+pads(52,273,12,4));
     const flex=(x)=>rect(x,103,7,160,1,"#303a3e","#87959a",.7)+line([[x+2,107],[x+2,259]],"#a0a9ad",.55)+line([[x+5,107],[x+5,259]],"#697b81",.55)+connector(x-1,102,9,7)+connector(x-1,259,9,7);
-    const traces=(android?flex(106)+flex(122):line([[83,94],[83,98],[99,98],[99,261],[126,261],[126,267]],"#7c8b91",.75)+line([[101,206],[107,206],[107,258],[110,258],[110,263]],"#626e74",.65))+screws([[9,96],[138,127],[12,263],[138,263]]);
+    const traces=(tablet?line([[75,86],[75,101],[130,101]],"#9ca4a7",.9):android?flex(106)+flex(122):line([[83,94],[83,98],[99,98],[99,261],[126,261],[126,267]],"#7c8b91",.75)+line([[101,206],[107,206],[107,258],[110,258],[110,263]],"#626e74",.65))+screws([[9,96],[138,127],[12,263],[138,263]]);
     const internals=`<g transform="translate(3 5)">${midFrame}${traces}${board}${battery}${camera}${port}</g>`;
     mirrorInside=false;
     const displayContour=d(rounded(5,5,140,300,r-3),true);
@@ -122,9 +124,9 @@
     const old=/iphone (11|12|13|14)(?!.*14 pro)/i.test(modelName);
     const front=outer+rect(4,4,142,302,r-3,`url(#${id}-glass)`,"#b8c2c7",.9)+
       `<g clip-path="url(#${id}-clip)"><g class="glass-clean-shine">${cleanShine}</g><g class="glass-shine">${shine}</g><g class="glass-fracture">${cracks}</g></g>`+
-      (android?circle(75,13,3.8,"#485359","#090c0e",.7):old?rect(45,5,60,10,5,"#090b0d","#343c41",.6):rect(53,12,44,9,5,"#090b0d","#48545a",.65));
+      (tablet?circle(75,8,2.1,"#485359","#090c0e",.6):android?circle(75,13,3.8,"#485359","#090c0e",.7):old?rect(45,5,60,10,5,"#090b0d","#343c41",.6):rect(53,12,44,9,5,"#090b0d","#48545a",.65));
     const layer=(name,body)=>`<g class="stack-layer" data-stack-layer="${name}">${body}</g>`;
-    return `<svg class="ss-device" viewBox="-34 0 370 390" stroke-linejoin="round" stroke-linecap="round" fill="none" data-glass="clean" aria-label="Трёхслойная схема смартфона: стекло дисплея, внутренние детали, задний корпус">${defs}${layer("backglass",rear)}${layer("internals",internals)}${layer("display",part("display","Дисплей",front))}</svg>`;
+    return `<svg class="ss-device" viewBox="${tablet?"-43 -4 395 394":"-34 0 370 390"}" stroke-linejoin="round" stroke-linecap="round" fill="none" data-glass="clean" aria-label="Трёхслойная схема ${tablet?"планшета":"смартфона"}: стекло дисплея, внутренние детали, задний корпус">${defs}${layer("backglass",rear)}${layer("internals",internals)}${layer("display",part("display","Дисплей",front))}</svg>`;
   }
   function tier(v){return ({budget_copy:"budget",good_copy:"good",original:"original"})[v]||"budget"}
   function up(part){part=activePart(part);return part==="backglass"?"internals":internal.includes(part)?"display":""}
