@@ -378,7 +378,7 @@
       paintParts(art.dataset.part);
       return;
     }
-    const selectedStyle=new URLSearchParams(location.search).get("glass-style")||"band";
+    const selectedStyle=new URLSearchParams(location.search).get("glass-style")||"prism";
     scheme.innerHTML=SSModelScheme.render(modelName,inspect,selectedStyle)+(inspect?'<div class="caption"><span>Нажмите на деталь или выберите услугу</span><div class="model-scheme-controls" aria-label="Слои устройства"><button type="button" data-scheme-nav="up">Слой выше</button><button type="button" data-scheme-nav="down">Слой ниже</button><button type="button" data-scheme-nav="close">Собрать</button></div></div>':"");
     paintParts(art.dataset.part);
   }
