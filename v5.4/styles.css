@@ -1208,7 +1208,7 @@ aside,footer,.device-view,.primary,.inside .go,.actions > :not(aside *) {
   position:absolute;
   inset:-272px;
   background-position:var(--ss-pat-x,0px) var(--ss-pat-y,0px);
-  animation:ss-pattern-drift 80s linear infinite;
+  animation:ss-pattern-drift 110s linear infinite;
   will-change:transform;
 }
 /* Transform the already-rasterized pattern, rather than recalculating it on scroll. */
@@ -1218,12 +1218,14 @@ aside,footer,.device-view,.primary,.inside .go,.actions > :not(aside *) {
 }
 @supports (animation-timeline:scroll(root block)) {
   :is(aside,footer,.device-view,.primary,.inside .go,.actions > :not(aside *))::before {
-    animation:ss-pattern-drift 80s linear infinite,ss-pattern-depth auto linear both;
+    inset:calc(-272px - var(--ss-pattern-depth,0px)) -272px -272px;
+    background-position:var(--ss-pat-x,0px) calc(var(--ss-pat-y,0px) + var(--ss-pattern-depth,0px));
+    animation:ss-pattern-drift 110s linear infinite,ss-pattern-depth auto linear both;
     animation-timeline:auto,scroll(root block);
   }
   @keyframes ss-pattern-depth {
     from { translate:0 0; }
-    to { translate:0 110px; }
+    to { translate:0 var(--ss-pattern-depth,0px); }
   }
 }
 #ss-snow {
