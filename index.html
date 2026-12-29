@@ -10,10 +10,10 @@
       content="Узнайте стоимость ремонта смартфона, ноутбука или планшета в Москве. Каширское шоссе, 55к4, ежедневно с 10:00 до 20:00."
     />
     <link rel="icon" href="/preview-dev/assets/logo.png" />
-    <link rel="stylesheet" href="/v5.4/styles.css?v=legal1-fit5" />
+    <link rel="stylesheet" href="/v5.4/styles.css?v=ux7" />
     
-    <script src="/v5.4/model-diagram.js?v=scheme6" defer></script>
-    <script src="/v5.4/app.js?v=legal1-scheme6" defer></script>
+    <script src="/v5.4/model-diagram.js?v=ux7" defer></script>
+    <script src="/v5.4/app.js?v=ux7" defer></script>
   <script src="/v5.4/winter.js?v=3" defer></script>
 <link rel="stylesheet" href="/assets/site-policy.css?v=1"><script src="/assets/metrika.js?v=2" defer></script></head>
   <body>
@@ -72,7 +72,7 @@
               ><img src="/preview-dev/assets/logo.png" width="125" height="71" alt="SmartShop — на главную"
             /></a>
             <nav id="menu" aria-label="Навигация">
-              <a href="/remont/">Ремонт</a><a href="#warranty">Гарантия</a
+              <a href="/remont/">Ремонт</a><a href="/warranty/">Гарантия</a
               ><a href="/about.html">О сервисе</a><a href="/contacts.html">Контакты</a>
             </nav>
             <a class="tel" href="tel:+79167266817"
@@ -84,9 +84,6 @@
           </header>
           <div id="panel" tabindex="-1">
             <div id="landing">
-              <div class="eyebrow">
-                <svg class="icon" aria-hidden="true"><use href="#i-pin" /></svg> Сервисный центр в Москве
-              </div>
               <h1>Ремонт смартфонов<br />и ноутбуков</h1>
               <p class="intro">
                 Узнайте стоимость ремонта вашего устройства.
@@ -122,7 +119,7 @@
             ><span
               ><svg class="icon" aria-hidden="true"><use href="#i-clock" /></svg>Ремонт от 30 минут</span
             ><span
-              ><svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg>Гарантия до года</span
+              ><svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg><a href="/warranty/">Гарантия до года</a></span
             >
           </div>
         </div>
@@ -897,19 +894,21 @@
               stroke-linejoin="round"
               aria-hidden="true"
             >
-              <g data-layer="display">
+              <defs><clipPath id="laptop-screen-clip"><path d="M49 53L380 105L393 317L63 267Z"/></clipPath></defs><g data-layer="display">
                 <path d="M37 39L390 94L406 333L52 278Z" />
                 <path d="M49 53L380 105L393 317L63 267Z" fill="#151515" />
                 <path
-                  d="M37 39L32 44L47 285L401 340L406 333M122 196L262 133M153 214L297 147"
+                  d="M37 39L32 44L47 285L401 340L406 333"
                   stroke="#888"
                   fill="none"
                 />
+<g clip-path="url(#laptop-screen-clip)"><g class="glass-clean-shine"><path d="M-50 260L440 23M-20 280L470 43" stroke="#a8b4bc" stroke-width="2" opacity=".55"/></g></g>
               </g>
               <g data-layer="board" transform="matrix(1 .155 -.55 .62 53 292)">
                 <rect width="352" height="201" rx="8" />
                 <rect y="-9" width="352" height="201" rx="8" />
-                <rect x="25" y="3" width="302" height="105" rx="5" fill="#151515" />
+                <rect x="16" y="106" width="320" height="80" rx="8" fill="#141819" stroke="#777"/>
+</g><g data-layer="battery" transform="matrix(1 .155 -.55 .62 53 292)"><rect x="20" y="111" width="100" height="70" rx="6" fill="#2b3033" stroke="#aaa"/><rect x="126" y="111" width="100" height="70" rx="6" fill="#2b3033" stroke="#aaa"/><rect x="232" y="111" width="100" height="70" rx="6" fill="#2b3033" stroke="#aaa"/><path d="M170 125L159 146H173L165 165L185 140H174Z" fill="none" stroke="#bbb"/></g><g data-layer="hinges" transform="matrix(1 .155 -.55 .62 53 292)"><rect x="13" y="-13" width="52" height="12" rx="3" fill="#383b3c"/><rect x="287" y="-13" width="52" height="12" rx="3" fill="#383b3c"/></g><g data-layer="keyboard" transform="matrix(1 .155 -.55 .62 53 292)"><rect x="14" y="-6" width="324" height="193" rx="8" fill="#151515" stroke="#aaa"/><rect x="25" y="3" width="302" height="105" rx="5" fill="#151515" />
                 <rect x="30" y="8" width="17" height="15" rx="2" stroke="#999" />
                 <rect x="51" y="8" width="17" height="15" rx="2" stroke="#999" />
                 <rect x="72" y="8" width="17" height="15" rx="2" stroke="#999" />
@@ -980,7 +979,7 @@
                 <rect x="261" y="88" width="17" height="15" rx="2" stroke="#999" />
                 <rect x="282" y="88" width="17" height="15" rx="2" stroke="#999" />
                 <rect x="303" y="88" width="17" height="15" rx="2" stroke="#999" />
-                <rect class="cell" x="111" y="118" width="130" height="65" rx="5" />
+                </g><g data-layer="trackpad" transform="matrix(1 .155 -.55 .62 53 292)"><rect class="cell" x="111" y="118" width="130" height="65" rx="5" />
               </g>
             </svg>
           </div>
@@ -1037,11 +1036,12 @@
           </p>
         </div>
         <div id="terms" class="steps"></div>
+        <a class="link warranty-link" href="/warranty/">Подробнее о гарантии <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </section>
       <section class="block pairing" id="reviews">
         <div>
           <h2>Отзывы о мастерской</h2>
-          <p>Отзывы клиентов SmartShop на Яндекс Картах.</p><div class="ss-widget" data-external-widget><button class="ss-widget-load" type="button" data-load-widget>Показать отзывы</button><p class="ss-widget-note">Виджет Яндекс Карт загружается с внешнего сервиса. <a href="https://yandex.ru/maps/org/smartshop/130443817956/reviews/" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах</a>.</p><iframe hidden data-src="https://yandex.ru/maps-reviews-widget/130443817956?comments" title="Отзывы SmartShop на Яндекс Картах" width="760" height="800" style="width:100%;max-width:760px;height:800px;border:0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+          <p>Отзывы клиентов SmartShop на Яндекс Картах.</p><div class="ss-widget" data-external-widget><button class="ss-widget-load" type="button" data-load-widget>Показать отзывы</button><p class="ss-widget-note">Виджет Яндекс Карт загружается с внешнего сервиса. <a href="https://yandex.ru/maps/org/smartshop/130443817956/reviews/" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах</a>.</p><iframe hidden data-src="https://yandex.ru/maps-reviews-widget/130443817956?comments" title="Отзывы SmartShop на Яндекс Картах" width="760" height="800" style="width:100%;max-width:760px;height:400px;border:0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
           <a
             class="primary"
             target="_blank"
@@ -1051,6 +1051,9 @@
           ></a>
           <a class="ss-inline-link" href="https://yandex.ru/maps/org/smartshop/130443817956/reviews/?add-review" target="_blank" rel="noopener noreferrer">Оставить отзыв</a>
         </div>
+        <div class="home-map"><h2>Как нас найти</h2><p>Каширское шоссе, 55к4 · ежедневно с 10:00 до 20:00.</p><div class="ss-widget" data-external-widget><button class="ss-widget-load" type="button" data-load-widget>Показать карту</button><p class="ss-widget-note">Каширское шоссе, 55к4 · <a href="https://yandex.ru/maps/org/smartshop/130443817956/" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах</a>.</p><iframe hidden data-src="https://yandex.ru/map-widget/v1/?ll=37.694908%2C55.638915&amp;pt=37.694908%2C55.638915,pm2rdm&amp;z=16&amp;l=map" title="Карта расположения SmartShop" width="760" height="400" style="width:100%;height:400px;border:0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a class="primary" href="https://yandex.ru/maps/org/smartshop/130443817956/" target="_blank" rel="noopener noreferrer">Построить маршрут <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a></div>
+      </section>
+      <section class="block" id="faq">
         <div>
           <h2>Частые вопросы</h2>
           <details>
@@ -1088,7 +1091,7 @@
               <svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg>
             </summary>
             <p>
-              Свяжитесь с нами или принесите устройство на проверку. Найдём ваш заказ по номеру заказа, номеру телефона, серийному номеру устройства или выданному документу.
+              Свяжитесь с нами или принесите устройство на проверку. Найдём ваш заказ по номеру заказа, номеру телефона, серийному номеру устройства или выданному документу. <a class="ss-inline-link" href="/warranty/">Подробнее о гарантии</a>.
             </p>
           </details>
         </div>
@@ -1138,14 +1141,14 @@
         </button>
       </form>
       <h2 id="dialog-title">Связаться с мастером</h2>
-      <label for="draft">Ваше сообщение</label>
-      <textarea class="ym-disable-keys" id="draft" rows="5" maxlength="800"></textarea><p class="ss-form-note">Не указывайте пароли и другие конфиденциальные сведения. Сообщение передаётся только после перехода в выбранный мессенджер. <a href="/privacy/">Политика обработки данных</a>.</p>
+      <div id="chat-context" class="chat-context" hidden aria-label="Выбранное устройство и услуги"></div>
+      <label for="draft">Ваш вопрос или комментарий</label>
+      <textarea class="ym-disable-keys" id="draft" rows="5" maxlength="800" placeholder="Например, когда можно приехать?"></textarea><p class="ss-form-note">Не указывайте пароли и другие конфиденциальные сведения. Сообщение передаётся только после перехода в выбранный мессенджер. <a href="/privacy/">Политика обработки данных</a>.</p>
       <div class="copy-line">
         <button class="link" id="copy">Скопировать текст</button><small id="status" role="status"></small>
       </div>
       <p>
-        Для MAX скопируйте текст и вставьте его в чат. В Telegram откроется черновик. Отправьте сообщение в
-        приложении.
+        Для MAX скопируйте сообщение и вставьте в чат. В Telegram выбранные услуги и ваш комментарий откроются в черновике. Отправьте сообщение в приложении.
       </p>
       <div class="actions">
         <a id="to-max" target="_blank" rel="noopener"
