@@ -19,12 +19,12 @@
   .model-scheme-controls button:disabled{opacity:.26;cursor:default}
   @media(prefers-reduced-motion:reduce){.ss-device .stack-layer,.ss-device .component,.ss-device .glass-shine,.ss-device .glass-fracture{transition:none}}
   `;
-  function render(modelName,inspect=true,style="band"){
-    if(!styles.includes(style))style="band";
+  function render(modelName,inspect=true,style="prism"){
+    if(!styles.includes(style))style="prism";
     const id="ss-glass-"+(++seq), android=!/iphone/i.test(modelName),r=android?14:23;
     const pro18=/iphone\s*18\s*pro/i.test(modelName);
     // Four corners converge subtly toward the far edge. Every line is projected onto the same plane.
-    const corners=[[126,95],[265,140],[35,374],[187,438]];
+    const corners=[[165,83],[287,171],[13,311],[148,410]];
     const W=150,H=310;
     const pt=(x,y,dx=0,dy=0)=>{
       const u=x/W,v=y/H;
@@ -108,10 +108,13 @@
     }
     for(const node of svg.querySelectorAll("[data-component]")){
       const key=node.dataset.component, on=key===part&&key!=="display";
-      const offsets={board:[4,-18],battery:[-8,-22],camera:[-2,-26],charging:[6,-23],backglass:[-4,-17]};
+      const offsets={board:[9,-38],battery:[-8,-43],camera:[-4,-40],charging:[7,-38],backglass:[0,0]};
       const [x,y]=on?offsets[key]||[0,0]:[0,0];
       node.style.setProperty("--lift-x",x+"px");node.style.setProperty("--lift-y",y+"px");node.classList.toggle("is-selected",on);
     }
+    // SVG draws later siblings above earlier ones. Keep the chosen component above its peers.
+    const raised=internal.includes(part)&&part!=="internals"?svg.querySelector('[data-component="'+part+'"]'):null;
+    if(raised&&raised!==raised.parentElement.lastElementChild)raised.parentElement.append(raised);
   }
   window.SSModelScheme={render,paint,tier,up,css,styles};
 })();
