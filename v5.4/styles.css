@@ -1296,3 +1296,64 @@ header nav a:hover,header nav a:focus-visible,.inside .bar div a:hover,.inside .
   .hero #stage .model-body .summary p {margin-block:8px}
   .hero #stage .model-body .row {min-height:44px;padding-block:9px}
 }
+
+/* V5.4 — search, contact, and device refinement. */
+#landing{transform:translateY(calc(-1 * var(--search-shift,0px)));transition:transform .28s cubic-bezier(.22,.75,.19,1)}
+#results{overscroll-behavior:contain}
+#chat #draft{resize:none;min-height:110px;height:110px;max-height:110px;box-sizing:border-box;border:1.5px solid #222;background:#fafafa;font-size:16px}
+#chat #draft:focus{outline:2px solid #111;outline-offset:2px}
+#chat-context{white-space:pre-line;background:#f4f4f4;border-radius:10px;padding:12px 14px;margin:0 0 18px;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+#chat label{font-weight:700}
+#chat .copy-line button:disabled{opacity:.45;cursor:default}
+#stage .missing-service{font-weight:700;font-size:clamp(20px,2.2vw,26px);color:#111;margin-top:12px}
+#stage .regular-price{font-size:13px;font-weight:400;text-decoration:line-through;color:#666}
+#stage .bundle-price-note{font-size:14px;font-weight:700;white-space:nowrap}
+#stage .quality-copy:has(.bundle-price-note),#stage .single-price:has(.bundle-price-note){flex-wrap:wrap}
+#stage .quality-copy:has(.bundle-price-note)>span:first-child,#stage .single-price:has(.bundle-price-note)>span:first-child{flex:1 1 50%}
+#stage .estimate s{color:#666;text-decoration:line-through}
+#art{position:relative}
+#art.device-swapping{overflow:hidden}
+#art>.device-outgoing{position:absolute;inset:0;width:100%;height:100%;max-height:100%;pointer-events:none;z-index:2;display:block}
+#art .ss-device{transform-origin:center}
+#art[data-type=tablet] .ss-device{width:100%;height:100%}
+#art[data-type=laptop].inspect [data-layer]{cursor:pointer}
+#art[data-type=laptop][data-part=battery] [data-layer=keyboard],
+#art[data-type=laptop][data-part=battery] [data-layer=trackpad]{opacity:.12;translate:0 -16px}
+#art[data-type=laptop][data-part=battery] [data-layer=battery],
+#art[data-type=laptop][data-part=hinges] [data-layer=hinges],
+#art[data-type=laptop][data-part=keyboard] [data-layer=keyboard],
+#art[data-type=laptop][data-part=trackpad] [data-layer=trackpad]{translate:0 -25px;opacity:1}
+#art[data-type=laptop][data-part=hinges] [data-layer=display]{opacity:.18}
+#art[data-type=laptop][data-part=keyboard] [data-layer=trackpad]{opacity:.2;translate:0 -12px}
+#art[data-type=laptop][data-part=board] [data-layer=keyboard]{opacity:.18;translate:0 -16px}
+#art[data-type=laptop][data-part=board] [data-layer=battery]{opacity:.18}
+#art[data-type=laptop][data-part=charging] [data-layer=keyboard]{opacity:.2}
+#art[data-type=laptop] .glass-clean-shine{opacity:.5}
+.warranty-link{display:inline-flex;margin-top:24px}
+.benefits a:hover{text-decoration:underline}
+#reviews .ss-widget iframe{height:400px}
+#reviews .home-map p{margin:0 0 20px}
+#faq>div{max-width:900px}
+.contact-qr{display:flex;align-items:center;gap:24px;margin:32px 0;padding:20px;border:1px solid #ddd;border-radius:12px}
+.contact-qr img{display:block;width:152px;height:152px;max-width:100%}
+.contact-qr h2{margin:0 0 8px!important;font-size:clamp(22px,3vw,32px)}
+.contact-qr p{margin:0 0 8px!important}
+.warranty-terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}
+.warranty-terms>div{border:1px solid #ddd;border-radius:10px;padding:16px;display:grid;gap:6px;align-content:start}
+.warranty-terms strong{font-size:clamp(22px,3vw,36px);line-height:1}
+.warranty-terms span{font-size:14px}
+.warranty-process{padding-inline-start:24px;line-height:1.65}
+.warranty-process li{margin:12px 0}
+@media(min-width:801px){.hero>aside #art{translate:-18px 18px}}
+@media(max-width:800px){
+ .hero:has(#landing:not([hidden])) aside #art[data-type=laptop]{display:grid;grid-column:1/-1;width:100%;margin:0 auto 5px}
+ .hero:has(#landing:not([hidden])) aside #art[data-type=laptop]>svg{max-height:min(42svh,300px)}
+ .device-view #art[data-type=tablet] .stacked svg{max-height:min(44svh,320px)}
+ .warranty-terms{grid-template-columns:1fr}
+ .contact-qr{gap:12px;padding:12px}
+ .contact-qr img{width:110px;height:110px;min-width:110px}
+ #art{translate:-4px 4px}
+}
+@media(prefers-reduced-motion:reduce){#landing{transition:none}}
+#art.drawing>svg.device-outgoing{display:block}
+#art.device-swapping>.device-outgoing{overflow:visible}
