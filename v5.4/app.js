@@ -225,7 +225,7 @@
       const baseBottom=box.bottom+previous;
       const baseTop=landing.getBoundingClientRect().top+previous;
       const maxShift=Math.max(0,baseTop-$("#menu").closest("header").getBoundingClientRect().bottom-12);
-      const shift=Math.min(maxShift,Math.max(0,baseBottom+Math.min(350,bottom*.43)+16-bottom));
+      const shift=Math.min(maxShift,Math.max(36,baseBottom+Math.min(350,bottom*.43)+16-bottom));
       landing.dataset.shift=String(shift);
       landing.style.setProperty("--search-shift",shift+"px");
       list.style.maxHeight=Math.max(76,Math.min(350,bottom-baseBottom+shift-12))+"px";
@@ -639,7 +639,7 @@
   function picker(vs,name,initial,hidden,forceRadio=false){
     if(!vs.length)return "";
     const title=v=>`<span>${escape(v.title)}${v.days?`<small>Гарантия ${v.days} дней</small>`:""}</span><b>${money(v.price)}</b>`;
-    if(vs.length===1&&!forceRadio)return `<div class="single-price">${title(vs[0])}</div>`;
+    if(vs.length===1&&!forceRadio)return `<div class="single-price" ${hidden?"hidden":""}>${title(vs[0])}</div>`;
     const rows=vs.map((v,k)=>`<label class="quality-row"><input type="radio" name="${name}" value="${k}" ${k===initial?"checked":""}><span class="quality-copy">${title(v)}</span></label>`).join("");
     return `<div class="quality" role="radiogroup" aria-label="Качество детали" ${hidden?"hidden":""}>${rows}</div>`;
   }
@@ -669,7 +669,7 @@
     stage.querySelectorAll(".job").forEach(row=>{
       row.querySelectorAll(".bundle-price-note").forEach(el=>el.remove());
       row.querySelectorAll("b").forEach(el=>el.classList.remove("regular-price"));
-      const check=row.querySelector('input[type="checkbox"]'), picker=row.querySelector(".quality");
+      const check=row.querySelector('input[type="checkbox"]'), picker=row.querySelector(".quality,.single-price");
       if(picker) picker.hidden=!check.checked;
       if(!check.checked)return;
 
