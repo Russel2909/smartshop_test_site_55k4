@@ -174,7 +174,11 @@
     }).filter(s=>Object.keys(s.prices).length);
   }
   function priceMeta(model) {
-    return model.livePrices?"Актуальные цены прайс-бота":"Ориентировочно, по прайсу от "+db.updated_at.split("-").reverse().join(".");
+    return model.livePrices?"":"Ориентировочно, по прайсу от "+db.updated_at.split("-").reverse().join(".");
+  }
+  function priceMetaMarkup(model) {
+    const note=priceMeta(model);
+    return note?`<p class="meta">${escape(note)}</p>`:"";
   }
   async function initialize() {
     try {
@@ -274,7 +278,6 @@
     #art.drawing .stacked svg{max-height:min(67svh,740px);width:100%;height:auto;overflow:visible}
 
     .stacked .stack-layer{opacity:var(--layer-opacity,1);transform:translate3d(0,var(--layer-lift,0px),0);transition:transform .9s cubic-bezier(.22,.75,.19,1),opacity .8s cubic-bezier(.22,.75,.19,1);transform-box:view-box}
-    .stacked .stack-layer [role=button]{transition:none}
     .stacked .stack-layer.is-raised{filter:none}
     @media(prefers-reduced-motion:reduce){.stacked .stack-layer{transition:none}}
     @media(min-width:801px){
@@ -306,8 +309,9 @@
     .device-view{overflow-anchor:none}
     .exploded svg{display:block;width:100%;height:auto;max-height:46svh;overflow:visible}
     #art[data-type=laptop].inspect #laptop-art [data-layer=display]{cursor:pointer}
-    .exploded [role=button]{cursor:pointer;touch-action:manipulation;transition:opacity .25s,filter .25s}
-    .exploded [role=button]:focus-visible{outline:2px solid #fff}
+    .exploded [role=button]{cursor:pointer;touch-action:manipulation}
+    .exploded:not(.stacked) [role=button]{transition:opacity .25s,filter .25s}
+    .exploded:not(.stacked) [role=button]:focus-visible{outline:2px solid #fff}
     #art .exploded .lit{stroke:#fff;filter:drop-shadow(0 0 4px #fffd)}
     .exploded .dim{opacity:.42}
     .exploded .lit>.surface{fill:#494949}
@@ -528,7 +532,7 @@
     services();
   }
   function invitation(list=false){
-    return `<div class="summary"><p>Диагностика всегда бесплатна.</p><p>${list?"Не нашли нужную услугу?":"Если хотите уточнить сроки или наличие детали, напишите мастеру."}</p>${contactButton("Связаться с мастером")}</div>`;
+    return `<div class="summary"><p>Бесплатная диагностика</p><p>${list?"Не нашли нужную услугу?":"Если хотите уточнить сроки или наличие детали, напишите мастеру."}</p>${contactButton("Связаться с мастером")}</div>`;
   }
   function services() {
     service = null;
@@ -549,7 +553,7 @@
         return `<button class="row" data-service="${i}" data-part="${escape(s.id)}"><span>${escape(s.name)}</span><strong>${price}</strong>${arrow}</button>`;
       })
       .join("");
-    modelView(`<button class="bundle-link" data-action="bundle">${icon("plus")} Выбрать несколько услуг</button><div class="services">${rows}</div><p class="meta">${escape(priceMeta(selected))}</p>${invitation(true)}`);
+    modelView(`<button class="bundle-link" data-action="bundle">${icon("plus")} Выбрать несколько услуг</button><div class="services">${rows}</div>${priceMetaMarkup(selected)}${invitation(true)}`);
   }
   function details(i) {
     service = selected.services[i];
@@ -557,7 +561,7 @@
     highlight(service.id);
     if(service.diagnosis) {
       currentMessage=`Здравствуйте! ${selected.title}. Хочу записаться на диагностику платы. Подскажите условия и сроки.`;
-      modelView(`${back("all","Все услуги")}<h3>Ремонт платы</h3><p>Стоимость зависит от повреждения. Мастер осмотрит устройство и согласует цену до ремонта.</p><p>Диагностика всегда бесплатна. Если хотите обсудить поломку, напишите мастеру.</p>${contactButton("Связаться с мастером")}`);
+      modelView(`${back("all","Все услуги")}<h3>Ремонт платы</h3><p>Стоимость зависит от повреждения. Мастер осмотрит устройство и согласует цену до ремонта.</p><p>Бесплатная диагностика. Если хотите обсудить поломку, напишите мастеру.</p>${contactButton("Связаться с мастером")}`);
       return;
     }
     const options = variants(service);
@@ -570,7 +574,7 @@
         : "Условия гарантии мастер уточнит до начала работ."
       : "Для этой услуги цену уточнит мастер.";
     modelView(
-      `${back("all", "Все услуги")}<h3>${escape(service.name)}</h3><div class="options">${rows}</div><p class="service-note">${note}</p><p class="meta">${escape(priceMeta(selected))}</p><button class="bundle-link" data-action="bundle">${icon("plus")} Добавить ещё одну услугу</button>${invitation()}`,
+      `${back("all", "Все услуги")}<h3>${escape(service.name)}</h3><div class="options">${rows}</div><p class="service-note">${note}</p>${priceMetaMarkup(selected)}<button class="bundle-link" data-action="bundle">${icon("plus")} Добавить ещё одну услугу</button>${invitation()}`,
       type,
     );
     updateMessage();
@@ -604,7 +608,7 @@
     service=null;
     highlight(pickedPart||"");
     modelView(`${back("all","Все услуги")}
-      <p>Выберите услуги и запчасти. Диагностика всегда бесплатна.</p>
+      <p>Выберите услуги и запчасти. Бесплатная диагностика.</p>
       <div class="bundle">${rows}</div>
       <div class="bill"><div class="estimate" aria-live="polite"></div><div id="send-bundle"><small>Если хотите уточнить сроки, напишите мастеру.</small>${contactButton("Связаться с мастером")}</div></div>`,type);
     refreshBundle();
@@ -677,7 +681,10 @@
       output.innerHTML=(subtotal?line("Сумма по работам с ценой",subtotal):"")+`<small>${subtotal?"Остальные работы":"Работы"} оценим после бесплатной диагностики.</small>`;
       message="Уточните, пожалуйста, общую стоимость и срок ремонта.";
     }
-    if(!missing) output.insertAdjacentHTML("beforeend",live?"<small>Цена обновлена</small>":`<small>${escape(priceMeta(selected))}${choices.length>1&&selected.livePrices?" · комплексная скидка уточняется":""}</small>`);
+    if(!missing){
+      const note=live?"Цена обновлена":priceMeta(selected)||(choices.length>1?"Комплексная скидка уточняется":"");
+      if(note)output.insertAdjacentHTML("beforeend",`<small>${escape(note)}</small>`);
+    }
     currentMessage=`Здравствуйте! ${title}.\n${items.join("\n")}\n${message}`;
     }
   }
