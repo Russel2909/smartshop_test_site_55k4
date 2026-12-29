@@ -181,7 +181,7 @@
       // The snapshot is used only when opening a local copy. HTTP always reads the JSON file.
       let data = window.SMARTSHOP_PRICES;
       if (!data) {
-        const res = await fetch("./catalog.json", { cache: "no-cache" });
+        const res = await fetch("/v5.4/catalog.json", { cache: "no-cache" });
         if (!res.ok) throw Error("Прайс недоступен");
         data = await res.json();
       }
@@ -496,7 +496,7 @@
         model.services=[];
         if(model.group){
           try {
-            const res=await fetch("./"+model.group+".json",{cache:"no-cache"});
+            const res=await fetch("/v5.4/"+model.group+".json",{cache:"no-cache"});
             if(!res.ok) throw Error();
             const pack=await res.json();
             if(id!==requestNo)return;
@@ -528,6 +528,7 @@
       modelView('<p>На сайте пока нет цен для этой модели. Выберите деталь на схеме или опишите проблему мастеру.</p>'+contactButton("Описать поломку"));
       return;
     }
+    if(selected.services.some(s=>variants(s).length)) window.dispatchEvent(new Event("ss:price"));
     const rows = selected.services
       .map((s, i) => {
         const values = variants(s).map((v) => v.price);
@@ -549,6 +550,7 @@
       return;
     }
     const options = variants(service);
+    if(options.length) window.dispatchEvent(new Event("ss:price"));
     currentMessage = `Здравствуйте! ${selected.title}. Интересует услуга «${service.name}». Подскажите стоимость и срок ремонта.`;
     const rows=picker(options,"tier",isPhoneDisplay(service)?-1:0,false,isPhoneDisplay(service));
     const note = options.length
@@ -645,6 +647,7 @@
              data.total>data.singles.reduce((a,b)=>a+b,0))return;
           choices.forEach(({s,v,row},i)=>{if(v.price!==data.singles[i]){s.prices[v.tier]=data.singles[i];v.price=data.singles[i];const chosen=row.querySelector(".chosen b, .single-price b");if(chosen)chosen.textContent=money(v.price);const checked=row.querySelector("input[type=radio]:checked");if(checked)checked.nextElementSibling.querySelector("b").textContent=money(v.price);}});
           render(data.total,true,data.singles.reduce((a,b)=>a+b,0));
+          window.dispatchEvent(new Event("ss:price"));
         }catch{/* Keep the dated catalogue estimate. */}
         finally{clearTimeout(timer)}
       },320);
