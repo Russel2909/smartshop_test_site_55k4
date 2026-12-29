@@ -46,6 +46,9 @@
   function resize(){
     const width=root.clientWidth, height=pageHeight();
     const scale=Math.min(devicePixelRatio||1,1.5);
+    // Native scroll timeline offsets the pattern by roughly one third of page travel.
+    const depth=Math.round(Math.min(850,Math.max(0,height-root.clientHeight)*.34))+"px";
+    if(root.style.getPropertyValue("--ss-pattern-depth")!==depth)root.style.setProperty("--ss-pattern-depth",depth);
     if(width===W&&height===docH&&scale===dpr)return;
     const oldW=W,oldH=docH; W=width;docH=height;dpr=scale;
     overlay.style.height=docH+"px";
