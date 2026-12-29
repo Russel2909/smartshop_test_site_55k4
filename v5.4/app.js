@@ -278,9 +278,10 @@
     .stacked .stack-layer.is-raised{filter:none}
     @media(prefers-reduced-motion:reduce){.stacked .stack-layer{transition:none}}
     @media(min-width:801px){
-      .hero aside #art{flex:none;align-self:center;margin-block:clamp(68px,10svh,112px) 0}
-      .hero aside .store{margin-top:auto}
       .hero:has(#stage:not([hidden])) #panel{margin-top:0;margin-bottom:auto}
+      .hero>aside #art.drawing:has(.stacked){width:100%;margin-inline:0}
+      .hero>aside #art.drawing .exploded{height:100%;min-height:0;display:grid;place-items:center;padding:0}
+      .hero>aside #art.drawing .exploded svg{width:100%;height:100%;max-height:100%;min-height:0;display:block}
     }
     #stage .quality{overflow:hidden}
     #stage .quality-row:first-child{border-top:0}
@@ -317,9 +318,9 @@
     }
     @media(max-width:800px){
       .device-view #art.drawing{padding:7px 0;width:100%;margin-inline:0}
-      .device-view #art.drawing .stacked svg{max-height:min(51svh,390px)}
+      .device-view #art.drawing .stacked svg{max-height:min(42svh,300px);filter:none}
       .hero:has(#landing:not([hidden])) aside #art.drawing:has(.stacked){display:grid;grid-column:1/-1;width:100%;margin:0 auto 5px}
-      .hero:has(#landing:not([hidden])) aside #art.drawing .stacked svg{max-height:300px}
+      .hero:has(#landing:not([hidden])) aside #art.drawing .stacked svg{max-height:min(42svh,300px)}
       #stage:has(.symptoms) .exploded svg{max-height:27svh}
       #stage:has(.exploded) .tabs{margin:8px 0}
       #stage:has(.exploded) h2 br{display:none}
@@ -332,7 +333,7 @@
   function screenState(state){art.dataset.glass=state;paintParts(art.dataset.part||"");}
   function paintParts(part){
     if(scheme.classList.contains("stacked")){
-      SSModelScheme.paint(scheme,part,art.dataset.glass||"clean",!selected&&stage.hidden);
+      SSModelScheme.paint(scheme,part,art.dataset.glass||"clean",true,art.classList.contains("inspect")&&!art.classList.contains("loading"));
       return;
     }
     scheme.querySelectorAll("[data-node]").forEach(node=>{
@@ -340,16 +341,22 @@
       node.classList.toggle("dim",!!part && !["water","other"].includes(part) && node.dataset.node!==part);
     });
   }
+  let diagramKey="";
   function diagram(){
     const inspect=!!stage.querySelector(".device-view");
     const kind=art.dataset.type;
-    const landing=!selected&&!inspect;
     const modelName=selected?.title||"iPhone 18 Pro";
     const android=kind==="smartphone"&&!/iphone/i.test(modelName);
     art.classList.toggle("inspect",inspect);
     art.classList.toggle("drawing",kind==="smartphone"||(kind==="tablet"&&inspect));
     scheme.classList.toggle("stacked",kind==="smartphone");
-    if(!art.classList.contains("drawing")){scheme.replaceChildren();return;}
+    if(!art.classList.contains("drawing")){if(diagramKey)scheme.replaceChildren();diagramKey="";return;}
+    const selectedStyle=new URLSearchParams(location.search).get("glass-style")||"prism";
+    // The homepage and all iPhones share the same representative schematic.
+    // Reuse the actual SVG node through loading, service selection and pricing.
+    const key=kind==="smartphone"?(android?"android":"iphone")+":"+selectedStyle:kind;
+    if(diagramKey===key&&scheme.firstElementChild){paintParts(art.dataset.part);return;}
+    diagramKey=key;
     const rect=(x,y,w,h,r=3,fill="#151515",cls="")=>
       `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" class="${cls}"/>`;
     const lens=(x,y,r)=>`<g transform="translate(${x} ${y})"><circle r="${r}" fill="#111"/><circle r="${r-3}" fill="black" stroke="#888"/><circle r="${r*.5}" fill="#262626"/><circle r="${r*.28}" fill="#070707" stroke="#777"/><circle cx="-3" cy="-4" r="2" fill="#ddd"/></g>`;
@@ -372,17 +379,18 @@
       paintParts(art.dataset.part);
       return;
     }
-    const selectedStyle=new URLSearchParams(location.search).get("glass-style")||"prism";
-    scheme.innerHTML=SSModelScheme.render(modelName,inspect,selectedStyle);
+    scheme.innerHTML=SSModelScheme.render(android?"Samsung Galaxy":"iPhone 18 Pro",true,selectedStyle);
     paintParts(art.dataset.part);
   }
   scheme.addEventListener("click",event=>{
+    if(!art.classList.contains("inspect")||art.classList.contains("loading"))return;
     const node=event.target.closest("[data-node]");
     if(node){const part=node.dataset.node;if(art.dataset.part===part)highlight(SSModelScheme.up(part));else pickPart(part);return;}
     const layer=event.target.closest("[data-stack-layer]");
     if(layer&&art.classList.contains("inspect")){if(layer.dataset.stackLayer==="internals")highlight("internals");else pickPart(layer.dataset.stackLayer);}
   });
   scheme.addEventListener("keydown",event=>{
+    if(!art.classList.contains("inspect")||art.classList.contains("loading"))return;
     if(event.key==="Escape"&&art.classList.contains("inspect")){event.preventDefault();highlight(SSModelScheme.up(art.dataset.part||""));return;}
     if(event.target.matches("[data-node]") && ["Enter"," "].includes(event.key)){
       event.preventDefault();
@@ -390,7 +398,7 @@
     }
   });
   $("#laptop-art").addEventListener("click",event=>{
-    if(!art.classList.contains("inspect"))return;
+    if(!art.classList.contains("inspect")||art.classList.contains("loading"))return;
     if(event.target.closest('[data-layer="display"]'))pickPart("matrix");
 
   });
@@ -406,6 +414,7 @@
     hideList();
     $("#landing").hidden = true;
     stage.hidden = false;
+    if(stage.contains(art))artHome.prepend(art);
     stage.innerHTML = html;
     if(!stage.querySelector(".device-view")){art.dataset.cracked="false";art.dataset.glass="clean";}
     art.dataset.type = device;
@@ -417,6 +426,7 @@
   let requestNo=0;
   function home(focus = false) {
     requestNo++;
+    art.classList.remove("loading");
     hideList();
     currentMessage = "";
     selected = service = null;
@@ -428,6 +438,7 @@
     highlight();
     input.value = "";
     stage.hidden = true;
+    if(stage.contains(art))artHome.prepend(art);
     stage.replaceChildren();
     positionArt();
     diagram();
@@ -452,7 +463,7 @@
       <div class="model-body" aria-live="polite">${html}</div>`,type);
   }
   function pickPart(part) {
-    if(!selected)return;
+    if(!selected||art.classList.contains("loading"))return;
     const i=selected.services.findIndex(s=>s.id===part);
     if(i>=0){if(service!==selected.services[i]) details(i);else highlight(part);return;}
     const name=({display:"Замена дисплея",matrix:"Замена экрана",battery:"Замена аккумулятора",charging:"Ремонт разъёма зарядки",board:"Диагностика платы",camera:"Замена основной камеры",backglass:"Замена задней крышки"})[part];
@@ -473,9 +484,18 @@
   async function selectModel(i, requested = null) {
     const id=++requestNo;
     const model=models[i];
+    if(!model)return;
+    selected=model;
+    type=model.type;
+    android=type==="smartphone"&&!/iphone/i.test(model.title);
+    service=null;
+    art.dataset.glass="clean";
+    art.dataset.part="";
+    art.dataset.cracked="false";
     if(!model.lookup) {
       currentMessage="";
-      show(`${back()}<h2>${escape(model.title)}</h2><p role="status">Загружаем цены…</p>`,model.type);
+      art.classList.add("loading");
+      modelView('<p role="status">Загружаем цены…</p>');
       model.livePrices=false;
       try {
         const data=await liveRequest({action:"services",model:model.id});
@@ -501,10 +521,8 @@
         if(id!==requestNo)return;
       }
     }
-    selected = model;
-    type = selected.type;
-    android=type==="smartphone" && !/iphone/i.test(selected.title);
-    service=null;
+    art.classList.remove("loading");
+    paintParts(art.dataset.part||"");
     const choice=selected.services.findIndex(s=>s.id===requested);
     if(choice>=0) return details(choice);
     services();
