@@ -113,6 +113,69 @@
       t.label
     );
   }
+  const repairNames = {
+    display:"Замена дисплея", battery:"Замена аккумулятора",
+    charging:"Замена разъёма зарядки", camera:"Замена основной камеры",
+    backglass:"Замена задней крышки", matrix:"Замена матрицы",
+    keyboard:"Замена клавиатуры", trackpad:"Замена трекпада"
+  };
+  async function liveRequest(payload, signal) {
+    if(!db?.quote_url) throw Error("Нет API");
+    const url=new URL(db.quote_url);
+    if(url.protocol!=="https:") throw Error("Небезопасный API");
+    const controller=new AbortController();
+    const abort=()=>controller.abort();
+    signal?.addEventListener("abort",abort,{once:true});
+    const timer=setTimeout(abort,6500);
+    try {
+      if(signal?.aborted) throw Error("Отменено");
+      const res=await fetch(url,{method:"POST",credentials:"omit",redirect:"error",cache:"no-store",
+        headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),signal:controller.signal});
+      if(!res.ok) throw Error("API "+res.status);
+      const data=await res.json();
+      if(data.currency!=="RUB") throw Error("Валюта");
+      return data;
+    } finally {clearTimeout(timer);signal?.removeEventListener("abort",abort);}
+  }
+  async function loadLiveCatalog() {
+    try {
+      const data=await liveRequest({action:"catalog"});
+      if(!Array.isArray(data.models)||!data.models.length) return;
+      const known=new Map(models.filter(m=>!m.lookup).map(m=>[m.id,m]));
+      const additions=[];
+      for(const row of data.models) {
+        if(typeof row.id!=="string"||typeof row.label!=="string"||!row.label.trim()) continue;
+        const old=known.get(row.id);
+        if(old) {
+          old.keys=[...new Set([...old.keys,norm(row.label)])];
+          old.liveSupported=true;
+          continue;
+        }
+        const dtype=String(row.type||"").toLowerCase();
+        const kind=/ноутбук|laptop|macbook/.test(dtype)?"laptop":/планшет|tablet|ipad/.test(dtype)?"tablet":/смартфон|телефон|phone/.test(dtype)?"smartphone":"other";
+        const title=row.label;
+        const brand=typeof row.brand==="string"?row.brand:"";
+        const keys=[title,brand+" "+title,title.replace(/^Samsung /i,"Samsung Galaxy "),title.replace(/^(Samsung |Google )/i,"")].map(norm);
+        additions.push({id:row.id,title,brand,type:kind,services:[],keys,liveSupported:true});
+      }
+      const newKeys=new Set(additions.map(m=>norm(m.title)));
+      const existingKeys=new Set([...known.values()].flatMap(m=>m.keys));
+      models=models.filter(m=>!m.lookup||(!newKeys.has(norm(m.title))&&!existingKeys.has(norm(m.title))));
+      models.push(...additions);
+      if(!list.hidden) suggestions();
+    } catch { /* The existing dated catalogue remains available. */ }
+  }
+  function liveServices(data, model) {
+    if(data.model!==model.id||!Array.isArray(data.services)) throw Error("Неверный ответ");
+    return data.services.filter(s=>Object.hasOwn(repairNames,s.id)).map(s=>{
+      const prices=Object.fromEntries(db.tiers.map(t=>[t.id,s.prices?.[t.id]])
+        .filter(([,p])=>Number.isSafeInteger(p)&&p>0));
+      return {id:s.id,name:repairNames[s.id],prices};
+    }).filter(s=>Object.keys(s.prices).length);
+  }
+  function priceMeta(model) {
+    return model.livePrices?"Актуальные цены прайс-бота":"Ориентировочно, по прайсу от "+db.updated_at.split("-").reverse().join(".");
+  }
   async function initialize() {
     try {
       // The snapshot is used only when opening a local copy. HTTP always reads the JSON file.
@@ -123,6 +186,7 @@
         data = await res.json();
       }
       mount(data);
+      await loadLiveCatalog();
       const params = new URLSearchParams(location.search);
       if (params.has("model")) {
         const matches = models.filter(m => m.id === params.get("model"));
@@ -247,7 +311,7 @@
   }
   function diagram(){
     art.classList.toggle("inspect",!!stage.querySelector(".device-view"));
-    art.classList.toggle("drawing",type!=="laptop" && !!stage.querySelector(".device-view"));
+    art.classList.toggle("drawing",["smartphone","tablet"].includes(type) && !!stage.querySelector(".device-view"));
     if(!art.classList.contains("drawing")){scheme.replaceChildren();return;}
     const rect=(x,y,w,h,r=3,fill="#151515",cls="")=>
       `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" class="${cls}"/>`;
@@ -366,7 +430,7 @@
       return;
     }
     show(`<div class="model-controls">${back("browse","Изменить модель")}</div>
-      <h2>${escape(selected.title)}</h2><div class="device-view"></div>
+      <h2>${escape(selected.title)}</h2>${type==="other"?"":'<div class="device-view"></div>'}
       <div class="model-body" aria-live="polite">${html}</div>`,type);
   }
   function pickPart(part) {
@@ -390,22 +454,32 @@
   async function selectModel(i, requested = null) {
     const id=++requestNo;
     const model=models[i];
-    if(!model.lookup && !model.services.length) {
+    if(!model.lookup) {
       currentMessage="";
       show(`${back()}<h2>${escape(model.title)}</h2><p role="status">Загружаем цены…</p>`,model.type);
+      model.livePrices=false;
       try {
-        const res=await fetch("./"+model.group+".json",{cache:"no-cache"});
-        if(!res.ok) throw Error();
-        const pack=await res.json();
+        const data=await liveRequest({action:"services",model:model.id});
         if(id!==requestNo)return;
-        if(pack.date!==db.updated_at || !Array.isArray(pack.models[model.id]) || !pack.models[model.id].length) throw Error();
-        model.services=pack.models[model.id];
-        if(pack.quotes?.length) db.quotes=pack.quotes;
+        model.services=liveServices(data,model);
+        model.livePrices=true;
+        if(!model.services.length) model.services=[];
+        else if(model.type!=="other") model.services.push({id:"board",name:"Ремонт платы",diagnosis:true});
       } catch {
         if(id!==requestNo)return;
-        currentMessage=`Здравствуйте! ${model.title}. Подскажите стоимость ремонта.`;
-        show(`${back()}<h2>${escape(model.title)}</h2><p>Цены временно недоступны. Уточните стоимость у мастера.</p>${contactButton()}`,model.type);
-        return;
+        model.services=[];
+        if(model.group){
+          try {
+            const res=await fetch("./"+model.group+".json",{cache:"no-cache"});
+            if(!res.ok) throw Error();
+            const pack=await res.json();
+            if(id!==requestNo)return;
+            if(pack.date!==db.updated_at || !Array.isArray(pack.models[model.id]) || !pack.models[model.id].length) throw Error();
+            model.services=pack.models[model.id];
+            if(pack.quotes?.length) db.quotes=pack.quotes;
+          } catch { /* No dated estimate available. */ }
+        }
+        if(id!==requestNo)return;
       }
     }
     selected = model;
@@ -423,7 +497,7 @@
     service = null;
     highlight();
     currentMessage = `Здравствуйте! У меня ${selected.title}. Хочу уточнить детали ремонта.`;
-    if(selected.lookup){
+    if(selected.lookup || !selected.services.length){
       modelView('<p>На сайте пока нет цен для этой модели. Выберите деталь на схеме или опишите проблему мастеру.</p>'+contactButton("Описать поломку"));
       return;
     }
@@ -436,7 +510,7 @@
         return `<button class="row" data-service="${i}" data-part="${escape(s.id)}"><span>${escape(s.name)}</span><strong>${price}</strong>${arrow}</button>`;
       })
       .join("");
-    modelView(`<button class="bundle-link" data-action="bundle">${icon("plus")} Выбрать несколько услуг</button><div class="services">${rows}</div><p class="meta">Прайс от ${escape(db.updated_at.split("-").reverse().join("."))}</p>${invitation(true)}`);
+    modelView(`<button class="bundle-link" data-action="bundle">${icon("plus")} Выбрать несколько услуг</button><div class="services">${rows}</div><p class="meta">${escape(priceMeta(selected))}</p>${invitation(true)}`);
   }
   function details(i) {
     service = selected.services[i];
@@ -455,13 +529,13 @@
         : "Условия гарантии мастер уточнит до начала работ."
       : "Для этой услуги цену уточнит мастер.";
     modelView(
-      `${back("all", "Все услуги")}<h3>${escape(service.name)}</h3><div class="options">${rows}</div><p class="service-note">${note}</p><button class="bundle-link" data-action="bundle">${icon("plus")} Добавить ещё одну услугу</button>${invitation()}`,
+      `${back("all", "Все услуги")}<h3>${escape(service.name)}</h3><div class="options">${rows}</div><p class="service-note">${note}</p><p class="meta">${escape(priceMeta(selected))}</p><button class="bundle-link" data-action="bundle">${icon("plus")} Добавить ещё одну услугу</button>${invitation()}`,
       type,
     );
     updateMessage();
   }
   function updateMessage() {
-    const v = variants(service)[Number($("input[name=tier]:checked")?.value)];
+    const v = variants(service)[Number($("input[name=tier]:checked")?.value||0)];
     if (v)
       currentMessage = `Здравствуйте! ${selected.title}. ${service.name}${v.days ? ", " + v.title.toLowerCase() : ""} — ${money(v.price)}. ${v.days ? "Есть ли деталь в наличии? " : ""}Сколько времени займёт ремонт?`;
 
@@ -498,8 +572,9 @@
       const check=row.querySelector('input[type="checkbox"]'), picker=row.querySelector(".quality");
       if(picker) picker.hidden=!check.checked;
       if(!check.checked)return;
+
       const s=selected.services[Number(check.value)];
-      choices.push({s,v:variants(s)[Number(row.querySelector("input[type=radio]:checked")?.value||0)]});
+      choices.push({s,row,v:variants(s)[Number(row.querySelector("input[type=radio]:checked")?.value||0)]});
     });
     const output=$(".estimate");
     $("#send-bundle").hidden=!choices.length;
@@ -518,7 +593,7 @@
     const line=(name,value)=>`<div class="sumline"><span>${name}</span><b>${money(value)}</b></div>`;
     let message;
     const model=selected.id, title=selected.title;
-    if(db.quote_url && !missing && choices.length>1){
+    if(db.quote_url && !missing && choices.every(c=>c.v.tier) && choices.length<=5){
       const controller=quoteRequest=new AbortController();
       const request={model,items:choices.map(({s,v})=>({id:s.id,tier:v.tier}))};
       quoteTimer=setTimeout(async()=>{
@@ -532,19 +607,21 @@
           if(!res.ok)return;
           const data=await res.json();
           if(!output.isConnected||controller.signal.aborted||model!==selected?.id||data.model!==model||
-             data.currency!=="RUB"||!Number.isSafeInteger(data.total)||data.total<=0||data.total>subtotal||
-             data.singles?.length!==choices.length||!choices.every(({v},i)=>data.singles[i]===v.price))return;
-          render(data.total,true);
+             data.currency!=="RUB"||!Number.isSafeInteger(data.total)||data.total<=0||
+             data.singles?.length!==choices.length||!data.singles.every(p=>Number.isSafeInteger(p)&&p>0)||
+             data.total>data.singles.reduce((a,b)=>a+b,0))return;
+          choices.forEach(({s,v,row},i)=>{if(v.price!==data.singles[i]){s.prices[v.tier]=data.singles[i];v.price=data.singles[i];const chosen=row.querySelector(".chosen b, .single-price b");if(chosen)chosen.textContent=money(v.price);const checked=row.querySelector("input[type=radio]:checked");if(checked)checked.nextElementSibling.querySelector("b").textContent=money(v.price);}});
+          render(data.total,true,data.singles.reduce((a,b)=>a+b,0));
         }catch{/* Keep the dated catalogue estimate. */}
         finally{clearTimeout(timer)}
       },320);
     }
     render(total,false);
-    function render(total,live){
+    function render(total,live,actualSubtotal=subtotal){
     const valid=Number.isSafeInteger(total) && total>0;
-    const saved=valid?subtotal-total:0;
+    const saved=valid?actualSubtotal-total:0;
     if(valid){
-      output.innerHTML=(saved>0?`<small>По отдельности ${money(subtotal)} · Экономия ${money(saved)}</small>`:"")+line("Итого",total);
+      output.innerHTML=(saved>0?`<small>По отдельности ${money(actualSubtotal)} · Экономия ${money(saved)}</small>`:"")+line("Итого",total);
       message="Итого по сайту "+money(total)+". Подтвердите, пожалуйста, цену и срок ремонта.";
     }else if(!missing){
       output.innerHTML=line("Без скидки",subtotal)+"<small>Мастер уточнит скидку за комплексный ремонт.</small>";
@@ -553,7 +630,7 @@
       output.innerHTML=(subtotal?line("Сумма по работам с ценой",subtotal):"")+`<small>${subtotal?"Остальные работы":"Работы"} оценим после бесплатной диагностики.</small>`;
       message="Уточните, пожалуйста, общую стоимость и срок ремонта.";
     }
-    if(choices.length>1 && !missing) output.insertAdjacentHTML("beforeend",live?"<small>Цена обновлена</small>":`<small>По прайсу от ${escape(db.updated_at.split("-").reverse().join("."))}</small>`);
+    if(!missing) output.insertAdjacentHTML("beforeend",live?"<small>Цена обновлена</small>":`<small>${escape(priceMeta(selected))}${choices.length>1&&selected.livePrices?" · комплексная скидка уточняется":""}</small>`);
     currentMessage=`Здравствуйте! ${title}.\n${items.join("\n")}\n${message}`;
     }
   }
