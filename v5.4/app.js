@@ -272,11 +272,25 @@
     #art.drawing:has(.stacked){width:112%;max-width:none;margin-inline:-6%}
     #art.drawing .stacked{padding:0}
     #art.drawing .stacked svg{max-height:min(67svh,740px);width:100%;height:auto;overflow:visible}
-    .stacked .stack-layer{transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s ease;transform-box:view-box}
-    .stacked .stack-layer.is-raised{transform:translate(-9px,-30px)}
-    .stacked .stack-layer.is-muted{opacity:.30}
-    .stacked .stack-layer.is-raised .lit{filter:drop-shadow(0 0 4px #fff9)}
-    .stacked .stack-layer:hover:not(.is-raised){filter:brightness(1.15)}
+
+    .stacked .stack-layer{opacity:var(--layer-opacity,1);transform:translate3d(0,var(--layer-lift,0px),0);transition:transform .9s cubic-bezier(.22,.75,.19,1),opacity .8s cubic-bezier(.22,.75,.19,1);transform-box:view-box}
+    .stacked .stack-layer [role=button]{transition:none}
+    .stacked .stack-layer.is-raised{filter:none}
+    @media(prefers-reduced-motion:reduce){.stacked .stack-layer{transition:none}}
+    @media(min-width:801px){
+      .hero aside #art{flex:none;align-self:center;margin-block:clamp(68px,10svh,112px) 0}
+      .hero aside .store{margin-top:auto}
+      .hero:has(#stage:not([hidden])) #panel{margin-top:0;margin-bottom:auto}
+    }
+    #stage .quality{overflow:hidden}
+    #stage .quality-row:first-child{border-top:0}
+    #stage .quality-row:last-child{border-radius:0}
+    #stage .quality-row{transition:background .22s}
+    #stage .quality-row input{border-radius:50%}
+    #stage .quality-row input:checked:after{width:7px;height:7px;border:0;border-radius:50%;background:white;transform:none}
+    #stage .quality-row:focus-within{outline:2px solid #222;outline-offset:-2px}
+    #stage .bundle .quality{margin-left:31px}
+
     .stacked .edge{stroke:#888;stroke-width:1.05}
     .exploded .fracture{opacity:0;transition:opacity .22s}
     #art[data-cracked=true] .fracture{opacity:1}
@@ -316,12 +330,10 @@
     }`;
   document.head.append(css);
   function paintParts(part){
-    const activeLayers={display:"display",matrix:"display",battery:"battery",charging:"board",board:"board",camera:"backglass",backglass:"backglass"};
-    const activeLayer=activeLayers[part];
-    scheme.querySelectorAll("[data-stack-layer]").forEach(layer=>{
-      layer.classList.toggle("is-raised",!!activeLayer&&layer.dataset.stackLayer===activeLayer);
-      layer.classList.toggle("is-muted",!!activeLayer&&layer.dataset.stackLayer!==activeLayer);
-    });
+    if(scheme.classList.contains("stacked")){
+      SSModelScheme.paint(scheme,part);
+      return;
+    }
     scheme.querySelectorAll("[data-node]").forEach(node=>{
       node.classList.toggle("lit",node.dataset.node===part);
       node.classList.toggle("dim",!!part && !["water","other"].includes(part) && node.dataset.node!==part);
@@ -359,44 +371,8 @@
       paintParts(art.dataset.part);
       return;
     }
-    const board=button("board","Материнская плата — не включается",
-      rect(7,7,136,android?76:99,12,"#252525","surface")+
-      (android?lens(25,23,13)+lens(25,48,11)+lens(25,68,8)+rect(46,15,45,43)+rect(96,15,39,26)+pads(52,64,7)+pads(98,49,7):
-        rect(14,26,29,53)+rect(48,27,42,37)+rect(96,36,39,41)+rect(46,76,37,25,4,"#555")+lens(106,20,11)+lens(76,15,7)+pads(14,87,5)+pads(92,88,9))+
-      rect(54,5,38,4,2,"#555"));
-    const battery=button("battery","Аккумулятор — быстро садится",
-      (android?rect(10,87,130,165,6,"#303030","surface"):
-      '<path class="surface" fill="#303030" d="M10 110H101L111 124H140V257H121V273H38V251H10Z"/>')+
-      '<path d="M79 159L58 191H73L70 210L92 177H77Z" fill="#eee" stroke="none"/>');
-    const port=button("charging",android?"Субплата и USB-C — не заряжается":"USB-C — не заряжается",
-      rect(9,android?258:277,132,android?43:24,6,"#333","surface")+
-      (android?rect(13,274,35,22)+rect(99,274,36,22)+pads(53,277,9):rect(13,280,42,17)+rect(92,280,45,17))+
-      rect(59,289,32,20,4,"#525252")+rect(62,301,26,6,3,"#000")+
-      '<rect x="0" y="262" width="150" height="52" stroke="none" fill="transparent"/>');
-    const flex=android?[31,97].map((x,i)=>button("charging","Межплатный шлейф "+(i+1)+" — не заряжается",
-      rect(x,72,21,199,2,"#090909","wire")+rect(x-3,70,27,7,1,"#999")+rect(x-3,265,27,7,1,"#999")+
-      `<path d="M${x+5} 91v160m11 0V91" stroke="#777" fill="none"/><text x="${x+10}" y="119" stroke="none" fill="#aaa" text-anchor="middle" font-size="12">${i+1}</text>`)).join(""):"";
-    const backCameras=dual ? rect(8,9,71,74,16,"#202020")+lens(29,30,17)+lens(/iphone (11|12|16)/i.test(modelName)?29:58,62,17)+lens(61,26,6) :
-      rect(6,7,138,88,20,"#202020")+lens(34,30,21)+lens(34,73,21)+lens(73,51,21)+lens(121,25,8)+lens(121,74,9);
-    const coverEdge=rect(2,3,150,310,android?14:26,"#444","edge")+rect(0,0,150,310,android?14:26,"#121212","surface");
-    const camera=button("camera","Основная камера",android?lens(27,30,18)+lens(27,73,18)+lens(27,116,18)+lens(59,35,6):backCameras);
-    const cover=button("backglass","Задняя крышка",coverEdge)+camera;
-    // 3D exploded stack. Each layer has the same perspective and a small true depth offset.
-    // Main page shows the 18 Pro-style rear/camera face; selected models use their own front.
-    const stack=(part,x,y,body)=>`<g class="stack-layer" data-stack-layer="${part}"><g transform="matrix(.95 .44 -.38 .79 ${x} ${y})">${body}</g></g>`;
-    const edge=(fill="#111")=>rect(3,3,150,310,android?14:26,"#333","edge")+rect(0,0,150,310,android?14:26,fill);
-    const batteryPlate=edge("#101010")+battery+
-      '<path d="M17 13H133V95H17ZM15 280H135V297H15Z" stroke="#777" fill="#171717"/><path d="M16 101V268M134 101V268" stroke="#666" fill="none"/>';
-    const boardPlate=edge("#0e0e0e")+board+port+flex+
-      '<path d="M18 109H132V251H18Z" stroke="#666" fill="#171717"/><path d="M23 118v125m104 0V118M23 121h104m0 118H23" fill="none" stroke="#777"/>';
-    // A taller viewBox and compact angled offset keep the pieces large, not spread horizontally.
-    const top=landing?cover:display;
-    const bottom=landing?display:cover;
-    const markup=stack(landing?"display":"backglass",176,170,bottom)+
-      stack("board",162,126,boardPlate)+stack("battery",148,82,batteryPlate)+
-      stack(landing?"backglass":"display",134,38,top);
-    const caption=inspect?'<div class="caption"><span>Нажмите на слой или выберите услугу</span></div>':"";
-    scheme.innerHTML=`<svg viewBox="0 0 340 522" stroke="#ddd" stroke-width="1.45" stroke-linejoin="round" fill="#111" aria-label="${landing?"Стилизованная многослойная схема iPhone 18 Pro":"Смартфон: экран, аккумулятор, плата и задняя крышка"}">${markup}</svg>${caption}`;
+    const selectedStyle=new URLSearchParams(location.search).get("model-style")||"technical";
+    scheme.innerHTML=SSModelScheme.render(modelName,inspect,selectedStyle)+(inspect?'<div class="caption"><span>Нажмите на слой или выберите услугу</span></div>':"");
     paintParts(art.dataset.part);
   }
   scheme.addEventListener("click",event=>{
@@ -465,7 +441,7 @@
     const existing = stage.querySelector(".model-body");
     if(existing) {
       existing.innerHTML=html;
-      if(existing.getBoundingClientRect().top<0) existing.scrollIntoView({block:"start"});
+      if(narrow.matches && existing.getBoundingClientRect().top<0 && !document.activeElement?.closest(".model-body")) existing.scrollIntoView({block:"start",behavior:"smooth"});
       return;
     }
     show(`<div class="model-controls">${back("browse","Изменить модель")}</div>
@@ -584,7 +560,7 @@
     const title=v=>`<span>${escape(v.title)}${v.days?`<small>Гарантия ${v.days} дней</small>`:""}</span><b>${money(v.price)}</b>`;
     if(vs.length===1)return `<div class="single-price">${title(vs[0])}</div>`;
     const rows=vs.map((v,k)=>`<label class="quality-row"><input type="radio" name="${name}" value="${k}" ${k===initial?"checked":""}><span class="quality-copy">${title(v)}</span></label>`).join("");
-    return `<details class="quality" ${hidden?"hidden":""}><summary><span class="chosen">${title(vs[initial])}</span></summary><div role="radiogroup" aria-label="Качество детали">${rows}</div></details>`;
+    return `<div class="quality" role="radiogroup" aria-label="Качество детали" ${hidden?"hidden":""}>${rows}</div>`;
   }
   function bundle() {
     const initial=Number($("input[name=tier]:checked")?.value||0);
@@ -594,9 +570,10 @@
       return `<div class="job"><label><input type="checkbox" value="${i}" ${picked?"checked":""}>${escape(s.name)}</label>
         ${prices||`<small>${s.diagnosis?"После бесплатной диагностики":"Уточнить у мастера"}</small>`}</div>`;
     }).join("");
+    const pickedPart=service?.id;
     service=null;
-    highlight();
-    show(`${back("all","Все услуги")}<h2>${escape(selected.title)}</h2>
+    highlight(pickedPart||"");
+    modelView(`${back("all","Все услуги")}
       <p>Выберите услуги и запчасти. Диагностика всегда бесплатна.</p>
       <div class="bundle">${rows}</div>
       <div class="bill"><div class="estimate" aria-live="polite"></div><div id="send-bundle"><small>Если хотите уточнить сроки, напишите мастеру.</small>${contactButton("Связаться с мастером")}</div></div>`,type);
@@ -791,22 +768,13 @@
         break;
     }
   });
-  document.addEventListener("click",e=>{
-    stage.querySelectorAll(".quality[open]").forEach(m=>{if(!m.contains(e.target))m.open=false});
-  });
-  stage.addEventListener("keydown",e=>{
-    const m=e.target.closest(".quality");
-    if(m && e.key==="Escape"){m.open=false;m.querySelector("summary").focus()}
-  });
   stage.onchange = (e) => {
-    const menu=e.target.closest(".quality");
-    if(menu){
-      menu.querySelector(".chosen").innerHTML=e.target.nextElementSibling.innerHTML;
-      menu.open=false;
-      menu.querySelector("summary").focus({preventScroll:true});
+    if (e.target.closest(".bundle")) {
+      const row=e.target.closest(".job");
+      const checked=row?.querySelector('input[type="checkbox"]:checked')||stage.querySelector('.job input[type="checkbox"]:checked');
+      highlight(checked?selected.services[Number(checked.value)]?.id||"":"");
+      refreshBundle();
     }
-    if (e.target.closest(".bundle")) refreshBundle();
-
     if (e.target.name === "tier") updateMessage();
   };
   diagram();
