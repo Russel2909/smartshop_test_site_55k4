@@ -1267,3 +1267,32 @@ header nav a,.inside .bar div a,.link,.back,.alternate button,.contact-list a{
 }
 header nav a:hover,header nav a:focus-visible,.inside .bar div a:hover,.inside .bar div a:focus-visible,.link:hover,.link:focus-visible,.back:hover,.back:focus-visible,.alternate button:hover,.alternate button:focus-visible,.contact-list a:hover,.contact-list a:focus-visible{background-size:100% 1px;}
 @media(prefers-reduced-motion:reduce){header nav a,.inside .bar div a,.link,.back,.alternate button,.contact-list a{transition:none}}
+
+/* Fit the desktop first screen to the actual browser viewport, not monitor size.
+   The contact block always gets its natural height before the illustration. */
+@media (min-width:801px) {
+  .hero {min-height:100svh;grid-template-columns:65% 35%}
+  .hero > .white {min-height:100svh}
+  .hero > .white > header {height:clamp(72px,13svh,140px);flex:none}
+  .hero #home img {max-height:10.5svh;object-fit:contain}
+  .hero #panel {padding-block:clamp(12px,3svh,32px)}
+  .hero #landing h1 {font-size:clamp(42px,min(7vw,12svh),120px);margin-block:clamp(12px,2.4svh,24px)}
+  .hero #prices {margin-block:clamp(12px,3.3svh,33px) clamp(10px,2.8svh,30px)}
+  .hero .benefits {height:auto;min-height:clamp(64px,9svh,108px);padding-block:12px;flex:none}
+  .hero:has(#stage:not([hidden])) .benefits {display:none}
+  .hero > aside {position:sticky;top:0;align-self:start;height:100svh;min-height:0;
+    display:grid;grid-template-rows:minmax(0,1fr) auto auto;
+    gap:clamp(10px,2.2svh,24px);padding-block:clamp(14px,2.5svh,28px)}
+  .hero > aside #art {width:100%;height:100%;min-height:0;margin:0;align-self:stretch}
+  .hero > aside #art > svg {width:100%;height:100%;min-height:0;max-height:100%}
+  .hero > aside .store {margin:0;padding-top:clamp(10px,1.8svh,18px)}
+  .hero > aside .store a {font-size:clamp(27px,min(3.33vw,6.1svh),60px);margin-bottom:clamp(4px,1.2svh,12px)}
+  .hero > aside .store {font-size:clamp(13px,min(1.18vw,2.6svh),20px)}
+  .hero > aside .actions > * {min-width:0;min-height:clamp(42px,6.2svh,56px);padding-block:clamp(8px,1.3svh,12px)}
+}
+@media (min-width:801px) and (max-height:740px) {
+  .hero #search button {min-height:46px}
+  .hero #stage .model-body .summary {margin-top:14px;padding-top:12px}
+  .hero #stage .model-body .summary p {margin-block:8px}
+  .hero #stage .model-body .row {min-height:44px;padding-block:9px}
+}
