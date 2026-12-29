@@ -1201,6 +1201,8 @@ aside,footer,.device-view,.primary,.inside .go,.actions > :not(aside *) {
 /* Winter atmosphere: element-bound backgrounds and document-bound snow. */
 :is(aside,footer,.device-view,.primary,.inside .go,.actions > :not(aside *)) {
   position:relative;
+  overflow:hidden;
+  overflow:clip;
 }
 :is(aside,footer,.device-view,.primary,.inside .go,.actions > :not(aside *))::before {
   position:absolute;
