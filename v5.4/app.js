@@ -286,8 +286,8 @@
     #stage .quality-row:first-child{border-top:0}
     #stage .quality-row:last-child{border-radius:0}
     #stage .quality-row{transition:background .22s}
-    #stage .quality-row input{border-radius:50%}
-    #stage .quality-row input:checked:after{width:7px;height:7px;border:0;border-radius:50%;background:white;transform:none}
+    #stage .quality .quality-row input{border-radius:50%}
+    #stage .quality .quality-row input:checked:after{width:7px;height:7px;border:0;border-radius:50%;background:white;transform:none}
     #stage .quality-row:focus-within{outline:2px solid #222;outline-offset:-2px}
     #stage .bundle .quality{margin-left:31px}
 
@@ -328,10 +328,17 @@
       #stage:has(.exploded) h2 br+*{margin-left:5px}
       #stage:has(.exploded) h2{font-size:clamp(28px,7vw,42px)}
     }`;
+  css.textContent+=SSModelScheme.css;
   document.head.append(css);
+  const isPhoneDisplay=s=>type==="smartphone"&&s?.id==="display";
+  function screenState(state){art.dataset.glass=state;paintParts(art.dataset.part||"");}
   function paintParts(part){
     if(scheme.classList.contains("stacked")){
-      SSModelScheme.paint(scheme,part);
+      SSModelScheme.paint(scheme,part,art.dataset.glass||"clean");
+      const up=scheme.querySelector("[data-scheme-nav=up]"),down=scheme.querySelector("[data-scheme-nav=down]"),close=scheme.querySelector("[data-scheme-nav=close]");
+      if(up)up.disabled=!part;
+      if(down)down.disabled=part==="backglass";
+      if(close)close.disabled=!part;
       return;
     }
     scheme.querySelectorAll("[data-node]").forEach(node=>{
@@ -371,15 +378,17 @@
       paintParts(art.dataset.part);
       return;
     }
-    const selectedStyle=new URLSearchParams(location.search).get("model-style")||"technical";
-    scheme.innerHTML=SSModelScheme.render(modelName,inspect,selectedStyle)+(inspect?'<div class="caption"><span>Нажмите на слой или выберите услугу</span></div>':"");
+    const selectedStyle=new URLSearchParams(location.search).get("glass-style")||"band";
+    scheme.innerHTML=SSModelScheme.render(modelName,inspect,selectedStyle)+(inspect?'<div class="caption"><span>Нажмите на деталь или выберите услугу</span><div class="model-scheme-controls" aria-label="Слои устройства"><button type="button" data-scheme-nav="up">Слой выше</button><button type="button" data-scheme-nav="down">Слой ниже</button><button type="button" data-scheme-nav="close">Собрать</button></div></div>':"");
     paintParts(art.dataset.part);
   }
   scheme.addEventListener("click",event=>{
+    const nav=event.target.closest("[data-scheme-nav]");
+    if(nav){const part=art.dataset.part||"";const next=nav.dataset.schemeNav==="up"?SSModelScheme.up(part):nav.dataset.schemeNav==="close"?"":!part?"display":part==="display"?"internals":"backglass";highlight(next);return;}
     const node=event.target.closest("[data-node]");
     if(node){pickPart(node.dataset.node);return;}
     const layer=event.target.closest("[data-stack-layer]");
-    if(layer&&art.classList.contains("inspect"))pickPart(layer.dataset.stackLayer);
+    if(layer&&art.classList.contains("inspect")){if(layer.dataset.stackLayer==="internals")highlight("internals");else pickPart(layer.dataset.stackLayer);}
   });
   scheme.addEventListener("keydown",event=>{
     if(event.target.matches("[data-node]") && ["Enter"," "].includes(event.key)){
@@ -405,7 +414,7 @@
     $("#landing").hidden = true;
     stage.hidden = false;
     stage.innerHTML = html;
-    if(!stage.querySelector(".device-view")) art.dataset.cracked="false";
+    if(!stage.querySelector(".device-view")){art.dataset.cracked="false";art.dataset.glass="clean";}
     art.dataset.type = device;
     positionArt();
     diagram();
@@ -422,6 +431,7 @@
     type = "smartphone";
     art.dataset.type = type;
     art.dataset.cracked="false";
+    screenState("clean");
     highlight();
     input.value = "";
     stage.hidden = true;
@@ -451,10 +461,11 @@
   function pickPart(part) {
     if(!selected)return;
     const i=selected.services.findIndex(s=>s.id===part);
-    if(i>=0){if(service!==selected.services[i]) details(i);return;}
+    if(i>=0){if(service!==selected.services[i]) details(i);else highlight(part);return;}
     const name=({display:"Замена дисплея",matrix:"Замена экрана",battery:"Замена аккумулятора",charging:"Ремонт разъёма зарядки",board:"Диагностика платы",camera:"Замена основной камеры",backglass:"Замена задней крышки"})[part];
     if(!name)return;
     service={id:part,name};
+    screenState(isPhoneDisplay(service)?"broken":"clean");
     highlight(part);
     currentMessage=`Здравствуйте! ${selected.title}. ${name}. Подскажите стоимость и срок ремонта.`;
     modelView(back("all","Все услуги")+"<h3>"+name+"</h3><p>Стоимость и срок уточнит мастер.</p>"+contactButton());
@@ -510,6 +521,7 @@
   }
   function services() {
     service = null;
+    screenState("clean");
     highlight();
     currentMessage = `Здравствуйте! У меня ${selected.title}. Хочу уточнить детали ремонта.`;
     if(selected.lookup || !selected.services.length){
@@ -529,6 +541,7 @@
   }
   function details(i) {
     service = selected.services[i];
+    screenState(isPhoneDisplay(service)?"broken":"clean");
     highlight(service.id);
     if(service.diagnosis) {
       currentMessage=`Здравствуйте! ${selected.title}. Хочу записаться на диагностику платы. Подскажите условия и сроки.`;
@@ -537,7 +550,7 @@
     }
     const options = variants(service);
     currentMessage = `Здравствуйте! ${selected.title}. Интересует услуга «${service.name}». Подскажите стоимость и срок ремонта.`;
-    const rows=picker(options,"tier",0,false);
+    const rows=picker(options,"tier",isPhoneDisplay(service)?-1:0,false,isPhoneDisplay(service));
     const note = options.length
       ? service.prices
         ? "В стоимость входят деталь и работа мастера."
@@ -550,15 +563,18 @@
     updateMessage();
   }
   function updateMessage() {
-    const v = variants(service)[Number($("input[name=tier]:checked")?.value||0)];
+    const checked=$("input[name=tier]:checked");
+    if(isPhoneDisplay(service)&&!checked)return;
+    const v = variants(service)[Number(checked?.value||0)];
+    if(isPhoneDisplay(service)&&v)screenState(SSModelScheme.tier(v.tier));
     if (v)
       currentMessage = `Здравствуйте! ${selected.title}. ${service.name}${v.days ? ", " + v.title.toLowerCase() : ""} — ${money(v.price)}. ${v.days ? "Есть ли деталь в наличии? " : ""}Сколько времени займёт ремонт?`;
 
   }
-  function picker(vs,name,initial,hidden){
+  function picker(vs,name,initial,hidden,forceRadio=false){
     if(!vs.length)return "";
     const title=v=>`<span>${escape(v.title)}${v.days?`<small>Гарантия ${v.days} дней</small>`:""}</span><b>${money(v.price)}</b>`;
-    if(vs.length===1)return `<div class="single-price">${title(vs[0])}</div>`;
+    if(vs.length===1&&!forceRadio)return `<div class="single-price">${title(vs[0])}</div>`;
     const rows=vs.map((v,k)=>`<label class="quality-row"><input type="radio" name="${name}" value="${k}" ${k===initial?"checked":""}><span class="quality-copy">${title(v)}</span></label>`).join("");
     return `<div class="quality" role="radiogroup" aria-label="Качество детали" ${hidden?"hidden":""}>${rows}</div>`;
   }
@@ -571,6 +587,7 @@
         ${prices||`<small>${s.diagnosis?"После бесплатной диагностики":"Уточнить у мастера"}</small>`}</div>`;
     }).join("");
     const pickedPart=service?.id;
+    if(isPhoneDisplay(service)){const v=variants(service)[initial];screenState(v?SSModelScheme.tier(v.tier):"broken");}else screenState("clean");
     service=null;
     highlight(pickedPart||"");
     modelView(`${back("all","Все услуги")}
@@ -772,7 +789,9 @@
     if (e.target.closest(".bundle")) {
       const row=e.target.closest(".job");
       const checked=row?.querySelector('input[type="checkbox"]:checked')||stage.querySelector('.job input[type="checkbox"]:checked');
-      highlight(checked?selected.services[Number(checked.value)]?.id||"":"");
+      const picked=checked?selected.services[Number(checked.value)]:null;
+      if(isPhoneDisplay(picked)){const job=checked.closest(".job"),v=variants(picked)[Number(job.querySelector("input[type=radio]:checked")?.value||0)];screenState(v?SSModelScheme.tier(v.tier):"broken");}else screenState("clean");
+      highlight(picked?.id||"");
       refreshBundle();
     }
     if (e.target.name === "tier") updateMessage();
