@@ -126,7 +126,7 @@
   }
   function tier(v){return ({budget_copy:"budget",good_copy:"good",original:"original"})[v]||"budget"}
   function up(part){part=activePart(part);return part==="backglass"?"internals":internal.includes(part)?"display":""}
-  function paint(container,part,glass="clean",landing=false){
+  function paint(container,part,glass="clean",landing=false,interactive=true){
     part=activePart(part);
     const svg=container.querySelector(".ss-device");if(!svg)return;
     svg.dataset.glass=glass;
@@ -134,16 +134,20 @@
     const layers={
       landing:{backglass:[0,0,1],internals:[3,-35,1],display:[6,-70,1]},
       closed:{backglass:[0,0,1],internals:[0,0,1],display:[0,0,1]},
-      display:{backglass:[0,0,1],internals:[3,0,1],display:[6,-30,1]},
-      inside:{backglass:[0,0,1],internals:[3,0,1],display:[6,-55,.13]},
-      back:{backglass:[0,0,1],internals:[3,-39,.14],display:[6,-73,0]}
+      display:{backglass:[0,0,1],internals:[3,-35,1],display:[6,-82,1]},
+      inside:{backglass:[0,0,1],internals:[3,-35,1],display:[6,-70,.13]},
+      back:{backglass:[0,0,1],internals:[3,-35,.14],display:[6,-70,0]}
     }[state];
     for(const layer of svg.querySelectorAll("[data-stack-layer]")){
       const [x,y,o]=layers[layer.dataset.stackLayer];
       layer.style.setProperty("--lift-x",x+"px");layer.style.setProperty("--lift-y",y+"px");layer.style.setProperty("--layer-opacity",String(o));
       layer.classList.toggle("ghost-layer",o<.2);
       layer.setAttribute("aria-hidden",String(o===0));
-      layer.querySelectorAll("[role=button]").forEach(n=>n.tabIndex=o<.2?-1:0);
+      layer.querySelectorAll("[data-node]").forEach(n=>{
+        const enabled=interactive&&o>=.2;
+        if(enabled){n.setAttribute("role","button");n.setAttribute("tabindex","0");}
+        else {n.removeAttribute("role");n.removeAttribute("tabindex");}
+      });
     }
     for(const node of svg.querySelectorAll("[data-component]")){
       const key=node.dataset.component, on=key===part&&key!=="display";
