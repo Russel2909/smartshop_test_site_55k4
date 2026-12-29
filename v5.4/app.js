@@ -304,8 +304,6 @@
     .model-body{overflow-anchor:none}
     .device-view{overflow-anchor:none}
     .exploded svg{display:block;width:100%;height:auto;max-height:46svh;overflow:visible}
-    .exploded .caption{text-align:center;font:13px/1.5 Inter,sans-serif;color:#eee}
-    .exploded .caption span{display:block;color:#bbb;font-size:12px}
     #art[data-type=laptop].inspect #laptop-art [data-layer=display]{cursor:pointer}
     .exploded [role=button]{cursor:pointer;touch-action:manipulation;transition:opacity .25s,filter .25s}
     .exploded [role=button]:focus-visible{outline:2px solid #fff}
@@ -334,11 +332,7 @@
   function screenState(state){art.dataset.glass=state;paintParts(art.dataset.part||"");}
   function paintParts(part){
     if(scheme.classList.contains("stacked")){
-      SSModelScheme.paint(scheme,part,art.dataset.glass||"clean");
-      const up=scheme.querySelector("[data-scheme-nav=up]"),down=scheme.querySelector("[data-scheme-nav=down]"),close=scheme.querySelector("[data-scheme-nav=close]");
-      if(up)up.disabled=!part;
-      if(down)down.disabled=part==="backglass";
-      if(close)close.disabled=!part;
+      SSModelScheme.paint(scheme,part,art.dataset.glass||"clean",!selected&&stage.hidden);
       return;
     }
     scheme.querySelectorAll("[data-node]").forEach(node=>{
@@ -374,23 +368,22 @@
       const body=slab+button("board","Не включается",rect(10,12,208,34,4,"#333","surface")+pads(54,22,18)+lens(27,29,12))+
         button("battery","Быстро садится",rect(10,52,208,207,6,"#111")+rect(10,52,101,207,6,"#333","surface")+rect(117,52,101,207,6,"#333","surface"))+
         button("charging","Не заряжается",rect(12,265,204,30,4,"#333","surface")+rect(96,287,36,14));
-      scheme.innerHTML=`<svg viewBox="0 0 570 376" stroke="#ddd" stroke-width="2" fill="#111" aria-label="Схема планшета">${panel(310,10,-128,body)}${panel(56,44,128,glass)}</svg><div class="caption">Планшет<span>Нажмите на экран, батарею или разъём</span></div>`;
+      scheme.innerHTML=`<svg viewBox="0 0 570 376" stroke="#ddd" stroke-width="2" fill="#111" aria-label="Схема планшета">${panel(310,10,-128,body)}${panel(56,44,128,glass)}</svg>`;
       paintParts(art.dataset.part);
       return;
     }
     const selectedStyle=new URLSearchParams(location.search).get("glass-style")||"prism";
-    scheme.innerHTML=SSModelScheme.render(modelName,inspect,selectedStyle)+(inspect?'<div class="caption"><span>Нажмите на деталь или выберите услугу</span><div class="model-scheme-controls" aria-label="Слои устройства"><button type="button" data-scheme-nav="up">Слой выше</button><button type="button" data-scheme-nav="down">Слой ниже</button><button type="button" data-scheme-nav="close">Собрать</button></div></div>':"");
+    scheme.innerHTML=SSModelScheme.render(modelName,inspect,selectedStyle);
     paintParts(art.dataset.part);
   }
   scheme.addEventListener("click",event=>{
-    const nav=event.target.closest("[data-scheme-nav]");
-    if(nav){const part=art.dataset.part||"";const next=nav.dataset.schemeNav==="up"?SSModelScheme.up(part):nav.dataset.schemeNav==="close"?"":!part?"display":part==="display"?"internals":"backglass";highlight(next);return;}
     const node=event.target.closest("[data-node]");
-    if(node){pickPart(node.dataset.node);return;}
+    if(node){const part=node.dataset.node;if(art.dataset.part===part)highlight(SSModelScheme.up(part));else pickPart(part);return;}
     const layer=event.target.closest("[data-stack-layer]");
     if(layer&&art.classList.contains("inspect")){if(layer.dataset.stackLayer==="internals")highlight("internals");else pickPart(layer.dataset.stackLayer);}
   });
   scheme.addEventListener("keydown",event=>{
+    if(event.key==="Escape"&&art.classList.contains("inspect")){event.preventDefault();highlight(SSModelScheme.up(art.dataset.part||""));return;}
     if(event.target.matches("[data-node]") && ["Enter"," "].includes(event.key)){
       event.preventDefault();
       event.target.dispatchEvent(new MouseEvent("click",{bubbles:true}));
@@ -525,7 +518,7 @@
     highlight();
     currentMessage = `Здравствуйте! У меня ${selected.title}. Хочу уточнить детали ремонта.`;
     if(selected.lookup || !selected.services.length){
-      modelView('<p>На сайте пока нет цен для этой модели. Выберите деталь на схеме или опишите проблему мастеру.</p>'+contactButton("Описать поломку"));
+      modelView('<p>На сайте пока нет цен для этой модели. Опишите проблему мастеру.</p>'+contactButton("Описать поломку"));
       return;
     }
     if(selected.services.some(s=>variants(s).length)) window.dispatchEvent(new Event("ss:price"));
