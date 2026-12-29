@@ -1198,29 +1198,60 @@ aside,footer,.device-view,.primary,.inside .go,.actions > :not(aside *) {
 .bundle input,.quality summary{scroll-margin-bottom:180px}
 @media(max-height:500px){#stage .bill{position:static}}
 
-/* Winter atmosphere: shared depth behind the device and a non-interactive snow layer. */
-:root { --ss-pattern-scroll: 0px; }
-:is(aside,footer,.device-view,.primary,.inside .go,.actions > :not(aside *))::before {
-  background-position: 0 var(--ss-pattern-scroll);
-  animation: ss-pattern-drift 64s linear infinite;
+/* Winter atmosphere: element-bound backgrounds and document-bound snow. */
+:is(aside,footer,.device-view,.primary,.inside .go,.actions > :not(aside *)) {
+  position:relative;
 }
+:is(aside,footer,.device-view,.primary,.inside .go,.actions > :not(aside *))::before {
+  position:absolute;
+  inset:-272px;
+  background-position:var(--ss-pat-x,0px) var(--ss-pat-y,0px);
+  animation:ss-pattern-drift 80s linear infinite;
+  will-change:transform;
+}
+/* Transform the already-rasterized pattern, rather than recalculating it on scroll. */
 @keyframes ss-pattern-drift {
-  from { background-position: 0 var(--ss-pattern-scroll); }
-  to { background-position: -136px calc(var(--ss-pattern-scroll) + 136px); }
+  from { transform:translate3d(0,0,0); }
+  to { transform:translate3d(-136px,136px,0); }
+}
+@supports (animation-timeline:scroll(root block)) {
+  :is(aside,footer,.device-view,.primary,.inside .go,.actions > :not(aside *))::before {
+    animation:ss-pattern-drift 80s linear infinite,ss-pattern-depth auto linear both;
+    animation-timeline:auto,scroll(root block);
+  }
+  @keyframes ss-pattern-depth {
+    from { translate:0 0; }
+    to { translate:0 110px; }
+  }
 }
 #ss-snow {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 40;
-  pointer-events: none;
-  user-select: none;
+  position:absolute;
+  top:0;left:0;width:100%;
+  z-index:40;
+  pointer-events:none;
+  user-select:none;
+  overflow:hidden;
 }
+#ss-snow canvas {
+  position:absolute;left:0;width:100%;
+  display:block;pointer-events:none;
+}
+.ss-frost-host { position:relative; }
+.ss-frost-dot {
+  position:absolute;top:0;
+  width:var(--ss-flake-size,4px);height:var(--ss-flake-size,4px);
+  transform:translate(-50%,-28%);
+  border-radius:50%;
+  background:radial-gradient(circle,#b2c4d6 0%,#d1e0ee 52%,transparent 75%);
+  box-shadow:0 1px 2px #a5b7c42b;
+  pointer-events:none;z-index:3;
+  animation:ss-frost-melt var(--ss-flake-life,30s) linear both;
+}
+.ss-frost-light { background:radial-gradient(circle,#fff 0%,#e8f2ff 52%,transparent 75%);box-shadow:0 0 3px #d4e5fd44; }
+@keyframes ss-frost-melt { 0%,82% { opacity:.9; } 100% { opacity:0; } }
 @media (prefers-reduced-motion: reduce) {
   :is(aside,footer,.device-view,.primary,.inside .go,.actions > :not(aside *))::before {
-    animation: none;
-    background-position: 0 0;
+    animation:none;transform:none;translate:none;
   }
-  #ss-snow { display: none; }
+  #ss-snow,.ss-frost-dot { display:none !important; }
 }
