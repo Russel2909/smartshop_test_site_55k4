@@ -16,7 +16,7 @@ footer .ss-legal{opacity:1;color:#ccc;border-color:#444}
 .ss-widget-load{min-height:44px;background:#111;color:#fff;border:1px solid #111;border-radius:7px;padding:10px 18px;font:600 14px/1.35 Inter,system-ui,sans-serif;cursor:pointer}
 .ss-widget-note{margin-top:10px!important;font-size:13px!important;line-height:1.5;color:#666!important}
 .ss-widget-note a{text-decoration:underline}
-.ss-cookie-banner{box-sizing:border-box;position:fixed;z-index:10000;bottom:16px;left:16px;right:16px;max-width:720px;margin-inline:auto;padding:17px 20px;background:#fff;border:1px solid #d5d5d5;border-radius:12px;box-shadow:0 6px 26px #0002;color:#111;font:400 14px/1.45 Inter,system-ui,sans-serif}
+.ss-cookie-banner{box-sizing:border-box;position:relative;width:calc(100% - 32px);max-width:720px;margin:12px auto;padding:17px 20px;background:#fff;border:1px solid #d5d5d5;border-radius:12px;box-shadow:0 6px 26px #0002;color:#111;font:400 14px/1.45 Inter,system-ui,sans-serif}
 .ss-cookie-banner[hidden]{display:none!important}
 .ss-cookie-banner p{margin:0 0 12px;color:#444;font:inherit}
 .ss-cookie-banner strong{display:block;font-size:16px;margin-bottom:5px}
@@ -25,7 +25,7 @@ footer .ss-legal{opacity:1;color:#ccc;border-color:#444}
 .ss-cookie-actions button{min-height:42px;border-radius:6px;border:1px solid #111;background:#111;color:#fff;padding:9px 16px;font:600 14px/1.4 Inter,system-ui,sans-serif;cursor:pointer}
 .ss-cookie-actions button+button{background:white;color:#111}
 .ss-cookie-banner button:focus-visible,.ss-widget-load:focus-visible,.ss-cookie-settings:focus-visible{outline:2px solid #777;outline-offset:3px}
-@media(max-width:520px){.ss-cookie-banner{left:10px;right:10px;bottom:10px;padding:13px}.ss-cookie-actions button{flex:1 1 auto;padding:9px}.ss-legal{gap:12px}.ss-widget iframe{max-height:680px}}
+@media(max-width:520px){.ss-cookie-banner{width:calc(100% - 20px);margin:10px auto;padding:13px}.ss-cookie-actions button{flex:1 1 auto;padding:9px}.ss-legal{gap:12px}.ss-widget iframe{max-height:680px}}
 .foot + .ss-legal{max-width:1080px;padding-inline:28px;padding-block:22px;margin:0 auto}
 .ss-cookie-settings{min-height:0;display:inline;font-weight:400;border:0;background:transparent}
 .head nav a{text-decoration:none!important;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .18s ease-out}
