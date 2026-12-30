@@ -471,6 +471,7 @@
   }
   let requestNo=0;
   function home(focus = false) {
+    closeBundle();
     requestNo++;
     art.classList.remove("loading");
     hideList();
@@ -497,6 +498,7 @@
     }
   }
   function modelView(html) {
+    if(bundleState)closeBundle();
     art.dataset.cracked=String(["display","matrix"].includes(service?.id));
     const existing = stage.querySelector(".model-body");
     if(existing) {
@@ -643,110 +645,200 @@
     const rows=vs.map((v,k)=>`<label class="quality-row"><input type="radio" name="${name}" value="${k}" ${k===initial?"checked":""}><span class="quality-copy">${title(v)}</span></label>`).join("");
     return `<div class="quality" role="radiogroup" aria-label="Качество детали" ${hidden?"hidden":""}>${rows}</div>`;
   }
+  let bundleState=null;
+  function closeBundle(){
+    if(bundleState){bundleState.controller.abort();bundleState=null;}
+  }
   function bundle() {
-    const initial=Number($("input[name=tier]:checked")?.value||0);
-    const rows=selected.services.map((s,i)=>{
-      const vs=variants(s),picked=s===service;
-      const prices=picker(vs,"quality-"+i,picked?initial:0,!picked);
+    closeBundle();
+    const model=selected, activeService=service;
+    const chosen=$("input[name=tier]:checked");
+    const rows=model.services.map((s,i)=>{
+      const vs=variants(s),picked=s===activeService;
+      // Preserve an already chosen option from the single-service view.
+      // Every newly opened service, including a one-option service, needs an explicit choice.
+      const initial=picked?(chosen?Number(chosen.value):vs.length===1&&!isPhoneDisplay(s)?0:-1):-1;
+      const prices=picker(vs,"quality-"+i,initial,!picked,true);
       return `<div class="job"><label><input type="checkbox" value="${i}" ${picked?"checked":""}>${escape(s.name)}</label>
-        ${prices||`<small>${s.diagnosis?"После диагностики":"Уточнить у мастера"}</small>`}</div>`;
+        ${prices?'<small class="bundle-choice-hint" hidden></small>'+prices:`<small>${s.diagnosis?"После диагностики":"Уточнить у мастера"}</small>`}</div>`;
     }).join("");
-    const pickedPart=service?.id;
-    if(isPhoneDisplay(service)){const v=variants(service)[initial];screenState(v?SSModelScheme.tier(v.tier):"broken");}else screenState("clean");
+    const pickedPart=activeService?.id;
+    if(isPhoneDisplay(activeService)){const v=chosen?variants(activeService)[Number(chosen.value)]:null;screenState(v?SSModelScheme.tier(v.tier):"broken");}else screenState("clean");
     service=null;
     highlight(pickedPart||"");
     modelView(`${back("all","Все услуги")}
       <p>Выберите услуги и запчасти. Бесплатная диагностика.</p>
       <div class="bundle">${rows}</div>
       <div class="bill"><div class="estimate" aria-live="polite"></div><div id="send-bundle"><small>Если хотите уточнить сроки, напишите мастеру.</small>${contactButton("Связаться с мастером")}</div></div>`,type);
+    bundleState={model,order:[],cache:new Map(),queue:[],running:0,version:0,controller:new AbortController()};
     refreshBundle();
   }
-  let quoteRequest,quoteTimer;
+  const itemKey=c=>c.s.id+":"+c.v.tier;
+  const bundleActive=state=>bundleState===state && selected===state.model && !!stage.querySelector(".bundle")&&!state.controller.signal.aborted;
+  function bundleQuote(state,items,version){
+    if(!items.length)return Promise.resolve({total:0,singles:new Map(),live:true});
+    if(items.some(c=>!c.v))return Promise.resolve(null);
+    if(items.length===1){
+      const c=items[0];
+      return Promise.resolve({total:c.v.price,singles:new Map(c.v.tier?[[itemKey(c),c.v.price]]:[]),live:!!state.model.livePrices});
+    }
+    if(!db.quote_url||items.length>5||items.some(c=>!c.v.tier))return Promise.resolve(null);
+    const sorted=[...items].sort((a,b)=>a.s.id.localeCompare(b.s.id));
+    const key=sorted.map(c=>itemKey(c)+":"+c.v.price).join("|");
+    const cached=state.cache.get(key);
+    if(cached && (cached.pending||Date.now()-cached.time<45000)){
+      cached.version=version;
+      return cached.promise;
+    }
+    const entry={key,version,pending:true,time:0,items:sorted};
+    entry.promise=new Promise(resolve=>{entry.resolve=resolve;});
+    state.cache.set(key,entry);
+    state.queue.push(entry);
+    pumpBundleQuotes(state);
+    return entry.promise;
+  }
+  function pumpBundleQuotes(state){
+    while(state.running<2&&state.queue.length){
+      const entry=state.queue.shift();
+      if(!bundleActive(state)||entry.version!==state.version){
+        if(state.cache.get(entry.key)===entry)state.cache.delete(entry.key);
+        entry.resolve(null);continue;
+      }
+      state.running++;
+      (async()=>{
+        let result=null;
+        const request={model:state.model.id,items:entry.items.map(c=>({id:c.s.id,tier:c.v.tier}))};
+        try{
+          let data;
+          for(let attempt=0;attempt<3;attempt++){
+            if(!bundleActive(state)||entry.version!==state.version)return;
+            try{data=await liveRequest(request,state.controller.signal);break;}
+            catch(e){
+              if(e.message!=="API 429"||attempt===2)throw e;
+              await new Promise(resolve=>setTimeout(resolve,2200));
+            }
+          }
+          if(!data||data.model!==state.model.id||
+             !Number.isSafeInteger(data.total)||data.total<=0||
+             !Array.isArray(data.singles)||data.singles.length!==entry.items.length||
+             !data.singles.every((price,i)=>Number.isSafeInteger(price)&&price>0&&price===entry.items[i].v.price)||
+             data.total>data.singles.reduce((a,b)=>a+b,0))return;
+          result={total:data.total,singles:new Map(entry.items.map((c,i)=>[itemKey(c),data.singles[i]])),live:true};
+        }catch{/* No invented discount on failed or throttled requests. */}
+        finally{
+          entry.pending=false;entry.time=Date.now();entry.resolve(result);
+          if(!result&&state.cache.get(entry.key)===entry)state.cache.delete(entry.key);
+          state.running--;pumpBundleQuotes(state);
+        }
+      })();
+    }
+  }
+  function bundleDelta(base,combined,candidate){
+    if(!base||!combined||!candidate.v?.tier)return null;
+    // The prices underlying both quotes must match; never subtract incompatible snapshots.
+    if([...base.singles].some(([key,price])=>combined.singles.get(key)!==price)||
+       combined.singles.get(itemKey(candidate))!==candidate.v.price)return null;
+    const delta=combined.total-base.total;
+    return Number.isSafeInteger(delta)&&delta>=0&&delta<=candidate.v.price?delta:null;
+  }
   function refreshBundle() {
-    clearTimeout(quoteTimer);
-    quoteRequest?.abort();
-    const choices=[];
-    stage.querySelectorAll(".job").forEach(row=>{
+    const state=bundleState;
+    if(!state||!bundleActive(state))return;
+    const version=++state.version;
+    const fresh=()=>bundleActive(state)&&version===state.version;
+    const rows=[...stage.querySelectorAll(".job")].map((row,i)=>{
+      const s=state.model.services[i],vs=variants(s),check=row.querySelector('input[type="checkbox"]');
+      const picker=row.querySelector(".quality"),chosen=row.querySelector('input[type="radio"]:checked');
+      if(picker)picker.hidden=!check.checked;
+      const v=check.checked&&chosen?vs[Number(chosen.value)]:null;
+      row.querySelectorAll("input[type=radio]").forEach(el=>el.disabled=false);
       row.querySelectorAll(".bundle-price-note").forEach(el=>el.remove());
       row.querySelectorAll("b").forEach(el=>el.classList.remove("regular-price"));
-      const check=row.querySelector('input[type="checkbox"]'), picker=row.querySelector(".quality,.single-price");
-      if(picker) picker.hidden=!check.checked;
-      if(!check.checked)return;
-
-      const s=selected.services[Number(check.value)];
-      choices.push({s,row,v:variants(s)[Number(row.querySelector("input[type=radio]:checked")?.value||0)]});
+      const hint=row.querySelector(".bundle-choice-hint");
+      if(hint){hint.hidden=!check.checked;hint.textContent=chosen?"":"Выберите вариант запчасти";if(chosen)hint.hidden=true;}
+      return {i,s,vs,row,check,v,pending:check.checked&&vs.length>0&&!v,confirmed:check.checked&&(!vs.length||!!v)};
     });
-    const output=$(".estimate");
-    $("#send-bundle").hidden=!choices.length;
-    currentMessage="";
-    if(!choices.length) {
-      output.textContent="Выберите хотя бы одну услугу.";
-      return;
-    }
-    const items=choices.map(({s,v})=>s.name+(v?.tier ? " ("+v.title.toLowerCase()+")" : ""));
-    const quote=(db.quotes||[]).find(q=> q.model===selected.id && q.date===db.updated_at &&
-      q.items.length===choices.length && choices.every(({s,v})=>v && q.items.some(x=>
-        x.id===s.id && x.tier===v.tier && x.single===v.price)));
-    const total=choices.length===1 ? choices[0].v?.price : quote?.total;
-    const subtotal=choices.reduce((sum,c)=>sum+(c.v?.price||0),0);
-    const missing=choices.filter(c=>!c.v).length;
+    const byId=new Map(rows.map(c=>[c.i,c]));
+    state.order=state.order.filter(i=>byId.get(i)?.confirmed);
+    for(const c of rows)if(c.confirmed&&!state.order.includes(c.i))state.order.push(c.i);
+    const choices=state.order.map(i=>byId.get(i));
+    const pending=rows.filter(c=>c.pending);
+    const known=choices.filter(c=>c.v);
+    const unknown=choices.length-known.length;
+    const subtotal=known.reduce((sum,c)=>sum+c.v.price,0);
+    const output=stage.querySelector(".estimate"),send=stage.querySelector("#send-bundle");
+    const sendButton=send.querySelector("button");
+    send.hidden=!choices.length;
+    sendButton.disabled=!!pending.length;
     const line=(name,value)=>`<div class="sumline"><span>${name}</span><b>${money(value)}</b></div>`;
-    let message;
-    const model=selected.id, title=selected.title;
-    if(db.quote_url && !missing && choices.every(c=>c.v.tier) && choices.length<=5){
-      const controller=quoteRequest=new AbortController();
-      const request={model,items:choices.map(({s,v})=>({id:s.id,tier:v.tier}))};
-      quoteTimer=setTimeout(async()=>{
-        if(!output.isConnected)return;
-        const timer=setTimeout(()=>controller.abort(),6500);
-        try{
-          const url=new URL(db.quote_url);
-          if(url.protocol!=="https:")return;
-          const res=await fetch(url,{method:"POST",credentials:"omit",redirect:"error",cache:"no-store",
-            headers:{"Content-Type":"application/json"},body:JSON.stringify(request),signal:controller.signal});
-          if(!res.ok)return;
-          const data=await res.json();
-          if(!output.isConnected||controller.signal.aborted||model!==selected?.id||data.model!==model||
-             data.currency!=="RUB"||!Number.isSafeInteger(data.total)||data.total<=0||
-             data.singles?.length!==choices.length||!data.singles.every(p=>Number.isSafeInteger(p)&&p>0)||
-             data.total>data.singles.reduce((a,b)=>a+b,0))return;
-          choices.forEach(({s,v,row},i)=>{if(v.price!==data.singles[i]){s.prices[v.tier]=data.singles[i];v.price=data.singles[i];const chosen=row.querySelector(".chosen b, .single-price b");if(chosen)chosen.textContent=money(v.price);const checked=row.querySelector("input[type=radio]:checked");if(checked)checked.nextElementSibling.querySelector("b").textContent=money(v.price);}});
-          render(data.total,true,data.singles.reduce((a,b)=>a+b,0),data.discounted);
-          window.dispatchEvent(new Event("ss:price"));
-        }catch{/* Keep the dated catalogue estimate. */}
-        finally{clearTimeout(timer)}
-      },320);
+    function renderSummary(result,loading=false){
+      if(!fresh())return;
+      const valid=!!result&&Number.isSafeInteger(result.total)&&result.total>0;
+      const total=valid?result.total:subtotal;
+      const saved=valid?Math.max(0,subtotal-total):0;
+      let html="";
+      if(!choices.length)html=pending.length?"Выберите вариант запчасти.":"Выберите хотя бы одну услугу.";
+      else if(unknown)html=(subtotal?line("По услугам с ценой",subtotal):"")+'<small>Остальные работы оценит мастер после диагностики.</small>';
+      else if(loading)html=line("По отдельности",subtotal)+'<small>Рассчитываем комплексную стоимость…</small>';
+      else if(valid)html=(saved>0?`<small>По отдельности <s>${money(subtotal)}</s> · Экономия ${money(saved)}</small>`:"")+line("Итого",total)+(result.live?"":priceMeta(state.model)?`<small>${escape(priceMeta(state.model))}</small>`:"");
+      else html=line("По отдельности",subtotal)+'<small>Комплексную скидку уточнит мастер.</small>';
+      if(pending.length&&choices.length)html+='<small>Добавляемая услуга не включена в итог до выбора запчасти.</small>';
+      output.innerHTML=html;
+      currentMessage=[state.model.title,...choices.map(({s,v})=>s.name+(v?.tier?" ("+v.title.toLowerCase()+")":"")),unknown?"Часть работ без цены":valid?"Итого: "+money(total):choices.length?"По отдельности: "+money(subtotal):""].filter(Boolean).join("\n");
+      if(valid&&result.live)window.dispatchEvent(new Event("ss:price"));
     }
-    render(total,false);
-    function render(total,live,actualSubtotal=subtotal,discounted=choices.map(({s,v})=>quote?.items?.find(x=>x.id===s.id&&x.tier===v?.tier)?.discounted)){
-    for(const {row} of choices){row.querySelectorAll(".bundle-price-note").forEach(el=>el.remove());row.querySelectorAll("b").forEach(el=>el.classList.remove("regular-price"));}
-    const valid=Number.isSafeInteger(total) && total>0;
-    const saved=valid?actualSubtotal-total:0;
-    if(valid){
-      output.innerHTML=(saved>0?`<small>По отдельности <s>${money(actualSubtotal)}</s> · Экономия ${money(saved)}</small>`:"")+line("Итого",total);
-      const hasBreakdown=Array.isArray(discounted)&&discounted.length===choices.length&&discounted.every((p,i)=>Number.isSafeInteger(p)&&p>0&&p<=choices[i].v.price)&&discounted.reduce((a,b)=>a+b,0)===total;
-      if(saved>0)choices.forEach(({row,v},i)=>{
-        const regular=row.querySelector("input[type=radio]:checked")?.nextElementSibling?.querySelector("b")||row.querySelector(".single-price b");
-        if(!regular)return;
-        regular.classList.add("regular-price");
-        const note=document.createElement("span");note.className="bundle-price-note";
-        note.textContent=hasBreakdown?money(discounted[i]):"В комплекте";
-        regular.insertAdjacentElement("afterend",note);
+    if(!choices.length||unknown)renderSummary(null);
+    else{
+      renderSummary(null,choices.length>1);
+      bundleQuote(state,known,version).then(result=>{
+        if(!result&&!state.model.livePrices&&known.every(c=>c.v.tier)){
+          const dated=(db.quotes||[]).find(q=>q.model===state.model.id&&q.date===db.updated_at&&q.items.length===known.length&&
+            known.every(c=>q.items.some(x=>x.id===c.s.id&&x.tier===c.v.tier&&x.single===c.v.price)));
+          if(dated&&Number.isSafeInteger(dated.total)&&dated.total>0&&dated.total<=subtotal)result={total:dated.total,live:false};
+        }
+        renderSummary(result);
       });
-      message="Итого по сайту "+money(total)+". Подтвердите, пожалуйста, цену и срок ремонта.";
-    }else if(!missing){
-      output.innerHTML=line("Без скидки",subtotal)+"<small>Мастер уточнит скидку за комплексный ремонт.</small>";
-      message="По отдельности "+money(subtotal)+". Сколько будет стоить совместный ремонт и сколько времени он займёт?";
-    }else{
-      output.innerHTML=(subtotal?line("Сумма по работам с ценой",subtotal):"")+`<small>${subtotal?"Остальные работы":"Работы"} оценим после бесплатной диагностики.</small>`;
-      message="Уточните, пожалуйста, общую стоимость и срок ремонта.";
     }
-    if(!missing){
-      const note=live?"Цена обновлена":priceMeta(selected)||(choices.length>1?"Комплексная скидка уточняется":"");
-      if(note)output.insertAdjacentHTML("beforeend",`<small>${escape(note)}</small>`);
+    // A row's displayed price is the marginal cost at its place in the
+    // confirmation order. The API remains the only source of bundle totals.
+    function showMarginal(c,k,delta){
+      if(!fresh())return;
+      const price=c.row.querySelectorAll(".quality-row")[k]?.querySelector("b"),v=c.vs[k];
+      if(!price||delta==null||delta>=v.price)return;
+      price.classList.add("regular-price");
+      const note=document.createElement("span");
+      note.className="bundle-price-note";
+      note.textContent=money(delta);
+      price.insertAdjacentElement("afterend",note);
     }
-    currentMessage=`${title}\n${items.join("\n")}\n${valid?"Итого: "+money(total):missing?"Часть работ без цены":"По отдельности: "+money(subtotal)}`;
+    async function preview(c,prefix){
+      if(!prefix.length||unknown||prefix.length>=5||prefix.some(x=>!x.v?.tier)||!c.vs.some(v=>v.tier))return;
+      const hint=c.row.querySelector(".bundle-choice-hint");
+      if(hint){hint.hidden=false;hint.textContent="Рассчитываем цену добавления…";}
+      if(c.pending)c.row.querySelectorAll("input[type=radio]").forEach(r=>r.disabled=true);
+      const basePromise=bundleQuote(state,prefix,version);
+      // Start candidates together, with a bounded queue and a shared quote cache.
+      const candidates=c.vs.map((v,k)=>{
+        const candidate={...c,v};
+        return {k,candidate,promise:bundleQuote(state,[...prefix,candidate],version)};
+      });
+      const base=await basePromise;
+      let found=false;
+      await Promise.all(candidates.map(async({k,candidate,promise})=>{
+        const combined=await promise;
+        if(!fresh())return;
+        if(c.pending){const radio=c.row.querySelectorAll("input[type=radio]")[k];if(radio)radio.disabled=false;}
+        const delta=bundleDelta(base,combined,candidate);
+        if(delta!==null){found=true;showMarginal(c,k,delta);}
+      }));
+      if(!fresh()||!hint)return;
+      if(found){hint.hidden=false;hint.textContent="Цена при добавлении к выбранным услугам";}
+      else {hint.hidden=false;hint.textContent="Комплексную скидку уточнит мастер.";}
     }
+    // Calculate new, unconfirmed rows first, then confirmed rows in selection order.
+    for(const c of pending)preview(c,known);
+    let prefix=[];
+    for(const c of choices){if(c.v){preview(c,[...prefix]);prefix.push(c);}}
   }
   let chatContext="";
   function composedMessage(){
@@ -883,9 +975,15 @@
   stage.onchange = (e) => {
     if (e.target.closest(".bundle")) {
       const row=e.target.closest(".job");
-      const checked=row?.querySelector('input[type="checkbox"]:checked')||stage.querySelector('.job input[type="checkbox"]:checked');
-      const picked=checked?selected.services[Number(checked.value)]:null;
-      if(isPhoneDisplay(picked)){const job=checked.closest(".job"),v=variants(picked)[Number(job.querySelector("input[type=radio]:checked")?.value||0)];screenState(v?SSModelScheme.tier(v.tier):"broken");}else screenState("clean");
+      const check=row?.querySelector('input[type="checkbox"]');
+      if(e.target===check&&!check.checked)row.querySelectorAll('input[type="radio"]').forEach(r=>r.checked=false);
+      const active=check?.checked?check:stage.querySelector('.job input[type="checkbox"]:checked');
+      const picked=active?selected.services[Number(active.value)]:null;
+      if(isPhoneDisplay(picked)){
+        const radio=active.closest(".job").querySelector("input[type=radio]:checked");
+        const v=radio?variants(picked)[Number(radio.value)]:null;
+        screenState(v?SSModelScheme.tier(v.tier):"broken");
+      }else screenState("clean");
       highlight(picked?.id||"");
       refreshBundle();
     }
