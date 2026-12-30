@@ -4,8 +4,6 @@
 
     var COUNTER_ID = 116289774;
     var TAG_SRC = "https://mc.yandex.ru/metrika/tag.js?id=" + COUNTER_ID;
-    var lastPriceKey = "";
-    var lastPriceAt = 0;
     var CONSENT_KEY = "smartshop-cookie-consent-v1";
     var choice = null;
     try { choice = localStorage.getItem(CONSENT_KEY); } catch (e) {}
@@ -39,12 +37,12 @@
             });
         } catch(e) {}
     }
-    function showSettings() {
+    function showSettings(scrollToBanner=false) {
         if (!banner) {
             banner=document.createElement("section"); banner.className="ss-cookie-banner";
             banner.setAttribute("aria-label","Настройки cookie");
             banner.innerHTML='<strong>Использование cookie</strong><p>Разрешить аналитику и виджеты Яндекс Карт? Основные функции будут работать и без них. <a href="/cookies/">Подробнее</a>.</p><div class="ss-cookie-actions"><button type="button" data-choice="yes">Принять</button><button type="button" data-choice="no">Только необходимые</button></div>';
-            document.body.appendChild(banner);
+            document.body.prepend(banner);
             banner.addEventListener("click",function(e){
                 var button=e.target.closest("[data-choice]"); if(!button)return;
                 var previous=choice; choice=button.dataset.choice;
@@ -65,6 +63,7 @@
             });
         }
         banner.hidden=false;
+        if(scrollToBanner)banner.scrollIntoView({block:"start"});
     }
 
     function safe(fn) {
@@ -184,42 +183,18 @@
         });
     }
 
-    function priceParams(form) {
-        var params = {};
-        var root = document.querySelector("#prices");
-        var select = (form && form.querySelector("#model-select")) || document.querySelector("#model-select");
-        var model = "";
-        if (root && root.dataset && root.dataset.model) model = String(root.dataset.model).trim();
-        if (!model && select && select.value) model = String(select.value).trim();
-        if (model) params.model = model;
-        if (root && root.dataset && root.dataset.service) {
-            var service = String(root.dataset.service).trim();
-            if (service) params.service = service;
-        }
-        return params;
-    }
-
-    function onSubmit(event) {
-        safe(function () {
-            var form = event.target;
-            if (!form || form.id !== "quote-form") return;
-            var select = form.querySelector("#model-select") || document.querySelector("#model-select");
-            if (!select || !select.value) return;
-            var params = priceParams(form);
-            var key = (params.model || "") + "|" + (params.service || "");
-            var now = Date.now();
-            if (key === lastPriceKey && now - lastPriceAt < 1500) return;
-            lastPriceKey = key;
-            lastPriceAt = now;
-            reachGoal("price_calc");
-        });
-    }
-
     if (accepted()) safe(loadCounter);
     safe(externalWidgets);
     if (choice !== "yes" && choice !== "no") showSettings();
-    document.addEventListener("click",function(event){if(event.target.closest("[data-cookie-settings]"))showSettings();});
-    window.addEventListener("ss:price",function(){var now=Date.now();if(now-lastPriceAt<1500)return;lastPriceAt=now;reachGoal("price_calc");});
+    document.addEventListener("click",function(event){if(event.target.closest("[data-cookie-settings]"))showSettings(true);});
+    // Emit only from completed presentation states, not form submission.
+    // Keep the historical price_calc goal for actual price views (new definition).
+    window.addEventListener("ss:price-view",function(e){
+        var source=e.detail?.source==="reserve"?"reserve":"live";
+        reachGoal("price_view",{source:source});
+        if(source==="live")reachGoal("price_calc");
+    });
+    window.addEventListener("ss:quote-success",function(){reachGoal("quote_success");});
+    window.addEventListener("ss:quote-unavailable",function(){reachGoal("quote_unavailable");});
     document.addEventListener("click", onClick, true);
-    document.addEventListener("submit", onSubmit, true);
 })();
