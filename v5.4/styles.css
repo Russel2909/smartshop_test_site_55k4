@@ -1357,3 +1357,18 @@ header nav a:hover,header nav a:focus-visible,.inside .bar div a:hover,.inside .
 @media(prefers-reduced-motion:reduce){#landing{transition:none}}
 #art.drawing>svg.device-outgoing{display:block}
 #art.device-swapping>.device-outgoing{overflow:visible}
+
+/* Explicit quality choice and live marginal repair prices. */
+#stage .bundle-choice-hint{display:block;margin:4px 0 0 31px;font-size:12px;line-height:1.35;color:#666}
+#stage .bundle-choice-hint[hidden]{display:none}
+#stage .bundle .quality-copy:has(.bundle-price-note){flex-wrap:nowrap}
+#stage .bundle .quality-copy:has(.bundle-price-note)>span:first-child{flex:1 1 auto}
+#stage .bundle .quality-copy .regular-price{white-space:nowrap;flex:none}
+#stage .bundle .quality-copy .bundle-price-note{flex:none}
+#stage #send-bundle .primary:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:480px){
+  #stage .bundle .quality-copy:has(.bundle-price-note){flex-wrap:wrap}
+  #stage .bundle .quality-copy:has(.bundle-price-note)>span:first-child{flex:1 1 100%}
+}
+#stage .bundle .quality-row:has(input:disabled){cursor:wait}
+#stage .bundle .quality-row input:disabled{opacity:.55}
