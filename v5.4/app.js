@@ -1,5 +1,6 @@
 "use strict";
-(() => {
+(async () => {
+  if(!window.SSModelSearch)await import("/assets/model-search.js?v=1");
   const $ = (selector) => document.querySelector(selector);
   const input = $("#query"),
     list = $("#results"),
@@ -17,29 +18,7 @@
       .replaceAll('"', "&quot;")
       .replaceAll("'", "&#39;");
   const money = (n) => new Intl.NumberFormat("ru-RU").format(n) + " ₽";
-  const norm = (text) =>
-    text
-      .toLowerCase()
-      .replace(/айф[оа]н|аифон|iphonе|ipohne|айфн/g, "iphone")
-      .replace(/сяоми|ксиаоми|сяом[ий]/g, "xiaomi")
-      .replace(/хонор|онор/g, "honor")
-      .replace(/хуавей|хуавэй/g, "huawei")
-      .replace(/поко/g, "poco")
-      .replace(/реалми/g, "realme")
-      .replace(/виво/g, "vivo")
-      .replace(/оппо/g, "oppo")
-      .replace(/гугл/g, "google")
-      .replace(/пиксель/g, "pixel")
-      .replace(/макс/g, "max").replace(/про/g, "pro")
-      .replace(/мини/g, "mini").replace(/плюс/g,"plus")
-      .replace(/ультра/g, "ultra").replace(/ноут/g,"note")
-      .replace(/([са])(?=\s*\d)/g, letter => letter === "с" ? "s" : "a")
-      .replace(/самсунг/g, "samsung")
-      .replace(/галакси/g, "galaxy")
-      .replace(/редми/g, "redmi")
-      .replace(/макбук/g, "macbook")
-      .replace(/айпад/g, "ipad")
-      .replace(/[^a-zа-яё0-9+]/g, "");
+  const searchTools=window.SSModelSearch, norm=searchTools.norm;
   function icon(name) {
     return `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
   }
@@ -67,7 +46,8 @@
               : b.label + " " + m.label;
           return {
             ...m,
-            title: label,
+            title: searchTools.label({...m,label}),
+            searchLabels: [...searchTools.labels({...m,label,brand:b.label}),m.label],
             type: c.id,
             kind: c.label,
             brand: b.label,
@@ -97,6 +77,7 @@
     db = data;
     models = next.concat((data.directory || []).map(m => ({
       id: "ask-"+m.label, title: m.label, type: /ipad|tablet|tab\s|планшет/i.test(m.label)?"tablet":/macbook|laptop|ноутбук/i.test(m.label)?"laptop":"smartphone", services: [], lookup: true,
+      searchLabels: searchTools.labels(m),
       keys: [m.label, m.label.replace(/^Samsung /,"Samsung Galaxy "),
         m.label.replace(/^(Samsung |Google )/,""), ...(m.aliases || [])].map(norm)
     })));
@@ -137,10 +118,12 @@
       return data;
     } finally {clearTimeout(timer);signal?.removeEventListener("abort",abort);}
   }
+  let catalogPromise=null, ambiguousModels=new Map();
   async function loadLiveCatalog() {
     try {
       const data=await liveRequest({action:"catalog"});
       if(!Array.isArray(data.models)||!data.models.length) return;
+      ambiguousModels=searchTools.ambiguous(data.models);
       const known=new Map(models.filter(m=>!m.lookup).map(m=>[m.id,m]));
       const additions=[];
       for(const row of data.models) {
@@ -148,15 +131,16 @@
         const old=known.get(row.id);
         if(old) {
           old.keys=[...new Set([...old.keys,norm(row.label)])];
+          old.searchLabels=[...new Set([...old.searchLabels,...searchTools.labels(row)])];
           old.liveSupported=true;
           continue;
         }
         const dtype=String(row.type||"").toLowerCase();
         const kind=/ноутбук|laptop|macbook/.test(dtype)?"laptop":/планшет|tablet|ipad/.test(dtype)?"tablet":/смартфон|телефон|phone/.test(dtype)?"smartphone":"other";
-        const title=row.label;
+        const title=searchTools.label(row);
         const brand=typeof row.brand==="string"?row.brand:"";
         const keys=[title,brand+" "+title,title.replace(/^Samsung /i,"Samsung Galaxy "),title.replace(/^(Samsung |Google )/i,"")].map(norm);
-        additions.push({id:row.id,title,brand,type:kind,services:[],keys,liveSupported:true});
+        if(!additions.some(m=>m.id===row.id)) additions.push({id:row.id,title,brand,type:kind,services:[],keys,searchLabels:searchTools.labels(row),liveSupported:true});
       }
       const newKeys=new Set(additions.map(m=>norm(m.title)));
       const existingKeys=new Set([...known.values()].flatMap(m=>m.keys));
@@ -190,7 +174,8 @@
         data = await res.json();
       }
       mount(data);
-      await loadLiveCatalog();
+      catalogPromise=loadLiveCatalog();
+      await catalogPromise;
       const params = new URLSearchParams(location.search);
       if (params.has("model")) {
         const matches = models.filter(m => m.id === params.get("model"));
@@ -252,16 +237,8 @@
     if (!q && value.trim()) return [];
     return models
       .map((m, i) => ({ m, i }))
-      .filter(({ m }) => (!category || m.type===category) && m.keys.some((k) => k.includes(q)))
+      .filter(({ m }) => (!category || m.type===category) && (m.keys.some((k) => k.includes(q)) || searchTools.matches(value,m.searchLabels||[])))
       .sort((a, b) => Number(b.m.keys.includes(q)) - Number(a.m.keys.includes(q)));
-  }
-  function oneTypo(a,b) {
-    if (Math.abs(a.length-b.length)>1 || a.replace(/[^0-9+]/g,"")!==b.replace(/[^0-9+]/g,"")) return false;
-    let i=0;
-    while (i<a.length && a[i]===b[i]) i++;
-    if (a.length!==b.length) return a.length>b.length ? a.slice(i+1)===b.slice(i) : a.slice(i)===b.slice(i+1);
-    return a.slice(i+1)===b.slice(i+1) ||
-      (a[i]===b[i+1] && a[i+1]===b[i] && a.slice(i+2)===b.slice(i+2));
   }
   function suggestions(limit=12) {
     if (typeof limit !== "number") limit=12;
@@ -272,16 +249,23 @@
     const q=norm(input.value);
     const fuzzy=!rows.length && q.length>=5;
     if(fuzzy) models.forEach((m,i)=>{
-      if(m.keys.some(k=>oneTypo(q,k))) rows.push({m,i});
+      if(m.keys.some(k=>searchTools.oneTypo(q,k)) || searchTools.fuzzy(input.value,m.searchLabels||[])) rows.push({m,i});
     });
-    let html = rows.slice(0, limit)
+    const groups=new Set();
+    const visible=rows.filter(({m})=>{
+      const group=ambiguousModels.get(m.id);
+      if(!group)return true;
+      if(groups.has(group))return false;
+      groups.add(group);return true;
+    });
+    let html = visible.slice(0, limit)
       .map(
         ({ m, i }) =>
-          `<button type="button" class="row" id="model-${i}" data-model="${i}">${escape(m.title)} ${m.lookup ? "<small>Уточнить</small>" : ""} ${arrow}</button>`,
+          `<button type="button" class="row" id="model-${i}" data-model="${i}">${escape(m.title)} ${ambiguousModels.has(m.id) ? "<small>Уточнить модификацию</small>" : m.lookup ? "<small>Уточнить</small>" : ""} ${arrow}</button>`,
       )
       .join("");
     if (fuzzy && rows.length) html='<p>Возможно, вы имели в виду</p>'+html;
-    if (rows.length > limit) html += `<button type="button" class="row" data-more="${limit}">Показать ещё · осталось ${rows.length-limit}</button>`;
+    if (visible.length > limit) html += `<button type="button" class="row" data-more="${limit}">Показать ещё · осталось ${visible.length-limit}</button>`;
     if (!rows.length)
       html = `<p role="status">${db ? "Модель не найдена. Уточните название или спросите мастера." : "Цены сейчас недоступны. Уточните стоимость у мастера."}</p>`;
     list.innerHTML =
@@ -533,6 +517,14 @@
     const id=++requestNo;
     const model=models[i];
     if(!model)return;
+    // Do not fetch a price until the live catalogue has resolved name collisions.
+    if(catalogPromise)await catalogPromise;
+    if(id!==requestNo)return;
+    if(ambiguousModels.has(model.id)){
+      hideList();
+      openChat(model.title+"\nУточните точную модификацию устройства.");
+      return;
+    }
     selected=model;
     type=model.type;
     android=type==="smartphone"&&!/iphone/i.test(model.title);
@@ -584,6 +576,7 @@
   function invitation(list=false){
     return `<div class="summary"><p>Бесплатная диагностика</p><p class="${list?"missing-service":""}">${list?"Не нашли нужную услугу?":"Если хотите уточнить сроки или наличие детали, напишите мастеру."}</p>${contactButton("Связаться с мастером")}</div>`;
   }
+  function priceEvent(name,source="live"){window.dispatchEvent(new CustomEvent("ss:"+name,{detail:{source}}));}
   function services() {
     service = null;
     screenState("clean");
@@ -593,7 +586,6 @@
       modelView('<p>На сайте пока нет цен для этой модели. Опишите проблему мастеру.</p>'+contactButton("Описать поломку"));
       return;
     }
-    if(selected.services.some(s=>variants(s).length)) window.dispatchEvent(new Event("ss:price"));
     const rows = selected.services
       .map((s, i) => {
         const values = variants(s).map((v) => v.price);
@@ -604,6 +596,7 @@
       })
       .join("");
     modelView(`<button class="bundle-link" data-action="bundle">${icon("plus")} Выбрать несколько услуг</button><div class="services">${rows}</div>${priceMetaMarkup(selected)}${invitation(true)}`);
+    if(selected.services.some(s=>variants(s).length))priceEvent("price-view",selected.livePrices?"live":"reserve");
   }
   function details(i) {
     service = selected.services[i];
@@ -615,7 +608,6 @@
       return;
     }
     const options = variants(service);
-    if(options.length) window.dispatchEvent(new Event("ss:price"));
     currentMessage = `${selected.title}\n${service.name}`;
     const rows=picker(options,"tier",isPhoneDisplay(service)?-1:0,false,isPhoneDisplay(service));
     const note = options.length
@@ -628,6 +620,7 @@
       type,
     );
     updateMessage();
+    if(options.length)priceEvent("price-view",selected.livePrices?"live":"reserve");
   }
   function updateMessage() {
     const checked=$("input[name=tier]:checked");
@@ -784,8 +777,13 @@
       else html=line("По отдельности",subtotal)+'<small>Комплексную скидку уточнит мастер.</small>';
       if(pending.length&&choices.length)html+='<small>Добавляемая услуга не включена в итог до выбора запчасти.</small>';
       output.innerHTML=html;
-      currentMessage=[state.model.title,...choices.map(({s,v})=>s.name+(v?.tier?" ("+v.title.toLowerCase()+")":"")),unknown?"Часть работ без цены":valid?"Итого: "+money(total):choices.length?"По отдельности: "+money(subtotal):""].filter(Boolean).join("\n");
-      if(valid&&result.live)window.dispatchEvent(new Event("ss:price"));
+      currentMessage=[state.model.title,...choices.map(({s,v})=>s.name+(v?.tier?" ("+v.title.toLowerCase()+")":"")),
+        unknown?"Часть работ без цены":valid?"Итого: "+money(total):loading?"Комплексная стоимость рассчитывается; итог уточняется.":choices.length?"По отдельности: "+money(subtotal)+"; итог со скидкой уточнит мастер.":"",
+        pending.length?"Добавляемая услуга не включена до выбора запчасти.":"",
+        !state.model.livePrices?priceMeta(state.model):""].filter(Boolean).join("\n");
+      if(chat.open&&chatBundle===state)setChatContext(currentMessage);
+      if(valid&&result.live&&known.length>1&&!pending.length&&!unknown)priceEvent("quote-success");
+      if(!loading&&!valid&&known.length>1&&!pending.length&&!unknown)priceEvent("quote-unavailable");
     }
     if(!choices.length||unknown)renderSummary(null);
     else{
@@ -840,7 +838,7 @@
     let prefix=[];
     for(const c of choices){if(c.v){preview(c,[...prefix]);prefix.push(c);}}
   }
-  let chatContext="";
+  let chatContext="", chatBundle=null;
   function composedMessage(){
     return [chatContext,draft.value.trim()].filter(Boolean).join("\n\n");
   }
@@ -851,11 +849,16 @@
     $("#copy").disabled=!text;
     status.textContent = "";
   }
-  function openChat(text) {
+  function setChatContext(text){
     chatContext=text||"";
     const context=$("#chat-context");
     if(context){context.textContent=chatContext;context.hidden=!chatContext;}
+    updateLink();
+  }
+  function openChat(text,follow=null) {
+    chatBundle=follow;
     draft.value = "";
+    setChatContext(text);
     $("#to-max").href = $("#max").href;
     updateLink();
     chat.showModal();
@@ -968,7 +971,7 @@
         services();
         break;
       case "chat":
-        openChat(b.closest(".hero") ? currentMessage : "");
+        openChat(b.closest(".hero") ? currentMessage : "", b.closest("#send-bundle")?bundleState:null);
         break;
     }
   });
